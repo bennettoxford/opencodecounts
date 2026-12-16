@@ -133,10 +133,23 @@
 }
 </style>
 <div class="shiny-app-frame">
-<iframe src="https://milanwiedemann-opencodecounts.share.connect.posit.cloud/">
+<iframe id="shiny-app" title="OpenCodeCounts app">
 </iframe>
 </div>
-  </main>
+<script>
+  const appOrigin = "https://milanwiedemann-opencodecounts.share.connect.posit.cloud";
+
+  // Pass URL parameters on to the app, e.g. ?dataset=icd10&codes=F411
+  document.getElementById("shiny-app").src =
+    appOrigin + "/" + window.location.search;
+
+  // Show the app's selection in the address bar, so the link can be shared
+  window.addEventListener("message", function (event) {
+    if (event.origin !== appOrigin) return;
+    if (!event.data || event.data.type !== "opencodecounts-url-query") return;
+    history.replaceState(null, "", window.location.pathname + event.data.query);
+  });
+</script></main>
 </div>
 
 

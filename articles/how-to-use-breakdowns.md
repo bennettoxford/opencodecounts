@@ -23,7 +23,7 @@ called `all_procedures` and `main_procedure` instead.
 
 icd10_usage_breakdowns <- get_hesapc_icd10_breakdowns()
 #> ℹ Downloading "hesapc_icd10_breakdowns" (v0.2.0)
-#> ✔ Downloading "hesapc_icd10_breakdowns" (v0.2.0) [293ms]
+#> ✔ Downloading "hesapc_icd10_breakdowns" (v0.2.0) [4.6s]
 #> 
 
 # Available breakdowns for ICD-10
