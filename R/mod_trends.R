@@ -12,7 +12,8 @@ mod_trends_ui <- function(id) {
   ns <- NS(id)
 
   nav_panel(
-    p(bs_icon("graph-up"), "Trends over time"),
+    "Trends over time",
+    icon = bs_icon("graph-up"),
     input_switch(
       ns("show_individual_codes"),
       tooltip_label(

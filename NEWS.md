@@ -1,3 +1,22 @@
+# opencodecounts 0.10.0
+
+## Codelist checks (experimental)
+
+These functions and the terminal command are experimental, so their output may change.
+
+- New `check_codelists()` finds old or new SNOMED CT codes with GP usage that are linked to codes in a codelist but not selected.
+- New terminal command `opencodecounts codelists check`. Add `--url` to check OpenCodelists URLs
+
+## Shiny app
+
+- Link to a selection in the app with URL parameters, e.g. `?dataset=snomedct&codelist=opensafely/anxiety-disorders/6aef605a`. 
+- URL updates as the selection changes, so it can be shared (#115)
+- New look for the app with Oxford blue colours
+
+## Bug fixes
+
+- `get_codelist()` and `read_codelists()` read CSV files with an unnamed index column (#165)
+
 # opencodecounts 0.9.1
 
 ## New data

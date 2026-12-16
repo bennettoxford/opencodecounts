@@ -1,4 +1,4 @@
-#' Copy the released parquet for every dataset into a local directory
+#' Copy the released parquet for every app dataset into a local directory
 #'
 #' Used by `just deploy` to populate `inst/app-data/` before deploying the
 #' Shiny app, so the hosted app ships with its data instead of downloading it
@@ -16,7 +16,8 @@ copy_app_data_for_deploy <- function(dest_dir) {
     dir.create(dest_dir, recursive = TRUE)
   }
 
-  datasets <- names(load_tidy_sources_config())
+  # The app does not use the history table, only check_codelists() does
+  datasets <- setdiff(names(load_tidy_sources_config()), "snomed_history")
 
   paths <- vapply(
     datasets,
@@ -45,4 +46,22 @@ copy_app_data_for_deploy <- function(dest_dir) {
   )
 
   invisible(paths)
+}
+
+#' Record which app the deploy is for
+#'
+#' Used by `just deploy` to write `deploy.yml` into `inst/app-data/`, so the
+#' deployed app knows whether it is the beta app (see `get_app_channel()`).
+#'
+#' @param dest_dir String, directory with the deployed app data
+#' @param channel String, "main" or "beta"
+#'
+#' @return Invisible path of the written file
+#'
+#' @keywords internal
+write_deploy_channel <- function(dest_dir, channel = c("main", "beta")) {
+  channel <- match.arg(channel)
+  path <- file.path(dest_dir, "deploy.yml")
+  yaml::write_yaml(list(channel = channel), path)
+  invisible(path)
 }

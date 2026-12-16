@@ -11,11 +11,11 @@ plot_summary <- function(data) {
     aes(x = end_date, y = total_usage)
   ) +
     geom_line(
-      colour = "#239b89ff",
+      colour = "#002147",
       alpha = .4
     ) +
     geom_point(
-      colour = "#239b89ff",
+      colour = "#002147",
       size = 2,
       aes(
         text = paste0(
