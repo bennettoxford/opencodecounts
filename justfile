@@ -99,5 +99,7 @@ deploy target='main':
         write_deploy_channel("inst/app-data", "{{target}}")'
     Rscript --quiet --vanilla -e '\
         app_name <- if ("{{target}}" == "beta") "opencodecounts-beta" else "opencodecounts"; \
-        on.exit(unlink("inst/app-data", recursive = TRUE), add = TRUE); \
-        rsconnect::deployApp(server = "connect.posit.cloud", appName = app_name, appTitle = app_name)'
+        tryCatch( \
+          rsconnect::deployApp(server = "connect.posit.cloud", appName = app_name, appTitle = app_name), \
+          finally = unlink("inst/app-data", recursive = TRUE) \
+        )'
