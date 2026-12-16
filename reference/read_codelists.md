@@ -1,5 +1,7 @@
 # Read codelists listed in codelists.txt
 
+**\[experimental\]**
+
 Reads the codelist CSV files from `opensafely codelists update`.
 
 ## Usage

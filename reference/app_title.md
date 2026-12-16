@@ -1,6 +1,6 @@
-# App title for the top bar, with a red badge on the beta app
+# App title for the top bar, only on the beta app
 
-App title for the top bar, with a red badge on the beta app
+The main app has no title, so it has no top bar.
 
 ## Usage
 
@@ -13,3 +13,7 @@ app_title(channel = get_app_channel())
 - channel:
 
   String, "main" or "beta"
+
+## Value
+
+A title with a red "Beta" badge, or `NULL` on the main app

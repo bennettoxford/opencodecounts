@@ -1,4 +1,4 @@
-# Copy the released parquet for every dataset into a local directory
+# Copy the released parquet for every app dataset into a local directory
 
 Used by `just deploy` to populate `inst/app-data/` before deploying the
 Shiny app, so the hosted app ships with its data instead of downloading

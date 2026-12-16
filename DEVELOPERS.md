@@ -78,12 +78,14 @@ do not need a key.
 
 The `is_not_selected_with_usage` column in `R/check-codelists.R` sets
 which linked codes not selected are reported. The report, `@summary` and
-the exit status all use it.
+the exit status all use it. It leaves out a new code in any ambiguous
+pair, even in its pairs that are not ambiguous, because these are often
+broad parent codes.
 
 Coding systems come from the OpenCodelists API, with one request per
-organisation or user. Tagged versions are matched by tag and by hash. A
-codelist that moved to a new owner is not found, so it is skipped and
-listed in the report.
+organisation or user. Tagged versions are matched by tag and by version
+ID. A codelist that moved to a new owner is not found, so it is skipped
+and listed in the report.
 
 Codelist CSV files do not all have the same layout.
 [`rename_code_column()`](https://bennettoxford.github.io/opencodecounts/reference/rename_code_column.md)
@@ -106,11 +108,13 @@ first if you want to test against data you just published.
 
 ## Deploying
 
-`just deploy` copies the released parquet for every dataset into
+`just deploy` copies the released parquet for every app dataset into
 `inst/app-data/` (this is gitignored), then deploys to Posit Connect
 Cloud. This means the hosted app reads data straight off disk and never
 calls GitHub at runtime, so a restart doesn’t need to download anything
-first. `just deploy` deploys the main app, `just deploy beta` deploys a
-separate beta app. The first time you deploy from a machine, you need to
-link your Posit Connect Cloud account by running
+first. It leaves out `snomed_history`, because only
+[`check_codelists()`](https://bennettoxford.github.io/opencodecounts/reference/check_codelists.md)
+uses it. `just deploy` deploys the main app, `just deploy beta` deploys
+a separate beta app. The first time you deploy from a machine, you need
+to link your Posit Connect Cloud account by running
 [`rsconnect::connectCloudUser()`](https://rstudio.github.io/rsconnect/reference/connectCloudUser.html).

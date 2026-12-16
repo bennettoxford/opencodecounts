@@ -6,7 +6,6 @@
 <url><loc>https://bennettoxford.github.io/opencodecounts/articles/app.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/articles/available-datasets.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/articles/beta-app.html</loc></url>
-<url><loc>https://bennettoxford.github.io/opencodecounts/articles/check-codelists.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/articles/extract-snomedct-sem-tag.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/articles/how-to-use-R-pkg.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/articles/how-to-use-breakdowns.html</loc></url>
@@ -79,7 +78,6 @@
 <url><loc>https://bennettoxford.github.io/opencodecounts/reference/parse_reporting_year.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/reference/parse_url_params.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/reference/plot_individual.html</loc></url>
-<url><loc>https://bennettoxford.github.io/opencodecounts/reference/plot_linked_timeline.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/reference/plot_sparkline.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/reference/plot_summary.html</loc></url>
 <url><loc>https://bennettoxford.github.io/opencodecounts/reference/read_codelists.html</loc></url>

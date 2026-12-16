@@ -29,7 +29,7 @@
   Get codelist from [OpenCodelists](https://www.opencodelists.org)
 
 - [`read_codelists()`](https://bennettoxford.github.io/opencodecounts/reference/read_codelists.md)
-  : Read codelists listed in codelists.txt
+  **\[experimental\]** : Read codelists listed in codelists.txt
 
 - [`check_codelists()`](https://bennettoxford.github.io/opencodecounts/reference/check_codelists.md)
   [`check_codelists_dir()`](https://bennettoxford.github.io/opencodecounts/reference/check_codelists.md)
