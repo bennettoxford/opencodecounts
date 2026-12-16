@@ -20,7 +20,7 @@ title: "Shiny App (beta)"
 </style>
 
 <div class="shiny-app-frame">
-<iframe id="shiny-app"></iframe>
+<iframe id="shiny-app" title="OpenCodeCounts app"></iframe>
 </div>
 
 <script>
