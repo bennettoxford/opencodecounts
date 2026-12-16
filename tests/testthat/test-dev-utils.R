@@ -115,7 +115,7 @@ test_that("get_app_channel() is main without a deploy file", {
   expect_equal(get_app_channel(""), "main")
 })
 
-test_that("app_title() only shows the beta badge on the beta app", {
-  expect_no_match(as.character(app_title("main")), "Beta")
+test_that("app_title() only shows a title on the beta app", {
+  expect_null(app_title("main"))
   expect_match(as.character(app_title("beta")), "badge text-bg-danger")
 })

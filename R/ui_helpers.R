@@ -61,16 +61,20 @@ get_app_channel <- function(
   yaml::read_yaml(path)$channel
 }
 
-#' App title for the top bar, with a red badge on the beta app
+#' App title for the top bar, only on the beta app
+#'
+#' The main app has no title, so it has no top bar.
 #'
 #' @param channel String, "main" or "beta"
+#' @return A title with a red "Beta" badge, or `NULL` on the main app
 #' @keywords internal
 app_title <- function(channel = get_app_channel()) {
+  if (channel != "beta") {
+    return(NULL)
+  }
   shiny::span(
     "OpenCodeCounts",
-    if (channel == "beta") {
-      shiny::span(class = "badge text-bg-danger ms-1", "Beta")
-    }
+    shiny::span(class = "badge text-bg-danger ms-1", "Beta")
   )
 }
 
