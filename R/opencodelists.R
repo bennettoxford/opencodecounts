@@ -306,6 +306,9 @@ read_codelists_txt <- function(dir) {
 
 #' Read codelists listed in codelists.txt
 #'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#'
 #' Reads the codelist CSV files from `opensafely codelists update`.
 #'
 #' @param dir String, path to the codelists directory. Default `"codelists"`.

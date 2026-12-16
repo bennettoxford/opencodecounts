@@ -272,8 +272,7 @@ filter_usage_periods <- function(snomed_usage, start_date, end_date) {
 
 #' Find the old and new code pairs of codelists, with their usage
 #'
-#' Used by [check_codelists()] and the Shiny app, which pass data that is
-#' already loaded.
+#' Used by [check_codelists()].
 #'
 #' @param codelists Tibble with columns `codelist` and `code`
 #' @param usage_total Tibble with columns `snomed_code` and `usage`, the total

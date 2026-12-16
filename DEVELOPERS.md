@@ -106,11 +106,12 @@ published.
 
 ## Deploying
 
-`just deploy` copies the released parquet for every dataset into
+`just deploy` copies the released parquet for every app dataset into
 `inst/app-data/` (this is gitignored), then deploys to Posit Connect
 Cloud. This means the hosted app reads data straight off disk and never
 calls GitHub at runtime, so a restart doesn’t need to download anything
-first. `just deploy` deploys the main app, `just deploy beta` deploys a
-separate beta app. The first time you deploy from a machine, you need to
-link your Posit Connect Cloud account by running
+first. It leaves out `snomed_history`, because only `check_codelists()`
+uses it. `just deploy` deploys the main app, `just deploy beta` deploys
+a separate beta app. The first time you deploy from a machine, you need
+to link your Posit Connect Cloud account by running
 `rsconnect::connectCloudUser()`.

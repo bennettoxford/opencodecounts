@@ -59,7 +59,8 @@ gp_snomed_codes <- opencodecounts::get_gp_snomed() |>
 
 snomed_history <- snomed_history |>
   filter(
-    old_code %in% gp_snomed_codes$snomed_code |
+    old_code %in%
+      gp_snomed_codes$snomed_code |
       new_code %in% gp_snomed_codes$snomed_code
   )
 

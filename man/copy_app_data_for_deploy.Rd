@@ -2,7 +2,7 @@
 % Please edit documentation in R/dev-utils.R
 \name{copy_app_data_for_deploy}
 \alias{copy_app_data_for_deploy}
-\title{Copy the released parquet for every dataset into a local directory}
+\title{Copy the released parquet for every app dataset into a local directory}
 \usage{
 copy_app_data_for_deploy(dest_dir)
 }

@@ -1,4 +1,4 @@
-#' Copy the released parquet for every dataset into a local directory
+#' Copy the released parquet for every app dataset into a local directory
 #'
 #' Used by `just deploy` to populate `inst/app-data/` before deploying the
 #' Shiny app, so the hosted app ships with its data instead of downloading it
@@ -16,7 +16,8 @@ copy_app_data_for_deploy <- function(dest_dir) {
     dir.create(dest_dir, recursive = TRUE)
   }
 
-  datasets <- names(load_tidy_sources_config())
+  # The app does not use the history table, only check_codelists() does
+  datasets <- setdiff(names(load_tidy_sources_config()), "snomed_history")
 
   paths <- vapply(
     datasets,

@@ -18,8 +18,8 @@ switch(
     switch(
       subcommand <- "",
 
-      #| title: Check codelists for inactive SNOMED CT codes with usage
-      #| description: Show codelists that do not select some linked old or new codes with recorded usage. Exits with status 1 when any codelist does.
+      #| title: Check codelists for inactive SNOMED CT codes with usage (experimental)
+      #| description: Experimental, so the output may change. Show codelists that do not select some linked old or new codes with recorded usage. Exits with status 1 when any codelist does.
       #| examples:
       #|   - opencodecounts codelists check
       #|   - opencodecounts codelists check --start-date 2020-08-01 --output codelist-check.csv

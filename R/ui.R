@@ -27,8 +27,7 @@ app_ui <- function(request) {
         height = "80%",
         mod_trends_ui("trends"),
         mod_usage_table_ui("usage_table"),
-        mod_codes_table_ui("codes_table"),
-        mod_linked_codes_ui("linked_codes")
+        mod_codes_table_ui("codes_table")
       )
     ),
     footer_ui(),

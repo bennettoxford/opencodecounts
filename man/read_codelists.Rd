@@ -13,5 +13,7 @@ read_codelists(dir = "codelists")
 Named list of tibbles, one per codelist, each with a \code{code} column.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+
 Reads the codelist CSV files from \verb{opensafely codelists update}.
 }

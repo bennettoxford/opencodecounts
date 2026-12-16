@@ -155,9 +155,7 @@ mod_sidebar_server <- function(id, params = list()) {
           end_date,
           code = all_of(dataset_cfg$code_column),
           description = all_of(dataset_cfg$description_column),
-          usage,
-          # Only SNOMED CT usage data has these, for the linked codes timeline
-          any_of(c("active_at_start", "active_at_end"))
+          usage
         )
     })
 
