@@ -284,6 +284,10 @@ filter_usage_periods <- function(snomed_usage, start_date, end_date) {
 #'
 #' @noRd
 find_linked_codes <- function(codelists, usage_total, snomed_history) {
+  ambiguous_new_codes <- unique(
+    snomed_history$new_code[snomed_history$is_ambiguous]
+  )
+
   snomed_history |>
     find_codelist_history(codelists) |>
     dplyr::left_join(
@@ -298,17 +302,19 @@ find_linked_codes <- function(codelists, usage_total, snomed_history) {
       # Codes missing from the usage data have no recorded usage
       old_usage = dplyr::coalesce(old_usage, 0),
       new_usage = dplyr::coalesce(new_usage, 0),
+      is_new_in_ambiguous_pair = new_code %in% ambiguous_new_codes,
       # Any linked code with usage that the codelist does not select, old or
-      # new. Ambiguous pairs often point to a broad parent code.
-      is_not_selected_with_usage = !is_ambiguous &
-        ((!is_old_in_codelist & old_usage > 0) |
-          (!is_new_in_codelist & new_usage > 0))
+      # new. Ambiguous pairs often point to a broad parent code, so a new code
+      # in any ambiguous pair is left out, even in its pairs that are not.
+      is_not_selected_with_usage = (!is_old_in_codelist & old_usage > 0) |
+        (!is_new_in_codelist & new_usage > 0 & !is_new_in_ambiguous_pair)
     ) |>
     dplyr::relocate("is_old_in_codelist", "old_usage", .after = "old_term") |>
     dplyr::relocate(
       "is_new_in_codelist",
       "new_usage",
       "is_ambiguous",
+      "is_new_in_ambiguous_pair",
       .after = "new_term"
     ) |>
     dplyr::arrange(codelist, old_code)
@@ -507,8 +513,14 @@ S7::method(print, CodelistCheck) <- function(x, ...) {
 #'
 #' @noRd
 print_not_selected_codes <- function(results, codelists) {
+  # A code can be in several pairs. Show it once, with its largest share.
   codes <- linked_codes_not_selected(results) |>
-    dplyr::arrange(match(codelist, codelists), dplyr::desc(usage))
+    dplyr::arrange(
+      match(codelist, codelists),
+      dplyr::desc(usage),
+      dplyr::desc(share)
+    ) |>
+    dplyr::distinct(codelist, code, .keep_all = TRUE)
 
   # Pad across all codelists so the columns line up
   rows <- paste0(

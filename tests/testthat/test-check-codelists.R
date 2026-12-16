@@ -79,7 +79,7 @@ test_that("not_selected_usage_found flags linked codes not selected with usage",
   expect_snapshot(print(check))
 })
 
-test_that("is_not_selected_with_usage reports linked codes with usage, except ambiguous pairs", {
+test_that("is_not_selected_with_usage reports linked codes with usage", {
   local_check_mocks()
   local_mocked_bindings(
     # 1359726006 is in the codelist but has no usage
@@ -90,10 +90,10 @@ test_that("is_not_selected_with_usage reports linked codes with usage, except am
     get_snomed_history = function(version) {
       tibble::tibble(
         old_code = c("1104961000000104", "1359723003", "1359726006"),
-        old_term = c("Used", "Used but ambiguous", "Not used"),
+        old_term = c("Used", "Also used", "Not used"),
         new_code = "836541000000100",
         new_term = "Not selected with usage",
-        is_ambiguous = c(FALSE, TRUE, FALSE),
+        is_ambiguous = FALSE,
         trud_release = "uk_sctqths_test_release"
       )
     }
@@ -110,7 +110,7 @@ test_that("is_not_selected_with_usage reports linked codes with usage, except am
       results$old_code
     )],
     # The selected old code needs no usage of its own
-    c(TRUE, FALSE, TRUE)
+    c(TRUE, TRUE, TRUE)
   )
 })
 
@@ -335,6 +335,65 @@ test_that("check_codelists_url() keeps versions of a codelist apart", {
   )
   expect_equal(check@summary$n_codes, c(1L, 2L))
   expect_equal(check@summary$n_not_selected_codes, c(1L, 0L))
+})
+
+test_that("find_linked_codes() leaves out new codes in any ambiguous pair", {
+  history <- tibble::tibble(
+    old_code = c("old_a", "old_b", "old_c"),
+    old_term = c("Old A", "Old B", "Old C"),
+    new_code = c("broad", "broad", "new_c"),
+    new_term = c("Broad", "Broad", "New C"),
+    is_ambiguous = c(FALSE, TRUE, FALSE)
+  )
+
+  results <- find_linked_codes(
+    tibble::tibble(codelist = "test", code = c("old_a", "old_c")),
+    tibble::tibble(snomed_code = c("broad", "new_c"), usage = c(100, 50)),
+    history
+  )
+
+  expect_equal(results$new_code, c("broad", "new_c"))
+  expect_equal(results$is_new_in_ambiguous_pair, c(TRUE, FALSE))
+  expect_equal(results$is_not_selected_with_usage, c(FALSE, TRUE))
+})
+
+test_that("find_linked_codes() still reports old codes linked to a new code in an ambiguous pair", {
+  history <- tibble::tibble(
+    old_code = c("old_a", "old_b"),
+    old_term = c("Old A", "Old B"),
+    new_code = "broad",
+    new_term = "Broad",
+    is_ambiguous = c(FALSE, TRUE)
+  )
+
+  results <- find_linked_codes(
+    tibble::tibble(codelist = "test", code = "broad"),
+    tibble::tibble(snomed_code = c("old_a", "broad"), usage = c(500, 10)),
+    history
+  )
+
+  expect_equal(results$old_code, c("old_a", "old_b"))
+  expect_equal(results$is_not_selected_with_usage, c(TRUE, FALSE))
+})
+
+test_that("print_not_selected_codes() shows a code in several pairs once", {
+  history <- tibble::tibble(
+    old_code = c("old_a", "old_b"),
+    old_term = c("Old A", "Old B"),
+    new_code = "shared_new",
+    new_term = "Shared new",
+    is_ambiguous = FALSE
+  )
+
+  results <- find_linked_codes(
+    tibble::tibble(codelist = "test", code = c("old_a", "old_b")),
+    tibble::tibble(snomed_code = "shared_new", usage = 100),
+    history
+  )
+  output <- cli::cli_fmt(print_not_selected_codes(results, "test"))
+
+  expect_equal(nrow(linked_codes_not_selected(results)), 2)
+  expect_equal(sum(grepl("shared_new", output)), 1)
 })
 
 test_that("find_linked_codes() flags pairs from data that is already loaded", {

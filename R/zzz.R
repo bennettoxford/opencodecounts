@@ -31,6 +31,7 @@ utils::globalVariables(c(
   "is_new_in_codelist",
   "is_not_selected_with_usage",
   "is_ambiguous",
+  "is_new_in_ambiguous_pair",
   "is_old_not_selected",
   "old_term",
   "new_term",

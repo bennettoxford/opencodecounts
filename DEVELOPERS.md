@@ -78,12 +78,14 @@ Building it is the only step that needs an API key. Add
 
 The `is_not_selected_with_usage` column in `R/check-codelists.R` sets
 which linked codes not selected are reported. The report, `@summary` and
-the exit status all use it.
+the exit status all use it. It leaves out a new code in any ambiguous
+pair, even in its pairs that are not ambiguous, because these are often
+broad parent codes.
 
 Coding systems come from the OpenCodelists API, with one request per
-organisation or user. Tagged versions are matched by tag and by hash. A
-codelist that moved to a new owner is not found, so it is skipped and
-listed in the report.
+organisation or user. Tagged versions are matched by tag and by version
+ID. A codelist that moved to a new owner is not found, so it is skipped
+and listed in the report.
 
 Codelist CSV files do not all have the same layout.
 `rename_code_column()` in `R/opencodelists.R` drops unnamed columns,
