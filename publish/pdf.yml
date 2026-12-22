@@ -1,0 +1,14 @@
+format:
+  pdf:
+    # Keep figures and tables where they are in the text
+    fig-pos: H
+    tbl-pos: H
+    template-partials:
+      - ../../publish/partials/title.tex
+    filters:
+      - ../../publish/partials/corresponding.lua
+    # Smaller text in code boxes, so long lines fit
+    include-in-header:
+      text: |
+        \usepackage{fvextra}
+        \AtBeginDocument{\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}}

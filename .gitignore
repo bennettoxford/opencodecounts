@@ -15,3 +15,5 @@ README.html
 .claude
 inst/app-data/
 data-raw/*.parquet
+
+/.luarc.json

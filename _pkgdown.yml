@@ -99,6 +99,7 @@ articles:
   - extract-snomedct-sem-tag
   - available-datasets
   - app
+  - articles/occ-manuscript
 # Built but not listed. Only people with the link find these pages.
 - title: internal
   contents:
@@ -109,13 +110,17 @@ search:
 
 navbar:
   structure:
-    left: [home, reference, articles, launch_shiny]
+    left: [home, reference, manuscript, articles, launch_shiny]
     right: [search, github]
 
   components:
     reference:
       text: "Function reference"
       href: reference/index.html
+
+    manuscript:
+      text: "Manuscript"
+      href: articles/occ-manuscript.html
 
     articles:
       text: "How-to guides"

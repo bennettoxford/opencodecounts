@@ -1,0 +1,6 @@
+format:
+  docx:
+    reference-doc: ../../publish/reference.docx
+    filters:
+      - ../../publish/docx-format.lua
+    fig-dpi: 300
