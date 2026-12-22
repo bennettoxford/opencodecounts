@@ -9,7 +9,8 @@ articles:
   how-to-use-breakdowns: how-to-use-breakdowns.html
   how-to-use-R-pkg: how-to-use-R-pkg.html
   how-to-use-shiny-app: how-to-use-shiny-app.html
-last_built: 2026-12-16T14:20Z
+  articles/occ-manuscript: occ-manuscript.html
+last_built: 2026-12-22T11:04Z
 urls:
   reference: https://bennettoxford.github.io/opencodecounts/reference
   article: https://bennettoxford.github.io/opencodecounts/articles

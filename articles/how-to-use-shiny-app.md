@@ -7,8 +7,7 @@ clinical code usage data in England. It visualises trends over time and
 helps you search, filter, and analyse clinical codes from three major
 coding systems used in the NHS. It can be launched locally with the
 [`run_app()`](https://bennettoxford.github.io/opencodecounts/reference/run_app.md)
-function or accessed online at
-<https://bennettoxford.github.io/opencodecounts/articles/app>.
+function or accessed online at <https://opencodecounts.net>.
 
 ## Step 1: Select data
 

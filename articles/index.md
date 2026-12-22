@@ -14,3 +14,6 @@
   opencodecounts](https://bennettoxford.github.io/opencodecounts/articles/available-datasets.md):
 - [Shiny
   App](https://bennettoxford.github.io/opencodecounts/articles/app.md):
+- [OpenCodeCounts: An openly accessible, interactive online tool and R
+  package for analysing clinical code usage in
+  England](https://bennettoxford.github.io/opencodecounts/articles/occ-manuscript.md):
