@@ -15,10 +15,15 @@ covering SNOMED CT codes in primary care and ICD-10/OPCS-4 codes in
 secondary care.
 
 You can launch the interactive Shiny app by clicking on [Launch Shiny
-App](https://bennettoxford.github.io/opencodecounts/articles/app.html).
-For work in R, all available functions are documented in the [Function
+App](https://opencodecounts.net). For work in R, all available functions
+are documented in the [Function
 reference](https://bennettoxford.github.io/opencodecounts/reference/index.html)
 section.
+
+The paper describing OpenCodeCounts is available as a preprint on
+[medRxiv](https://doi.org/10.1101/2025.10.14.25338005). The source of
+the manuscript is in
+[`vignettes/articles/occ-manuscript.qmd`](vignettes/articles/occ-manuscript.qmd).
 
 ## Installation
 
@@ -67,6 +72,12 @@ See [DEVELOPERS.md](DEVELOPERS.md).
 The `opencodecounts` package is licensed under the [MIT
 License](LICENSE.md).
 
+### Manuscript
+
+The manuscript text and figures are licensed under [CC BY
+4.0](https://creativecommons.org/licenses/by/4.0/), the same licence as
+the [medRxiv preprint](https://doi.org/10.1101/2025.10.14.25338005).
+
 ### Code usage datasets
 
 All code usage datasets are Copyright NHS England and licensed under the
@@ -77,4 +88,5 @@ Licence v3.0.
 
 ### SNOMED CT History Substitution Table
 
-SNOMED Clinical Terms® content © International Health Terminology Standards Development Organisation.
+SNOMED Clinical Terms® content © International Health Terminology
+Standards Development Organisation.

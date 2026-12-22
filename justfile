@@ -78,6 +78,11 @@ render-readme:
 render-developers:
     Rscript --quiet --vanilla -e 'devtools::load_all(quiet = TRUE); rmarkdown::render("DEVELOPERS.Rmd", output_format = rmarkdown::github_document(html_preview = FALSE), output_file = "DEVELOPERS.md", clean = TRUE)'
 
+# Render the manuscript to publish/ as Word and PDF
+render-manuscript:
+    quarto render vignettes/articles/occ-manuscript.qmd --to docx --metadata-file publish/docx.yml --output-dir ../../publish
+    quarto render vignettes/articles/occ-manuscript.qmd --to pdf --metadata-file publish/pdf.yml --output-dir ../../publish
+
 # Build pkgdown site
 docs-build:
     Rscript --quiet --vanilla -e 'pkgdown::build_site()'
