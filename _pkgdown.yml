@@ -1,4 +1,9 @@
-url: https://bennettoxford.github.io/opencodecounts/
+url: https://opencodecounts.net/
+
+# The home page shows the Shiny app, see pkgdown/index.md
+home:
+  sidebar: false
+
 template:
   bootstrap: 5
   includes:
@@ -9,17 +14,8 @@ template:
         window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
         plausible.init()
       </script>
-      <!-- Give the datasets table on the home page more room for the description column -->
       <style>
-        .template-home table {
-          table-layout: fixed;
-          width: 100%;
-        }
-        .template-home table th:nth-child(2),
-        .template-home table td:nth-child(2) {
-          width: 50%;
-        }
-        /* Logo and page header rules copied from tidytemplate (inst/pkgdown/BS5/extra.scss) */
+        /* Page header rules copied from tidytemplate (inst/pkgdown/BS5/extra.scss) */
         .page-header {
           border-bottom: none;
           min-height: 0;
@@ -28,29 +24,23 @@ template:
         .page-header h1 {
           margin-top: 3rem;
         }
-        .template-home .page-header {
-          display: flex;
-          gap: 1rem;
-          align-items: center;
-          min-height: 0;
-          margin: 2rem 0;
-          padding: 2rem 0;
-          border-bottom: 1px solid #efefef;
+        /* Shiny app in an iframe below the navbar, see pkgdown/index.md */
+        .shiny-app-frame {
+          position: fixed;
+          left: 0;
+          top: 50px;
+          bottom: 0;
+          right: 0;
+          background: var(--bs-body-bg);
         }
-        .template-home .page-header h1 {
-          margin-top: 0;
+        .shiny-app-frame iframe {
+          width: 100%;
+          height: 100%;
+          border: none;
         }
-        .template-home img.logo {
-          margin-left: 0;
-        }
-        @media (max-width: 575.98px) {
-          .template-home .page-header {
-            margin: 0.5rem 0;
-            padding: 0.5rem 0;
-          }
-          .template-home img.logo {
-            width: 100px;
-          }
+        /* The app has its own footer */
+        .container:has(.shiny-app-frame) footer {
+          display: none;
         }
       </style>
 
@@ -91,52 +81,57 @@ reference:
   - get_opcs4_usage_breakdowns
 
 articles:
-- title: Articles
+- title: Get started
+  contents:
+  - articles/opencodecounts
+- title: Dashboard
   contents:
   - how-to-use-shiny-app
+- title: Working with R
+  contents:
   - how-to-use-R-pkg
   - how-to-use-breakdowns
   - extract-snomedct-sem-tag
-  - available-datasets
-  - app
-  - articles/occ-manuscript
-# Built but not listed. Only people with the link find these pages.
-- title: internal
+- title: Datasets
   contents:
-  - articles/beta-app
-
-search:
-  exclude: [articles/beta-app.html]
+  - available-datasets
+- title: Manuscript
+  contents:
+  - articles/occ-manuscript
 
 navbar:
   structure:
-    left: [home, reference, manuscript, articles, launch_shiny]
+    left: [shiny_app, intro, articles, reference, news]
     right: [search, github]
 
   components:
+    shiny_app:
+      text: "Shiny App"
+      href: index.html
+
     reference:
       text: "Function reference"
       href: reference/index.html
 
-    manuscript:
-      text: "Manuscript"
-      href: articles/occ-manuscript.html
-
     articles:
       text: "How-to guides"
       menu:
+        - text: "Dashboard"
         - text: "How to use the Shiny app"
           href: articles/how-to-use-shiny-app.html
+        - text: "---"
+        - text: "Working with R"
         - text: "How to use the R package"
           href: articles/how-to-use-R-pkg.html
         - text: "How to use ICD-10 and OPCS-4 breakdowns"
           href: articles/how-to-use-breakdowns.html
         - text: "How to extract SNOMED CT semantic tag in R"
           href: articles/extract-snomedct-sem-tag.html
+        - text: "---"
+        - text: "Datasets"
         - text: "Learn about the available datasets"
           href: articles/available-datasets.html
-
-
-    launch_shiny:
-      text: "Launch Shiny App"
-      href: articles/app.html
+        - text: "---"
+        - text: "Manuscript"
+        - text: "OpenCodeCounts manuscript"
+          href: articles/occ-manuscript.html

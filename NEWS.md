@@ -1,3 +1,13 @@
+# opencodecounts 0.11.0
+
+## Website
+
+- The website is now at <https://opencodecounts.net> and opens with the Shiny app. Links to a selection look like `https://opencodecounts.net/?dataset=snomedct&codes=279991000000102` (#176)
+- The old app page `articles/app.html` is removed
+- New "Get started" article
+- How-to guides are grouped into Dashboard, Working with R, Datasets and Manuscript
+- The navbar links to this changelog
+
 # opencodecounts 0.10.0
 
 ## Codelist checks (experimental)

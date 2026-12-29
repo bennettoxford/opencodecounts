@@ -1,0 +1,43 @@
+---
+title: "Get started"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+OpenCodeCounts shows how often clinical codes are used in England each year.
+It covers SNOMED CT codes in general practice and ICD-10 and OPCS-4 codes in hospital admissions.
+The data comes from NHS England.
+
+## Use the dashboard
+
+Open the [dashboard](https://opencodecounts.net/) in your browser.
+You do not need to install anything.
+[How to use the Shiny app](how-to-use-shiny-app.html) explains each part of it.
+
+## Use the R package
+
+Install the package from GitHub.
+
+```{r, eval = FALSE}
+# install.packages("pak")
+pak::pak("bennettoxford/opencodecounts")
+```
+
+Load the yearly counts of ICD-10 codes in hospital admissions.
+
+```{r, message = FALSE}
+library(opencodecounts)
+
+get_hesapc_icd10()
+```
+
+## Next steps
+
+- [How to use the R package](how-to-use-R-pkg.html)
+- [Available datasets](available-datasets.html)
+- [Function reference](../reference/index.html)

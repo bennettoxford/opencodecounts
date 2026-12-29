@@ -112,7 +112,7 @@ footer_ui <- function() {
       shiny::div(
         class = "row justify-content-center align-items-center",
         footer_logo(
-          href = "https://bennettoxford.github.io/opencodecounts/",
+          href = "https://opencodecounts.net/",
           src = "www/logo-wordmark.png",
           alt = "opencodecounts website"
         ),
@@ -151,7 +151,7 @@ about_card <- function() {
       ". For fruther documentation and support, visit the ",
       external_link(
         "opencodecounts",
-        href = "https://bennettoxford.github.io/opencodecounts/"
+        href = "https://opencodecounts.net/articles/how-to-use-R-pkg.html"
       ),
       "R package website or contact us at ",
       shiny::a(
@@ -173,25 +173,25 @@ guides_card <- function() {
       shiny::tags$li(
         external_link(
           "How to use the Shiny app",
-          href = "https://bennettoxford.github.io/opencodecounts/articles/how-to-use-shiny-app.html"
+          href = "https://opencodecounts.net/articles/how-to-use-shiny-app.html"
         )
       ),
       shiny::tags$li(
         external_link(
           "How to use the R package",
-          href = "https://bennettoxford.github.io/opencodecounts/articles/how-to-use-R-pkg.html"
+          href = "https://opencodecounts.net/articles/how-to-use-R-pkg.html"
         )
       ),
       shiny::tags$li(
         external_link(
           "How to extract semantic tags from SNOMED CT descriptions",
-          href = "https://bennettoxford.github.io/opencodecounts/articles/extract-snomedct-sem-tag.html"
+          href = "https://opencodecounts.net/articles/extract-snomedct-sem-tag.html"
         )
       ),
       shiny::tags$li(
         external_link(
           "Learn about the available datasets",
-          href = "https://bennettoxford.github.io/opencodecounts/articles/available-datasets.html"
+          href = "https://opencodecounts.net/articles/available-datasets.html"
         )
       )
     )
