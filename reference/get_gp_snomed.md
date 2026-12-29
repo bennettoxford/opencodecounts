@@ -19,7 +19,7 @@ dataset include:
 - usage:
 
   Yearly summary of code usage. Note that counts are rounded to the
-  nearest 10. Counts of 5 or below are displayed as 5.
+  nearest 10. Counts of 1 to 4 are not published and are shown as 5.
 
 - active_at_start:
 

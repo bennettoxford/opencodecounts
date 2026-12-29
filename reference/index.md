@@ -37,13 +37,11 @@
   **\[experimental\]** : Check codelists for inactive SNOMED CT codes
   with usage
 
-## Shiny App
+## Dashboard
 
 - [`run_app()`](https://opencodecounts.net/reference/run_app.md) :
 
-  Run `opencodecounts` [Shiny
-  App](https://milanwiedemann-opencodecounts.share.connect.posit.cloud/)
-  locally
+  Run the OpenCodeCounts [dashboard](https://opencodecounts.net) locally
 
 ## Helper functions
 

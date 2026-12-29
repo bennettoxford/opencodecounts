@@ -3,8 +3,8 @@
 Downloads (if not already cached) and returns the yearly summary of
 4-character OPCS-4 code usage from 1st April 2012 onwards. The code
 usage represents the total annual count of each procedure, recorded
-across the primary and the secondary procedure positions. Restricted
-codes for which annual usage is not published have been removed.
+across the primary and the secondary procedure positions. Counts that
+are not published are shown as 5.
 
 - start_date:
 

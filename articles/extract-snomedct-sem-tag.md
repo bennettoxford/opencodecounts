@@ -1,4 +1,4 @@
-# How to extract semantic tags from SNOMED CT descriptions
+# Extract semantic tags from SNOMED CT descriptions
 
 SNOMED CT descriptions include semantic tags in parentheses that
 classify concepts into categories such as (procedure), (finding),
@@ -43,6 +43,9 @@ depscrn_cod_usage <- get_gp_snomed() |>
     semantic_tag = str_to_sentence(semantic_tag),
     description_short = strip_semantic_tag(description),
   )
+#> ℹ Downloading "gp_snomed" (v0.2.0)
+#> ✔ Downloading "gp_snomed" (v0.2.0) [411ms]
+#> 
 ```
 
 ### Table with most used codes

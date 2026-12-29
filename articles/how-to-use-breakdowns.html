@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>How to use ICD-10 and OPCS-4 breakdowns • opencodecounts</title>
+<title>Analyse hospital admissions breakdowns • opencodecounts</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="How to use ICD-10 and OPCS-4 breakdowns">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Analyse hospital admissions breakdowns">
 <!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-Fyikfvowbj_Nbyof5VdGD.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
@@ -69,28 +69,34 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Shiny App</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html">Dashboard</a></li>
 <li class="nav-item"><a class="nav-link" href="../articles/opencodecounts.html">Get started</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-how-to-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">How-to guides</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-how-to-guides">
 <li><h6 class="dropdown-header" data-toc-skip>Dashboard</h6></li>
-    <li><a class="dropdown-item" href="../articles/how-to-use-shiny-app.html">How to use the Shiny app</a></li>
+    <li><a class="dropdown-item" href="../articles/how-to-use-shiny-app.html">Use the dashboard</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Working with R</h6></li>
-    <li><a class="dropdown-item" href="../articles/how-to-use-R-pkg.html">How to use the R package</a></li>
-    <li><a class="dropdown-item" href="../articles/how-to-use-breakdowns.html">How to use ICD-10 and OPCS-4 breakdowns</a></li>
-    <li><a class="dropdown-item" href="../articles/extract-snomedct-sem-tag.html">How to extract SNOMED CT semantic tag in R</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Datasets</h6></li>
-    <li><a class="dropdown-item" href="../articles/available-datasets.html">Learn about the available datasets</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Manuscript</h6></li>
-    <li><a class="dropdown-item" href="../articles/occ-manuscript.html">OpenCodeCounts manuscript</a></li>
+    <li><a class="dropdown-item" href="../articles/how-to-use-R-pkg.html">Use the R package</a></li>
+    <li><a class="dropdown-item" href="../articles/how-to-use-breakdowns.html">Analyse hospital admissions breakdowns</a></li>
+    <li><a class="dropdown-item" href="../articles/extract-snomedct-sem-tag.html">Extract semantic tags from SNOMED CT descriptions</a></li>
   </ul>
 </li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Function reference</a></li>
-<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-datasets" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Datasets</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-datasets">
+<li><h6 class="dropdown-header" data-toc-skip>Available datasets</h6></li>
+    <li><a class="dropdown-item" href="../articles/gp-snomed.html">Primary care (SNOMED CT)</a></li>
+    <li><a class="dropdown-item" href="../articles/hesapc-icd10.html">Hospital admissions, diagnoses (ICD-10)</a></li>
+    <li><a class="dropdown-item" href="../articles/hesapc-opcs4.html">Hospital admissions, procedures (OPCS-4)</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
+    <li><a class="dropdown-item" href="../articles/occ-manuscript.html">OpenCodeCounts paper</a></li>
+  </ul>
+</li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -109,7 +115,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>How to use ICD-10 and OPCS-4 breakdowns</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Analyse hospital admissions breakdowns</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/bennettoxford/opencodecounts/blob/main/vignettes/how-to-use-breakdowns.Rmd" class="external-link"><code>vignettes/how-to-use-breakdowns.Rmd</code></a></small>
@@ -122,41 +128,12 @@
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
 <p>Breakdowns allow you to go beyond total usage counts and explore how
-ICD-10 and OPCS-4 codes are used across different patient groups and
-clinical contexts. For more information on all datasets available in
-this package see the <a href="available-datasets.html">available
-datasets</a> vignette.</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Position</strong>: Describe the count of main diagnosis (vs
-all dignoses) for inpatient treatment and the main procedures (vs all
-procedures) recorded for each available code;</li>
-<li>
-<strong>Sex</strong>: female, male, and gender unknown;</li>
-<li>
-<strong>Age</strong>: mostly 5-year age groups from 0 to 90
-plus.</li>
-</ol>
-<p>See the full list of ICD-10 breakdowns in the results below. The same
-breakdowns are available for OPCS-4, but the position breakdowns are
-called <code>all_procedures</code> and <code>main_procedure</code>
-instead.</p>
+diagnosis (ICD-10) and procedure (OPCS-4) codes in hospital admissions
+are used across different patient groups and clinical contexts. See <a href="hesapc-icd10.html#breakdowns">hospital admissions, diagnoses
+(ICD-10)</a> and <a href="hesapc-opcs4.html#breakdowns">hospital
+admissions, procedures (OPCS-4)</a> for the available breakdowns.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">icd10_usage_breakdowns</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_hesapc_icd10_breakdowns.html">get_hesapc_icd10_breakdowns</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Downloading <span style="color: #0000BB;">"hesapc_icd10_breakdowns"</span> (v0.2.0)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Downloading <span style="color: #0000BB;">"hesapc_icd10_breakdowns"</span> (v0.2.0) <span style="color: #B2B2B2;">[378ms]</span></span></span>
-<span><span class="co">#&gt; </span></span>
-<span></span>
-<span><span class="co"># Available breakdowns for ICD-10</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">icd10_usage_breakdowns</span><span class="op">$</span><span class="va">breakdown</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "all_diagnoses"  "main_diagnosis" "male"           "female"        </span></span>
-<span><span class="co">#&gt;  [5] "gender_unknown" "age_0"          "age_1_4"        "age_5_9"       </span></span>
-<span><span class="co">#&gt;  [9] "age_10_14"      "age_15"         "age_16"         "age_17"        </span></span>
-<span><span class="co">#&gt; [13] "age_18"         "age_19"         "age_20_24"      "age_25_29"     </span></span>
-<span><span class="co">#&gt; [17] "age_30_34"      "age_35_39"      "age_40_44"      "age_45_49"     </span></span>
-<span><span class="co">#&gt; [21] "age_50_54"      "age_55_59"      "age_60_64"      "age_65_69"     </span></span>
-<span><span class="co">#&gt; [25] "age_70_74"      "age_75_79"      "age_80_84"      "age_85_89"     </span></span>
-<span><span class="co">#&gt; [29] "age_90plus"</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">icd10_usage_breakdowns</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_hesapc_icd10_breakdowns.html">get_hesapc_icd10_breakdowns</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="worked-examples">Worked examples<a class="anchor" aria-label="anchor" href="#worked-examples"></a>
@@ -271,7 +248,7 @@ usage by age group in England.
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Milan Wiedemann, Arina A. Tamborska, Rose Higgins, Viveck Kingsley, Louis Fisher, Lola Ojedele, Kunle Oreagba, Kaylee Poon, Wellcome Trust.</p>
+  <p>Developed by Milan Wiedemann, Arina A. Tamborska, Rose Higgins, Viveck Kingsley, Louis Fisher, Lola Ojedele, Kunle Oreagba, Kaylee Poon, Wellcome Trust, National Institute for Health and Care Research.</p>
 </div>
 
 <div class="pkgdown-footer-right">

@@ -1,41 +1,19 @@
-# How to use ICD-10 and OPCS-4 breakdowns
+# Analyse hospital admissions breakdowns
 
 ## Overview
 
 Breakdowns allow you to go beyond total usage counts and explore how
-ICD-10 and OPCS-4 codes are used across different patient groups and
-clinical contexts. For more information on all datasets available in
-this package see the [available
-datasets](https://opencodecounts.net/articles/available-datasets.md)
-vignette.
-
-1.  **Position**: Describe the count of main diagnosis (vs all dignoses)
-    for inpatient treatment and the main procedures (vs all procedures)
-    recorded for each available code;
-2.  **Sex**: female, male, and gender unknown;
-3.  **Age**: mostly 5-year age groups from 0 to 90 plus.
-
-See the full list of ICD-10 breakdowns in the results below. The same
-breakdowns are available for OPCS-4, but the position breakdowns are
-called `all_procedures` and `main_procedure` instead.
+diagnosis (ICD-10) and procedure (OPCS-4) codes in hospital admissions
+are used across different patient groups and clinical contexts. See
+[hospital admissions, diagnoses
+(ICD-10)](https://opencodecounts.net/articles/hesapc-icd10.html#breakdowns)
+and [hospital admissions, procedures
+(OPCS-4)](https://opencodecounts.net/articles/hesapc-opcs4.html#breakdowns)
+for the available breakdowns.
 
 ``` r
 
 icd10_usage_breakdowns <- get_hesapc_icd10_breakdowns()
-#> ℹ Downloading "hesapc_icd10_breakdowns" (v0.2.0)
-#> ✔ Downloading "hesapc_icd10_breakdowns" (v0.2.0) [378ms]
-#> 
-
-# Available breakdowns for ICD-10
-unique(icd10_usage_breakdowns$breakdown)
-#>  [1] "all_diagnoses"  "main_diagnosis" "male"           "female"        
-#>  [5] "gender_unknown" "age_0"          "age_1_4"        "age_5_9"       
-#>  [9] "age_10_14"      "age_15"         "age_16"         "age_17"        
-#> [13] "age_18"         "age_19"         "age_20_24"      "age_25_29"     
-#> [17] "age_30_34"      "age_35_39"      "age_40_44"      "age_45_49"     
-#> [21] "age_50_54"      "age_55_59"      "age_60_64"      "age_65_69"     
-#> [25] "age_70_74"      "age_75_79"      "age_80_84"      "age_85_89"     
-#> [29] "age_90plus"
 ```
 
 ## Worked examples

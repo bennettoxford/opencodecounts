@@ -6,24 +6,28 @@
 
 ### Dashboard
 
-- [How to use the Shiny
-  app](https://opencodecounts.net/articles/how-to-use-shiny-app.md):
+- [Use the
+  dashboard](https://opencodecounts.net/articles/how-to-use-shiny-app.md):
 
 ### Working with R
 
-- [How to use the R
+- [Use the R
   package](https://opencodecounts.net/articles/how-to-use-R-pkg.md):
-- [How to use ICD-10 and OPCS-4
+- [Analyse hospital admissions
   breakdowns](https://opencodecounts.net/articles/how-to-use-breakdowns.md):
-- [How to extract semantic tags from SNOMED CT
+- [Extract semantic tags from SNOMED CT
   descriptions](https://opencodecounts.net/articles/extract-snomedct-sem-tag.md):
 
-### Datasets
+### Available datasets
 
-- [Available datasets in
-  opencodecounts](https://opencodecounts.net/articles/available-datasets.md):
+- [Primary care (SNOMED
+  CT)](https://opencodecounts.net/articles/gp-snomed.md):
+- [Hospital admissions, diagnoses
+  (ICD-10)](https://opencodecounts.net/articles/hesapc-icd10.md):
+- [Hospital admissions, procedures
+  (OPCS-4)](https://opencodecounts.net/articles/hesapc-opcs4.md):
 
-### Manuscript
+### Background
 
 - [OpenCodeCounts: An openly accessible, interactive online tool and R
   package for analysing clinical code usage in

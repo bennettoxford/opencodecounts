@@ -2,14 +2,16 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  available-datasets: available-datasets.html
   extract-snomedct-sem-tag: extract-snomedct-sem-tag.html
+  gp-snomed: gp-snomed.html
+  hesapc-icd10: hesapc-icd10.html
+  hesapc-opcs4: hesapc-opcs4.html
   how-to-use-breakdowns: how-to-use-breakdowns.html
   how-to-use-R-pkg: how-to-use-R-pkg.html
   how-to-use-shiny-app: how-to-use-shiny-app.html
   articles/occ-manuscript: occ-manuscript.html
   articles/opencodecounts: opencodecounts.html
-last_built: 2026-12-29T13:06Z
+last_built: 2026-12-29T23:21Z
 urls:
   reference: https://opencodecounts.net/reference
   article: https://opencodecounts.net/articles

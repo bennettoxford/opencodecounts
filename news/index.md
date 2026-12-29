@@ -8,11 +8,7 @@
   Shiny app. Links to a selection look like
   `https://opencodecounts.net/?dataset=snomedct&codes=279991000000102`
   ([\#176](https://github.com/bennettoxford/opencodecounts/issues/176))
-- The old app page `articles/app.html` is removed
-- New “Get started” article
-- How-to guides are grouped into Dashboard, Working with R, Datasets and
-  Manuscript
-- The navbar links to this changelog
+- Improved website
 
 ## opencodecounts 0.10.0
 

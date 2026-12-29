@@ -1,10 +1,11 @@
-# How to use the R package
+# Use the R package
 
 ## First package installation
 
 ``` r
 
-remotes::install_github("bennettoxford/opencodecounts")
+# install.packages("pak")
+pak::pak("bennettoxford/opencodecounts")
 ```
 
 ## Setup
@@ -46,7 +47,7 @@ as_tibble(icd10_xix_codelist)
 
 ``` r
 
-# Filter ICD-10 code usage to only include
+# Filter hospital diagnosis (ICD-10) code usage to only include
 #  1. codes from icd10_xix_codelist
 #  2. code usage data from 2014 onwards
 df_icd10_xix <- get_hesapc_icd10() |>

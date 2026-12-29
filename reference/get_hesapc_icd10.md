@@ -3,8 +3,8 @@
 Downloads (if not already cached) and returns the yearly summary of
 4-character ICD-10 code usage from 1st April 2012 onwards. The code
 usage represents the annual count of all episodes which record the given
-ICD-10 code in any primary or secondary position. Restricted codes for
-which annual usage is not published have been removed.
+ICD-10 code in any primary or secondary position. Counts that are not
+published are shown as 5.
 
 - start_date:
 

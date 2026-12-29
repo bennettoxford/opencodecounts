@@ -22,6 +22,8 @@
 
 - **Wellcome Trust**. Funder.
 
+- **National Institute for Health and Care Research**. Funder.
+
 ## Citation
 
 Source:
@@ -29,15 +31,15 @@ Source:
 
 Tamborska AA, Higgins R, Boukari Y, Collins KK, Kingsley V, Ojedele L,
 Poon K, Oreagba K, Massey J, Schaffer A, Green A, Hulme W, MacKenna B,
-Curtis HJ, Fisher L, Goldacre B, Wiedemann M (2025). “OpenCodeCounts: An
-open-access, interactive online tool and R package for analysing
+Curtis HJ, Fisher L, Goldacre B, Wiedemann M (2026). “OpenCodeCounts: An
+openly accessible, interactive online tool and R package for analysing
 clinical code usage in England.” *medRxiv*.
 [doi:10.1101/2025.10.14.25338005](https://doi.org/10.1101/2025.10.14.25338005).
 
     @Article{,
-      title = {OpenCodeCounts: An open-access, interactive online tool and R package for analysing clinical code usage in England},
+      title = {OpenCodeCounts: An openly accessible, interactive online tool and R package for analysing clinical code usage in England},
       author = {Arina Anna Tamborska and Rose Higgins and Yamina Boukari and Kiana K Collins and Viveck Kingsley and Lola Ojedele and Kaylee Poon and Kunle Oreagba and Jon Massey and Andrea Schaffer and Amelia Green and William Hulme and Brian MacKenna and Helen J Curtis and Louis Fisher and Ben Goldacre and Milan Wiedemann},
       journal = {medRxiv},
-      year = {2025},
+      year = {2026},
       doi = {10.1101/2025.10.14.25338005},
     }

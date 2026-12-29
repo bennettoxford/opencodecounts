@@ -1,25 +1,32 @@
-# How to use the Shiny app
+# Use the dashboard
 
 ## Overview
 
-The `opencodecounts` Shiny app is an interactive tool for exploring
-clinical code usage data in England. It visualises trends over time and
-helps you search, filter, and analyse clinical codes from three major
-coding systems used in the NHS. It can be launched locally with the
+The OpenCodeCounts dashboard is a Shiny app for exploring clinical code
+usage data in England. It visualises trends over time and helps you
+search, filter, and analyse clinical codes from three major coding
+systems used in the NHS. It can be launched locally with the
 [`run_app()`](https://opencodecounts.net/reference/run_app.md) function
-or accessed online at <https://opencodecounts.net>.
+or accessed online at <https://opencodecounts.net>. Breakdowns of
+hospital admissions data by position, sex and age group are only
+available in the R package. See
+[`vignette("how-to-use-breakdowns")`](https://opencodecounts.net/articles/how-to-use-breakdowns.md).
 
 ## Step 1: Select data
 
-The Shiny app has a sidebar to select one of the available datasets
-(i.e., SNOMED CT, ICD-10, or OPCS-4) and search for a specific code or a
-collection of codes, including codelists from
-[OpenCodelists.org](http://opencodelists.org/).
+The dashboard has a sidebar to select a dataset and search for a
+specific code or a collection of codes, including codelists from
+[OpenCodelists.org](http://opencodelists.org/). The available datasets
+are:
+
+- Primary care (SNOMED CT)
+- Hospital admissions, diagnoses (ICD-10)
+- Hospital admissions, procedures (OPCS-4)
 
 ![\*\*Figure 1.\*\* Select dataset for
-anlysis.](img/shiny_app_datasets.png)
+analysis.](img/shiny_app_datasets.png)
 
-**Figure 1.** Select dataset for anlysis.
+**Figure 1.** Select dataset for analysis.
 
 ## Step 2: Select codes
 
@@ -65,9 +72,9 @@ table\*.](img/shiny_app_usage_table.png)
 **Figure 5.** Main page showing *Usage table*.
 
 **Selected codes**: Additionally, the app presents a structured list of
-all selected codes along with their descriptions and a column
-specifiying if usage data was reported. This list can be downloaded as a
-CSV file for use in EHR research or for upload to
+all selected codes along with their descriptions and a column specifying
+if usage data was reported. This list can be downloaded as a CSV file
+for use in EHR research or for upload to
 [OpenCodelists.org](http://opencodelists.org/).
 
 ![\*\*Figure 6.\*\* Main page showing \*Selected
@@ -97,10 +104,10 @@ codelist, because the app does not switch the dataset for you. A
 codelist replaces `codes`, `description` and `pattern`. The app ignores
 values it does not recognise.
 
-Reporting years are labelled as in the NHS Digital publications. For GP
-data (SNOMED CT), `2014-15` runs from 1 August 2014 to 31 July 2015. For
-hospital data (ICD-10 and OPCS-4), it runs from 1 April 2014 to 31 March
-2015.
+Reporting years are labelled as in the NHS England publications. For
+primary care data (SNOMED CT), `2014-15` runs from 1 August 2014 to 31
+July 2015. For hospital admissions data (ICD-10 and OPCS-4), it runs
+from 1 April 2014 to 31 March 2015.
 
 ## Find more information
 

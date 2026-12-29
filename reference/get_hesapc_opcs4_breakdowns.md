@@ -3,8 +3,7 @@
 Downloads (if not already cached) and returns the yearly summary of
 4-character OPCS-4 code usage with demographic breakdowns from 1st April
 2012 onwards. Includes breakdowns by procedure type (all/main), sex, and
-age group. Restricted codes for which annual usage is not published have
-been removed.
+age group. Counts that are not published are `NA`.
 
 - start_date:
 
@@ -31,7 +30,7 @@ been removed.
 
 - usage:
 
-  Annual count of code usage. NA where suppressed due to small numbers.
+  Annual count of code usage. `NA` where the count is not published.
 
 ## Usage
 
