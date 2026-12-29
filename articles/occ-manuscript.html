@@ -31,6 +31,10 @@
   .page-header h1 {
     margin-top: 3rem;
   }
+  /* pkgdown caps menus at 280px, which hides the end of How-to guides */
+  .dropdown-menu {
+    max-height: calc(100vh - 5rem);
+  }
   /* Shiny app in an iframe below the navbar, see pkgdown/index.md */
   .shiny-app-frame {
     position: fixed;
@@ -164,23 +168,23 @@
 Table 1: Available column names for datasets in the <em>opencodecounts</em> R package.
 </figcaption><div aria-describedby="tbl-datasets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="milovwwfkq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#milovwwfkq table {
+<div id="ljhtpxwqtr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ljhtpxwqtr table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#milovwwfkq thead, #milovwwfkq tbody, #milovwwfkq tfoot, #milovwwfkq tr, #milovwwfkq td, #milovwwfkq th {
+#ljhtpxwqtr thead, #ljhtpxwqtr tbody, #ljhtpxwqtr tfoot, #ljhtpxwqtr tr, #ljhtpxwqtr td, #ljhtpxwqtr th {
   border-style: none;
 }
 
-#milovwwfkq p {
+#ljhtpxwqtr p {
   margin: 0;
   padding: 0;
 }
 
-#milovwwfkq .gt_table {
+#ljhtpxwqtr .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -206,12 +210,12 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-left-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_caption {
+#ljhtpxwqtr .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#milovwwfkq .gt_title {
+#ljhtpxwqtr .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -223,7 +227,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-bottom-width: 0;
 }
 
-#milovwwfkq .gt_subtitle {
+#ljhtpxwqtr .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -235,7 +239,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-top-width: 0;
 }
 
-#milovwwfkq .gt_heading {
+#ljhtpxwqtr .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -247,13 +251,13 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-right-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_bottom_border {
+#ljhtpxwqtr .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_col_headings {
+#ljhtpxwqtr .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -268,7 +272,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-right-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_col_heading {
+#ljhtpxwqtr .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -288,7 +292,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   overflow-x: hidden;
 }
 
-#milovwwfkq .gt_column_spanner_outer {
+#ljhtpxwqtr .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -300,15 +304,15 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 4px;
 }
 
-#milovwwfkq .gt_column_spanner_outer:first-child {
+#ljhtpxwqtr .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#milovwwfkq .gt_column_spanner_outer:last-child {
+#ljhtpxwqtr .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#milovwwfkq .gt_column_spanner {
+#ljhtpxwqtr .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -320,11 +324,11 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   width: 100%;
 }
 
-#milovwwfkq .gt_spanner_row {
+#ljhtpxwqtr .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#milovwwfkq .gt_group_heading {
+#ljhtpxwqtr .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -350,7 +354,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   text-align: left;
 }
 
-#milovwwfkq .gt_empty_group_heading {
+#ljhtpxwqtr .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -365,15 +369,15 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   vertical-align: middle;
 }
 
-#milovwwfkq .gt_from_md > :first-child {
+#ljhtpxwqtr .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#milovwwfkq .gt_from_md > :last-child {
+#ljhtpxwqtr .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#milovwwfkq .gt_row {
+#ljhtpxwqtr .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -392,7 +396,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   overflow-x: hidden;
 }
 
-#milovwwfkq .gt_stub {
+#ljhtpxwqtr .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -405,7 +409,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#milovwwfkq .gt_stub_row_group {
+#ljhtpxwqtr .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -419,15 +423,15 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   vertical-align: top;
 }
 
-#milovwwfkq .gt_row_group_first td {
+#ljhtpxwqtr .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#milovwwfkq .gt_row_group_first th {
+#ljhtpxwqtr .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#milovwwfkq .gt_summary_row {
+#ljhtpxwqtr .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -437,16 +441,16 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#milovwwfkq .gt_first_summary_row {
+#ljhtpxwqtr .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_first_summary_row.thick {
+#ljhtpxwqtr .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#milovwwfkq .gt_last_summary_row {
+#ljhtpxwqtr .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -456,7 +460,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-bottom-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_grand_summary_row {
+#ljhtpxwqtr .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -466,7 +470,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#milovwwfkq .gt_first_grand_summary_row {
+#ljhtpxwqtr .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -476,7 +480,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-top-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_last_grand_summary_row_top {
+#ljhtpxwqtr .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -486,11 +490,11 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-bottom-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_striped {
+#ljhtpxwqtr .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#milovwwfkq .gt_table_body {
+#ljhtpxwqtr .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -499,7 +503,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-bottom-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_footnotes {
+#ljhtpxwqtr .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -513,7 +517,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-right-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_footnote {
+#ljhtpxwqtr .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -522,7 +526,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#milovwwfkq .gt_sourcenotes {
+#ljhtpxwqtr .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -536,7 +540,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-right-color: #D3D3D3;
 }
 
-#milovwwfkq .gt_sourcenote {
+#ljhtpxwqtr .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -544,72 +548,72 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#milovwwfkq .gt_left {
+#ljhtpxwqtr .gt_left {
   text-align: left;
 }
 
-#milovwwfkq .gt_center {
+#ljhtpxwqtr .gt_center {
   text-align: center;
 }
 
-#milovwwfkq .gt_right {
+#ljhtpxwqtr .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#milovwwfkq .gt_font_normal {
+#ljhtpxwqtr .gt_font_normal {
   font-weight: normal;
 }
 
-#milovwwfkq .gt_font_bold {
+#ljhtpxwqtr .gt_font_bold {
   font-weight: bold;
 }
 
-#milovwwfkq .gt_font_italic {
+#ljhtpxwqtr .gt_font_italic {
   font-style: italic;
 }
 
-#milovwwfkq .gt_super {
+#ljhtpxwqtr .gt_super {
   font-size: 65%;
 }
 
-#milovwwfkq .gt_footnote_marks {
+#ljhtpxwqtr .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#milovwwfkq .gt_asterisk {
+#ljhtpxwqtr .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#milovwwfkq .gt_indent_1 {
+#ljhtpxwqtr .gt_indent_1 {
   text-indent: 5px;
 }
 
-#milovwwfkq .gt_indent_2 {
+#ljhtpxwqtr .gt_indent_2 {
   text-indent: 10px;
 }
 
-#milovwwfkq .gt_indent_3 {
+#ljhtpxwqtr .gt_indent_3 {
   text-indent: 15px;
 }
 
-#milovwwfkq .gt_indent_4 {
+#ljhtpxwqtr .gt_indent_4 {
   text-indent: 20px;
 }
 
-#milovwwfkq .gt_indent_5 {
+#ljhtpxwqtr .gt_indent_5 {
   text-indent: 25px;
 }
 
-#milovwwfkq .katex-display {
+#ljhtpxwqtr .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#milovwwfkq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ljhtpxwqtr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -721,23 +725,23 @@ Secondary care
 Table 2: Main functions of the <em>opencodecounts</em> R package.
 </figcaption><div aria-describedby="tbl-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="jrzzkmuepk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#jrzzkmuepk table {
+<div id="ecoobdahwu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ecoobdahwu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#jrzzkmuepk thead, #jrzzkmuepk tbody, #jrzzkmuepk tfoot, #jrzzkmuepk tr, #jrzzkmuepk td, #jrzzkmuepk th {
+#ecoobdahwu thead, #ecoobdahwu tbody, #ecoobdahwu tfoot, #ecoobdahwu tr, #ecoobdahwu td, #ecoobdahwu th {
   border-style: none;
 }
 
-#jrzzkmuepk p {
+#ecoobdahwu p {
   margin: 0;
   padding: 0;
 }
 
-#jrzzkmuepk .gt_table {
+#ecoobdahwu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -763,12 +767,12 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-left-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_caption {
+#ecoobdahwu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#jrzzkmuepk .gt_title {
+#ecoobdahwu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -780,7 +784,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-bottom-width: 0;
 }
 
-#jrzzkmuepk .gt_subtitle {
+#ecoobdahwu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -792,7 +796,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-top-width: 0;
 }
 
-#jrzzkmuepk .gt_heading {
+#ecoobdahwu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -804,13 +808,13 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-right-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_bottom_border {
+#ecoobdahwu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_col_headings {
+#ecoobdahwu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -825,7 +829,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-right-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_col_heading {
+#ecoobdahwu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -845,7 +849,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   overflow-x: hidden;
 }
 
-#jrzzkmuepk .gt_column_spanner_outer {
+#ecoobdahwu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -857,15 +861,15 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 4px;
 }
 
-#jrzzkmuepk .gt_column_spanner_outer:first-child {
+#ecoobdahwu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#jrzzkmuepk .gt_column_spanner_outer:last-child {
+#ecoobdahwu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#jrzzkmuepk .gt_column_spanner {
+#ecoobdahwu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -877,11 +881,11 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   width: 100%;
 }
 
-#jrzzkmuepk .gt_spanner_row {
+#ecoobdahwu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#jrzzkmuepk .gt_group_heading {
+#ecoobdahwu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -907,7 +911,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   text-align: left;
 }
 
-#jrzzkmuepk .gt_empty_group_heading {
+#ecoobdahwu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -922,15 +926,15 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   vertical-align: middle;
 }
 
-#jrzzkmuepk .gt_from_md > :first-child {
+#ecoobdahwu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#jrzzkmuepk .gt_from_md > :last-child {
+#ecoobdahwu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#jrzzkmuepk .gt_row {
+#ecoobdahwu .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -949,7 +953,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   overflow-x: hidden;
 }
 
-#jrzzkmuepk .gt_stub {
+#ecoobdahwu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -962,7 +966,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#jrzzkmuepk .gt_stub_row_group {
+#ecoobdahwu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -976,15 +980,15 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   vertical-align: top;
 }
 
-#jrzzkmuepk .gt_row_group_first td {
+#ecoobdahwu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#jrzzkmuepk .gt_row_group_first th {
+#ecoobdahwu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#jrzzkmuepk .gt_summary_row {
+#ecoobdahwu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -994,16 +998,16 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#jrzzkmuepk .gt_first_summary_row {
+#ecoobdahwu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_first_summary_row.thick {
+#ecoobdahwu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#jrzzkmuepk .gt_last_summary_row {
+#ecoobdahwu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1013,7 +1017,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-bottom-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_grand_summary_row {
+#ecoobdahwu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1023,7 +1027,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#jrzzkmuepk .gt_first_grand_summary_row {
+#ecoobdahwu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1033,7 +1037,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-top-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_last_grand_summary_row_top {
+#ecoobdahwu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1043,11 +1047,11 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-bottom-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_striped {
+#ecoobdahwu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#jrzzkmuepk .gt_table_body {
+#ecoobdahwu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1056,7 +1060,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-bottom-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_footnotes {
+#ecoobdahwu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1070,7 +1074,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-right-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_footnote {
+#ecoobdahwu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1079,7 +1083,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#jrzzkmuepk .gt_sourcenotes {
+#ecoobdahwu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1093,7 +1097,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-right-color: #D3D3D3;
 }
 
-#jrzzkmuepk .gt_sourcenote {
+#ecoobdahwu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1101,72 +1105,72 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#jrzzkmuepk .gt_left {
+#ecoobdahwu .gt_left {
   text-align: left;
 }
 
-#jrzzkmuepk .gt_center {
+#ecoobdahwu .gt_center {
   text-align: center;
 }
 
-#jrzzkmuepk .gt_right {
+#ecoobdahwu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#jrzzkmuepk .gt_font_normal {
+#ecoobdahwu .gt_font_normal {
   font-weight: normal;
 }
 
-#jrzzkmuepk .gt_font_bold {
+#ecoobdahwu .gt_font_bold {
   font-weight: bold;
 }
 
-#jrzzkmuepk .gt_font_italic {
+#ecoobdahwu .gt_font_italic {
   font-style: italic;
 }
 
-#jrzzkmuepk .gt_super {
+#ecoobdahwu .gt_super {
   font-size: 65%;
 }
 
-#jrzzkmuepk .gt_footnote_marks {
+#ecoobdahwu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#jrzzkmuepk .gt_asterisk {
+#ecoobdahwu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#jrzzkmuepk .gt_indent_1 {
+#ecoobdahwu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#jrzzkmuepk .gt_indent_2 {
+#ecoobdahwu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#jrzzkmuepk .gt_indent_3 {
+#ecoobdahwu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#jrzzkmuepk .gt_indent_4 {
+#ecoobdahwu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#jrzzkmuepk .gt_indent_5 {
+#ecoobdahwu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#jrzzkmuepk .katex-display {
+#ecoobdahwu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#jrzzkmuepk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ecoobdahwu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

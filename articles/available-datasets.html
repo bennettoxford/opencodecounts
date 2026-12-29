@@ -28,6 +28,10 @@
   .page-header h1 {
     margin-top: 3rem;
   }
+  /* pkgdown caps menus at 280px, which hides the end of How-to guides */
+  .dropdown-menu {
+    max-height: calc(100vh - 5rem);
+  }
   /* Shiny app in an iframe below the navbar, see pkgdown/index.md */
   .shiny-app-frame {
     position: fixed;
@@ -171,7 +175,7 @@ Digital, for data pre-processing see
 <code class="sourceCode R"><span><span class="co"># Return SNOMED code usage data</span></span>
 <span><span class="fu"><a href="../reference/get_gp_snomed.html">get_gp_snomed</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Downloading <span style="color: #0000BB;">"gp_snomed"</span> (v0.2.0)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Downloading <span style="color: #0000BB;">"gp_snomed"</span> (v0.2.0) <span style="color: #B2B2B2;">[417ms]</span></span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Downloading <span style="color: #0000BB;">"gp_snomed"</span> (v0.2.0) <span style="color: #B2B2B2;">[469ms]</span></span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1,857,443 × 7</span></span></span>
 <span><span class="co">#&gt;    start_date end_date   snomed_code      description      usage active_at_start</span></span>
@@ -219,7 +223,7 @@ Digital, for data pre-processing see
 <code class="sourceCode R"><span><span class="co"># Return ICD-10 code usage data</span></span>
 <span><span class="fu"><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Downloading <span style="color: #0000BB;">"hesapc_icd10"</span> (v0.2.0)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Downloading <span style="color: #0000BB;">"hesapc_icd10"</span> (v0.2.0) <span style="color: #B2B2B2;">[144ms]</span></span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Downloading <span style="color: #0000BB;">"hesapc_icd10"</span> (v0.2.0) <span style="color: #B2B2B2;">[181ms]</span></span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 158,849 × 5</span></span></span>
 <span><span class="co">#&gt;    start_date end_date   icd10_code description                            usage</span></span>
@@ -261,7 +265,7 @@ Digital, for the data pre-processing see
 <code class="sourceCode R"><span><span class="co"># Return OPCS-4 code usage data</span></span>
 <span><span class="fu"><a href="../reference/get_hesapc_opcs4.html">get_hesapc_opcs4</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Downloading <span style="color: #0000BB;">"hesapc_opcs4"</span> (v0.2.0)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Downloading <span style="color: #0000BB;">"hesapc_opcs4"</span> (v0.2.0) <span style="color: #B2B2B2;">[126ms]</span></span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Downloading <span style="color: #0000BB;">"hesapc_opcs4"</span> (v0.2.0) <span style="color: #B2B2B2;">[161ms]</span></span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 125,925 × 5</span></span></span>
 <span><span class="co">#&gt;    start_date end_date   opcs4_code description                            usage</span></span>

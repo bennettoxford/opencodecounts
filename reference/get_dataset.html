@@ -18,6 +18,10 @@ inst/app-data/ (see get_app_dataset() for the app's fast path)."><meta property=
   .page-header h1 {
     margin-top: 3rem;
   }
+  /* pkgdown caps menus at 280px, which hides the end of How-to guides */
+  .dropdown-menu {
+    max-height: calc(100vh - 5rem);
+  }
   /* Shiny app in an iframe below the navbar, see pkgdown/index.md */
   .shiny-app-frame {
     position: fixed;
