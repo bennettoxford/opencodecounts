@@ -19,8 +19,7 @@ A tibble
 Downloads (if not already cached) and returns the yearly summary of
 4-character OPCS-4 code usage with demographic breakdowns from 1st April
 2012 onwards. Includes breakdowns by procedure type (all/main), sex, and
-age group. Restricted codes for which annual usage is not published have
-been removed.
+age group. Counts that are not published are \code{NA}.
 \describe{
 \item{start_date}{Start date of code usage count}
 \item{end_date}{End date of code usage count}
@@ -29,7 +28,7 @@ Note that the punctuation from the code has been removed for compatibility with 
 \item{description}{Description of the OPCS-4 Code}
 \item{breakdown}{Type of breakdown: all_procedures, main_procedure, male, female,
 gender_unknown, or age groups (age_0, age_1_4, age_5_9, ..., age_85_89, age_90plus)}
-\item{usage}{Annual count of code usage. NA where suppressed due to small numbers.}
+\item{usage}{Annual count of code usage. \code{NA} where the count is not published.}
 }
 }
 \examples{

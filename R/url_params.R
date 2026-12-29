@@ -130,7 +130,7 @@ parse_codelist_param <- function(x) {
 
 #' Parse a reporting year URL parameter
 #'
-#' Reporting years are labelled as in NHS Digital publications, e.g.
+#' Reporting years are labelled as in NHS England publications, e.g.
 #' `"2014-15"`. The months differ by dataset. GP data runs from August to
 #' July and hospital data from April to March.
 #'

@@ -1,4 +1,6 @@
-#' Run `opencodecounts` [Shiny App](https://milanwiedemann-opencodecounts.share.connect.posit.cloud/) locally
+#' Run the OpenCodeCounts [dashboard](https://opencodecounts.net) locally
+#'
+#' The dashboard is a Shiny app.
 #'
 #' @export
 run_app <- function() {

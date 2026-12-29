@@ -19,8 +19,8 @@ A tibble
 Downloads (if not already cached) and returns the yearly summary of
 4-character OPCS-4 code usage from 1st April 2012 onwards. The code usage
 represents the total annual count of each procedure, recorded across the
-primary and the secondary procedure positions. Restricted codes for which
-annual usage is not published have been removed.
+primary and the secondary procedure positions.
+Counts that are not published are shown as 5.
 \describe{
 \item{start_date}{Start date of code usage count}
 \item{end_date}{End date of code usage count}

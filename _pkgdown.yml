@@ -48,6 +48,11 @@ template:
         }
       </style>
 
+# Keep old links in Shiny app working
+# I can delete this once I redeploy the app
+redirects:
+- ["articles/available-datasets.html", "articles/opencodecounts.html#available-datasets"]
+
 reference:
 - title: Datasets with total counts
   contents:
@@ -63,7 +68,7 @@ reference:
   - get_codelist
   - read_codelists
   - check_codelists
-- title: Shiny App
+- title: Dashboard
   contents:
   - run_app
 - title: Helper functions
@@ -96,46 +101,55 @@ articles:
   - how-to-use-R-pkg
   - how-to-use-breakdowns
   - extract-snomedct-sem-tag
-- title: Datasets
+- title: Available datasets
   contents:
-  - available-datasets
-- title: Manuscript
+  - gp-snomed
+  - hesapc-icd10
+  - hesapc-opcs4
+- title: Background
   contents:
   - articles/occ-manuscript
 
 navbar:
   structure:
-    left: [shiny_app, intro, articles, reference, news]
+    left: [shiny_app, intro, articles, datasets, reference, news]
     right: [search, github]
 
   components:
     shiny_app:
-      text: "Shiny App"
+      text: "Dashboard"
       href: index.html
 
-    reference:
-      text: "Function reference"
-      href: reference/index.html
+    news:
+      text: "News"
+      href: news/index.html
 
     articles:
       text: "How-to guides"
       menu:
         - text: "Dashboard"
-        - text: "How to use the Shiny app"
+        - text: "Use the dashboard"
           href: articles/how-to-use-shiny-app.html
         - text: "---"
         - text: "Working with R"
-        - text: "How to use the R package"
+        - text: "Use the R package"
           href: articles/how-to-use-R-pkg.html
-        - text: "How to use ICD-10 and OPCS-4 breakdowns"
+        - text: "Analyse hospital admissions breakdowns"
           href: articles/how-to-use-breakdowns.html
-        - text: "How to extract SNOMED CT semantic tag in R"
+        - text: "Extract semantic tags from SNOMED CT descriptions"
           href: articles/extract-snomedct-sem-tag.html
+
+    datasets:
+      text: "Datasets"
+      menu:
+        - text: "Available datasets"
+        - text: "Primary care (SNOMED CT)"
+          href: articles/gp-snomed.html
+        - text: "Hospital admissions, diagnoses (ICD-10)"
+          href: articles/hesapc-icd10.html
+        - text: "Hospital admissions, procedures (OPCS-4)"
+          href: articles/hesapc-opcs4.html
         - text: "---"
-        - text: "Datasets"
-        - text: "Learn about the available datasets"
-          href: articles/available-datasets.html
-        - text: "---"
-        - text: "Manuscript"
-        - text: "OpenCodeCounts manuscript"
+        - text: "Background"
+        - text: "OpenCodeCounts paper"
           href: articles/occ-manuscript.html

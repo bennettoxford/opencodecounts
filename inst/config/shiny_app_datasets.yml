@@ -2,7 +2,7 @@
 
 datasets:
   snomedct:
-    label: "General practice (SNOMED CT)"
+    label: "Primary care (SNOMED CT)"
     dataset: "gp_snomed"
     get_function: "get_gp_snomed"
     code_column: "snomed_code"

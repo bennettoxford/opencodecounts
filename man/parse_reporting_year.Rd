@@ -14,7 +14,7 @@ Integer year in which the reporting year ends, e.g. \code{2015L}, or
 \code{NULL} when \code{x} is not a reporting year
 }
 \description{
-Reporting years are labelled as in NHS Digital publications, e.g.
+Reporting years are labelled as in NHS England publications, e.g.
 \code{"2014-15"}. The months differ by dataset. GP data runs from August to
 July and hospital data from April to March.
 }

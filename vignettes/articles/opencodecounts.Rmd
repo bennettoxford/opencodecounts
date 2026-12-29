@@ -7,17 +7,24 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
+library(opencodecounts)
 ```
 
 OpenCodeCounts shows how often clinical codes are used in England each year.
-It covers SNOMED CT codes in general practice and ICD-10 and OPCS-4 codes in hospital admissions.
-The data comes from NHS England.
+The data comes from the yearly summaries published by NHS England.
+Our [OpenCodeCounts paper](occ-manuscript.html) describes the background, the data and example uses in more detail.
+
+## Available datasets
+
+Read more about each dataset: Primary care (SNOMED CT): `vignette("gp-snomed")`, Hospital admissions, diagnoses (ICD-10): `vignette("hesapc-icd10")`, and Hospital admissions, procedures (OPCS-4): `vignette("hesapc-opcs4")`.
+
+```{r, child = "_datasets-table.Rmd"}
+```
 
 ## Use the dashboard
 
-Open the [dashboard](https://opencodecounts.net/) in your browser.
-You do not need to install anything.
-[How to use the Shiny app](how-to-use-shiny-app.html) explains each part of it.
+The dashboard is a Shiny app. Open it with the "Dashboard" tab at the top of this page, or go to <https://opencodecounts.net> in your browser.
+You can also run it locally with `run_app()` from the R package, for more see `vignette("how-to-use-shiny-app")`.
 
 ## Use the R package
 
@@ -28,7 +35,7 @@ Install the package from GitHub.
 pak::pak("bennettoxford/opencodecounts")
 ```
 
-Load the yearly counts of ICD-10 codes in hospital admissions.
+Load the yearly counts of diagnosis codes (ICD-10) in hospital admissions.
 
 ```{r, message = FALSE}
 library(opencodecounts)
@@ -38,6 +45,5 @@ get_hesapc_icd10()
 
 ## Next steps
 
-- [How to use the R package](how-to-use-R-pkg.html)
-- [Available datasets](available-datasets.html)
-- [Function reference](../reference/index.html)
+- `vignette("how-to-use-R-pkg")` shows more examples in R
+- [Reference](../reference/index.html) lists all functions

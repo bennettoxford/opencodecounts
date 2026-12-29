@@ -12,7 +12,7 @@ test_that("dataset_choices() returns dataset ids named by their label", {
   expect_equal(
     choices,
     c(
-      "General practice (SNOMED CT)" = "snomedct",
+      "Primary care (SNOMED CT)" = "snomedct",
       "Hospital admissions, diagnoses (ICD-10)" = "icd10",
       "Hospital admissions, procedures (OPCS-4)" = "opcs4"
     )

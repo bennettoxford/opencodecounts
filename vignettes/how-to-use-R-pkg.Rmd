@@ -1,5 +1,5 @@
 ---
-title: "How to use the R package"
+title: "Use the R package"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{how-to-use-R-pkg}
@@ -17,7 +17,8 @@ knitr::opts_chunk$set(
 ## First package installation
 
 ```{r eval = FALSE}
-remotes::install_github("bennettoxford/opencodecounts")
+# install.packages("pak")
+pak::pak("bennettoxford/opencodecounts")
 ```
 
 ## Setup
@@ -42,7 +43,7 @@ as_tibble(icd10_xix_codelist)
 ## Filter code usage data
 
 ```{r select-xix}
-# Filter ICD-10 code usage to only include
+# Filter hospital diagnosis (ICD-10) code usage to only include
 #  1. codes from icd10_xix_codelist
 #  2. code usage data from 2014 onwards
 df_icd10_xix <- get_hesapc_icd10() |>
