@@ -44,7 +44,7 @@ some time as it downloads the data).
     following the existing pattern
 2.  Add an entry to `tidy_data_sources.yml`. Set `publication` to the
     `raw_<name>.yml` base name and `variant` to `usage` or `breakdowns`.
-    [`get_raw_source_periods()`](https://bennettoxford.github.io/opencodecounts/reference/get_raw_source_periods.md)
+    [`get_raw_source_periods()`](https://opencodecounts.net/reference/get_raw_source_periods.md)
     reads both.
 3.  Export a `get_<name>()` function in `R/get-data.R`
 4.  `just release` to publish it
@@ -57,7 +57,7 @@ content word instead: `qof_registers`.
 
 ## Checking codelists
 
-[`check_codelists()`](https://bennettoxford.github.io/opencodecounts/reference/check_codelists.md)
+[`check_codelists()`](https://opencodecounts.net/reference/check_codelists.md)
 uses the SNOMED CT History Substitution Table from NHS TRUD (Technology
 Reference data Update Distribution) item 276.
 `data-raw/snomed_history.R` builds it as the `snomed_history` dataset,
@@ -73,7 +73,7 @@ new `gp_snomed` release, so new codes with usage are included.
 
 Building it is the only step that needs an API key. Add
 `TRUD_API_KEY=your-key` to `~/.Renviron` and restart R. Users of
-[`check_codelists()`](https://bennettoxford.github.io/opencodecounts/reference/check_codelists.md)
+[`check_codelists()`](https://opencodecounts.net/reference/check_codelists.md)
 do not need a key.
 
 The `is_not_selected_with_usage` column in `R/check-codelists.R` sets
@@ -88,7 +88,7 @@ ID. A codelist that moved to a new owner is not found, so it is skipped
 and listed in the report.
 
 Codelist CSV files do not all have the same layout.
-[`rename_code_column()`](https://bennettoxford.github.io/opencodecounts/reference/rename_code_column.md)
+[`rename_code_column()`](https://opencodecounts.net/reference/rename_code_column.md)
 in `R/opencodelists.R` drops unnamed columns, such as a saved pandas
 index, and then uses the `code` column, or the first column if there is
 none.
@@ -101,9 +101,9 @@ the terminal.
 
 ## Running the app locally
 
-[`run_app()`](https://bennettoxford.github.io/opencodecounts/reference/run_app.md)
-downloads and caches data like any other user. Run
-[`cache_clear()`](https://bennettoxford.github.io/opencodecounts/reference/cache_clear.md)
+[`run_app()`](https://opencodecounts.net/reference/run_app.md) downloads
+and caches data like any other user. Run
+[`cache_clear()`](https://opencodecounts.net/reference/cache_clear.md)
 first if you want to test against data you just published.
 
 ## Deploying
@@ -113,7 +113,7 @@ first if you want to test against data you just published.
 Cloud. This means the hosted app reads data straight off disk and never
 calls GitHub at runtime, so a restart doesn’t need to download anything
 first. It leaves out `snomed_history`, because only
-[`check_codelists()`](https://bennettoxford.github.io/opencodecounts/reference/check_codelists.md)
+[`check_codelists()`](https://opencodecounts.net/reference/check_codelists.md)
 uses it. `just deploy` deploys the main app, `just deploy beta` deploys
 a separate beta app. The first time you deploy from a machine, you need
 to link your Posit Connect Cloud account by running

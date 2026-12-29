@@ -21,4 +21,4 @@ A tibble
 ## Details
 
 Renamed to
-[`get_hesapc_icd10()`](https://bennettoxford.github.io/opencodecounts/reference/get_hesapc_icd10.md).
+[`get_hesapc_icd10()`](https://opencodecounts.net/reference/get_hesapc_icd10.md).

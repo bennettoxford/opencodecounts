@@ -21,4 +21,4 @@ A tibble
 ## Details
 
 Renamed to
-[`get_gp_snomed()`](https://bennettoxford.github.io/opencodecounts/reference/get_gp_snomed.md).
+[`get_gp_snomed()`](https://opencodecounts.net/reference/get_gp_snomed.md).

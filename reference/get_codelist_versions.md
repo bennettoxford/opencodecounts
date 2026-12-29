@@ -14,7 +14,7 @@ get_codelist_versions(codelist_org)
 - codelist_org:
 
   String, organisation from
-  [`get_codelist_organisation()`](https://bennettoxford.github.io/opencodecounts/reference/get_codelist_organisation.md)
+  [`get_codelist_organisation()`](https://opencodecounts.net/reference/get_codelist_organisation.md)
 
 ## Value
 

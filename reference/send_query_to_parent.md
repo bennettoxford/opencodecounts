@@ -19,4 +19,4 @@ send_query_to_parent(session, query)
 - query:
 
   String, as returned by
-  [`format_url_params()`](https://bennettoxford.github.io/opencodecounts/reference/format_url_params.md)
+  [`format_url_params()`](https://opencodecounts.net/reference/format_url_params.md)

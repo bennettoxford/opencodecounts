@@ -3,7 +3,7 @@
 Used by `just deploy` to populate `inst/app-data/` before deploying the
 Shiny app, so the hosted app ships with its data instead of downloading
 it on every cold start (see
-[`get_local_data_path()`](https://bennettoxford.github.io/opencodecounts/reference/get_local_data_path.md)).
+[`get_local_data_path()`](https://opencodecounts.net/reference/get_local_data_path.md)).
 Always uses the released version from `tidy_data_sources.yml`,
 downloading it first if it isn't already in the local cache - never
 bundles unreleased data.

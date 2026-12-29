@@ -13,7 +13,7 @@ format_url_params(params)
 - params:
 
   Named list of parameter values, as returned by
-  [`parse_url_params()`](https://bennettoxford.github.io/opencodecounts/reference/parse_url_params.md)
+  [`parse_url_params()`](https://opencodecounts.net/reference/parse_url_params.md)
 
 ## Value
 

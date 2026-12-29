@@ -18,7 +18,7 @@ select_end_dates(end_dates, from = NULL, to = NULL)
 
   Integer years in which the first and last reporting year end, as
   returned by
-  [`parse_reporting_year()`](https://bennettoxford.github.io/opencodecounts/reference/parse_reporting_year.md),
+  [`parse_reporting_year()`](https://opencodecounts.net/reference/parse_reporting_year.md),
   or `NULL` for the first or last year in the data
 
 ## Value

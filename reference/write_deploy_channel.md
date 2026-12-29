@@ -2,7 +2,7 @@
 
 Used by `just deploy` to write `deploy.yml` into `inst/app-data/`, so
 the deployed app knows whether it is the beta app (see
-[`get_app_channel()`](https://bennettoxford.github.io/opencodecounts/reference/get_app_channel.md)).
+[`get_app_channel()`](https://opencodecounts.net/reference/get_app_channel.md)).
 
 ## Usage
 

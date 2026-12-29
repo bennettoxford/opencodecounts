@@ -1,7 +1,7 @@
 # Which app is running
 
 Reads the `deploy.yml` that
-[`write_deploy_channel()`](https://bennettoxford.github.io/opencodecounts/reference/write_deploy_channel.md)
+[`write_deploy_channel()`](https://opencodecounts.net/reference/write_deploy_channel.md)
 writes during `just deploy`. Local runs have no such file, so they count
 as main.
 

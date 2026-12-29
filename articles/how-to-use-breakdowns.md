@@ -6,7 +6,7 @@ Breakdowns allow you to go beyond total usage counts and explore how
 ICD-10 and OPCS-4 codes are used across different patient groups and
 clinical contexts. For more information on all datasets available in
 this package see the [available
-datasets](https://bennettoxford.github.io/opencodecounts/articles/available-datasets.md)
+datasets](https://opencodecounts.net/articles/available-datasets.md)
 vignette.
 
 1.  **Position**: Describe the count of main diagnosis (vs all dignoses)
@@ -23,7 +23,7 @@ called `all_procedures` and `main_procedure` instead.
 
 icd10_usage_breakdowns <- get_hesapc_icd10_breakdowns()
 #> ℹ Downloading "hesapc_icd10_breakdowns" (v0.2.0)
-#> ✔ Downloading "hesapc_icd10_breakdowns" (v0.2.0) [454ms]
+#> ✔ Downloading "hesapc_icd10_breakdowns" (v0.2.0) [259ms]
 #> 
 
 # Available breakdowns for ICD-10

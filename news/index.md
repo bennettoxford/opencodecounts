@@ -1,5 +1,19 @@
 # Changelog
 
+## opencodecounts 0.11.0
+
+### Website
+
+- The website is now at <https://opencodecounts.net> and opens with the
+  Shiny app. Links to a selection look like
+  `https://opencodecounts.net/?dataset=snomedct&codes=279991000000102`
+  ([\#176](https://github.com/bennettoxford/opencodecounts/issues/176))
+- The old app page `articles/app.html` is removed
+- New “Get started” article
+- How-to guides are grouped into Dashboard, Working with R, Datasets and
+  Manuscript
+- The navbar links to this changelog
+
 ## opencodecounts 0.10.0
 
 ### Codelist checks (experimental)
@@ -8,7 +22,7 @@ These functions and the terminal command are experimental, so their
 output may change.
 
 - New
-  [`check_codelists()`](https://bennettoxford.github.io/opencodecounts/reference/check_codelists.md)
+  [`check_codelists()`](https://opencodecounts.net/reference/check_codelists.md)
   finds old or new SNOMED CT codes with GP usage that are linked to
   codes in a codelist but not selected.
 - New terminal command `opencodecounts codelists check`. Add `--url` to
@@ -24,9 +38,9 @@ output may change.
 
 ### Bug fixes
 
-- [`get_codelist()`](https://bennettoxford.github.io/opencodecounts/reference/get_codelist.md)
+- [`get_codelist()`](https://opencodecounts.net/reference/get_codelist.md)
   and
-  [`read_codelists()`](https://bennettoxford.github.io/opencodecounts/reference/read_codelists.md)
+  [`read_codelists()`](https://opencodecounts.net/reference/read_codelists.md)
   read CSV files with an unnamed index column
   ([\#165](https://github.com/bennettoxford/opencodecounts/issues/165))
 
@@ -41,7 +55,7 @@ July 2026).
 
 ### New data
 
-[`get_gp_snomed()`](https://bennettoxford.github.io/opencodecounts/reference/get_gp_snomed.md)
+[`get_gp_snomed()`](https://opencodecounts.net/reference/get_gp_snomed.md)
 now includes 2025-26 (1 August 2025 to 31 July 2026). The dataset
 version is now 0.2.0. Use `get_gp_snomed(version = "0.1.0")` for the
 previous release.
@@ -55,14 +69,14 @@ name says both where the data comes from and what codes it contains:
 
 | Old name | New name |
 |----|----|
-| [`get_snomed_usage()`](https://bennettoxford.github.io/opencodecounts/reference/get_snomed_usage.md) | [`get_gp_snomed()`](https://bennettoxford.github.io/opencodecounts/reference/get_gp_snomed.md) |
-| [`get_icd10_usage()`](https://bennettoxford.github.io/opencodecounts/reference/get_icd10_usage.md) | [`get_hesapc_icd10()`](https://bennettoxford.github.io/opencodecounts/reference/get_hesapc_icd10.md) |
-| [`get_icd10_usage_breakdowns()`](https://bennettoxford.github.io/opencodecounts/reference/get_icd10_usage_breakdowns.md) | [`get_hesapc_icd10_breakdowns()`](https://bennettoxford.github.io/opencodecounts/reference/get_hesapc_icd10_breakdowns.md) |
-| [`get_opcs4_usage()`](https://bennettoxford.github.io/opencodecounts/reference/get_opcs4_usage.md) | [`get_hesapc_opcs4()`](https://bennettoxford.github.io/opencodecounts/reference/get_hesapc_opcs4.md) |
-| [`get_opcs4_usage_breakdowns()`](https://bennettoxford.github.io/opencodecounts/reference/get_opcs4_usage_breakdowns.md) | [`get_hesapc_opcs4_breakdowns()`](https://bennettoxford.github.io/opencodecounts/reference/get_hesapc_opcs4_breakdowns.md) |
+| [`get_snomed_usage()`](https://opencodecounts.net/reference/get_snomed_usage.md) | [`get_gp_snomed()`](https://opencodecounts.net/reference/get_gp_snomed.md) |
+| [`get_icd10_usage()`](https://opencodecounts.net/reference/get_icd10_usage.md) | [`get_hesapc_icd10()`](https://opencodecounts.net/reference/get_hesapc_icd10.md) |
+| [`get_icd10_usage_breakdowns()`](https://opencodecounts.net/reference/get_icd10_usage_breakdowns.md) | [`get_hesapc_icd10_breakdowns()`](https://opencodecounts.net/reference/get_hesapc_icd10_breakdowns.md) |
+| [`get_opcs4_usage()`](https://opencodecounts.net/reference/get_opcs4_usage.md) | [`get_hesapc_opcs4()`](https://opencodecounts.net/reference/get_hesapc_opcs4.md) |
+| [`get_opcs4_usage_breakdowns()`](https://opencodecounts.net/reference/get_opcs4_usage_breakdowns.md) | [`get_hesapc_opcs4_breakdowns()`](https://opencodecounts.net/reference/get_hesapc_opcs4_breakdowns.md) |
 
 Old names still work but warn once per session.
-[`available_versions()`](https://bennettoxford.github.io/opencodecounts/reference/available_versions.md)
+[`available_versions()`](https://opencodecounts.net/reference/available_versions.md)
 now takes the new dataset keys (e.g. `"hesapc_icd10"`).
 
 ### Messaging

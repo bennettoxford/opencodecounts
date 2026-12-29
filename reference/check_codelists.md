@@ -62,7 +62,7 @@ check_codelists_url(
 - data_version:
 
   String, version of the
-  [`get_gp_snomed()`](https://bennettoxford.github.io/opencodecounts/reference/get_gp_snomed.md)
+  [`get_gp_snomed()`](https://opencodecounts.net/reference/get_gp_snomed.md)
   data. Default `NULL` uses the latest.
 
 - history_version:

@@ -17,20 +17,12 @@
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="occ-manuscript_files/libs/quarto-html/popper.min.js"></script><script src="occ-manuscript_files/libs/quarto-html/tippy.umd.min.js"></script><link href="occ-manuscript_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="occ-manuscript_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="OpenCodeCounts: An openly accessible, interactive online tool and R package for analysing clinical code usage in England">
-<meta property="og:image" content="https://bennettoxford.github.io/opencodecounts/logo.png">
+<meta property="og:image" content="https://opencodecounts.net/logo.png">
 <!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-Fyikfvowbj_Nbyof5VdGD.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
-</script><!-- Give the datasets table on the home page more room for the description column --><style>
-  .template-home table {
-    table-layout: fixed;
-    width: 100%;
-  }
-  .template-home table th:nth-child(2),
-  .template-home table td:nth-child(2) {
-    width: 50%;
-  }
-  /* Logo and page header rules copied from tidytemplate (inst/pkgdown/BS5/extra.scss) */
+</script><style>
+  /* Page header rules copied from tidytemplate (inst/pkgdown/BS5/extra.scss) */
   .page-header {
     border-bottom: none;
     min-height: 0;
@@ -39,29 +31,23 @@
   .page-header h1 {
     margin-top: 3rem;
   }
-  .template-home .page-header {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    min-height: 0;
-    margin: 2rem 0;
-    padding: 2rem 0;
-    border-bottom: 1px solid #efefef;
+  /* Shiny app in an iframe below the navbar, see pkgdown/index.md */
+  .shiny-app-frame {
+    position: fixed;
+    left: 0;
+    top: 50px;
+    bottom: 0;
+    right: 0;
+    background: var(--bs-body-bg);
   }
-  .template-home .page-header h1 {
-    margin-top: 0;
+  .shiny-app-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
   }
-  .template-home img.logo {
-    margin-left: 0;
-  }
-  @media (max-width: 575.98px) {
-    .template-home .page-header {
-      margin: 0.5rem 0;
-      padding: 0.5rem 0;
-    }
-    .template-home img.logo {
-      width: 100px;
-    }
+  /* The app has its own footer */
+  .container:has(.shiny-app-frame) footer {
+    display: none;
   }
 </style>
 </head>
@@ -73,7 +59,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">opencodecounts</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,19 +68,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Function reference</a></li>
-<li class="active nav-item"><a class="nav-link" href="../articles/occ-manuscript.html">Manuscript</a></li>
-<li class="nav-item dropdown">
+<li class="nav-item"><a class="nav-link" href="../index.html">Shiny App</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/opencodecounts.html">Get started</a></li>
+<li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-how-to-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">How-to guides</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-how-to-guides">
-<li><a class="dropdown-item" href="../articles/how-to-use-shiny-app.html">How to use the Shiny app</a></li>
+<li><h6 class="dropdown-header" data-toc-skip>Dashboard</h6></li>
+    <li><a class="dropdown-item" href="../articles/how-to-use-shiny-app.html">How to use the Shiny app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Working with R</h6></li>
     <li><a class="dropdown-item" href="../articles/how-to-use-R-pkg.html">How to use the R package</a></li>
     <li><a class="dropdown-item" href="../articles/how-to-use-breakdowns.html">How to use ICD-10 and OPCS-4 breakdowns</a></li>
     <li><a class="dropdown-item" href="../articles/extract-snomedct-sem-tag.html">How to extract SNOMED CT semantic tag in R</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Datasets</h6></li>
     <li><a class="dropdown-item" href="../articles/available-datasets.html">Learn about the available datasets</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Manuscript</h6></li>
+    <li><a class="dropdown-item" href="../articles/occ-manuscript.html">OpenCodeCounts manuscript</a></li>
   </ul>
 </li>
-<li class="nav-item"><a class="nav-link" href="../articles/app.html">Launch Shiny App</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Function reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -169,23 +164,23 @@
 Table 1: Available column names for datasets in the <em>opencodecounts</em> R package.
 </figcaption><div aria-describedby="tbl-datasets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ujkztokzbl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ujkztokzbl table {
+<div id="milovwwfkq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#milovwwfkq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ujkztokzbl thead, #ujkztokzbl tbody, #ujkztokzbl tfoot, #ujkztokzbl tr, #ujkztokzbl td, #ujkztokzbl th {
+#milovwwfkq thead, #milovwwfkq tbody, #milovwwfkq tfoot, #milovwwfkq tr, #milovwwfkq td, #milovwwfkq th {
   border-style: none;
 }
 
-#ujkztokzbl p {
+#milovwwfkq p {
   margin: 0;
   padding: 0;
 }
 
-#ujkztokzbl .gt_table {
+#milovwwfkq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -211,12 +206,12 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-left-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_caption {
+#milovwwfkq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ujkztokzbl .gt_title {
+#milovwwfkq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -228,7 +223,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-bottom-width: 0;
 }
 
-#ujkztokzbl .gt_subtitle {
+#milovwwfkq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -240,7 +235,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-top-width: 0;
 }
 
-#ujkztokzbl .gt_heading {
+#milovwwfkq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -252,13 +247,13 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-right-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_bottom_border {
+#milovwwfkq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_col_headings {
+#milovwwfkq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -273,7 +268,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-right-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_col_heading {
+#milovwwfkq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -293,7 +288,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   overflow-x: hidden;
 }
 
-#ujkztokzbl .gt_column_spanner_outer {
+#milovwwfkq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -305,15 +300,15 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 4px;
 }
 
-#ujkztokzbl .gt_column_spanner_outer:first-child {
+#milovwwfkq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ujkztokzbl .gt_column_spanner_outer:last-child {
+#milovwwfkq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ujkztokzbl .gt_column_spanner {
+#milovwwfkq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -325,11 +320,11 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   width: 100%;
 }
 
-#ujkztokzbl .gt_spanner_row {
+#milovwwfkq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ujkztokzbl .gt_group_heading {
+#milovwwfkq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -355,7 +350,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   text-align: left;
 }
 
-#ujkztokzbl .gt_empty_group_heading {
+#milovwwfkq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -370,15 +365,15 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   vertical-align: middle;
 }
 
-#ujkztokzbl .gt_from_md > :first-child {
+#milovwwfkq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ujkztokzbl .gt_from_md > :last-child {
+#milovwwfkq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ujkztokzbl .gt_row {
+#milovwwfkq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -397,7 +392,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   overflow-x: hidden;
 }
 
-#ujkztokzbl .gt_stub {
+#milovwwfkq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -410,7 +405,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#ujkztokzbl .gt_stub_row_group {
+#milovwwfkq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -424,15 +419,15 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   vertical-align: top;
 }
 
-#ujkztokzbl .gt_row_group_first td {
+#milovwwfkq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ujkztokzbl .gt_row_group_first th {
+#milovwwfkq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ujkztokzbl .gt_summary_row {
+#milovwwfkq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -442,16 +437,16 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#ujkztokzbl .gt_first_summary_row {
+#milovwwfkq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_first_summary_row.thick {
+#milovwwfkq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ujkztokzbl .gt_last_summary_row {
+#milovwwfkq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -461,7 +456,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-bottom-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_grand_summary_row {
+#milovwwfkq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -471,7 +466,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#ujkztokzbl .gt_first_grand_summary_row {
+#milovwwfkq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -481,7 +476,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-top-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_last_grand_summary_row_top {
+#milovwwfkq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -491,11 +486,11 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-bottom-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_striped {
+#milovwwfkq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ujkztokzbl .gt_table_body {
+#milovwwfkq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -504,7 +499,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-bottom-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_footnotes {
+#milovwwfkq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -518,7 +513,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-right-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_footnote {
+#milovwwfkq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -527,7 +522,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#ujkztokzbl .gt_sourcenotes {
+#milovwwfkq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -541,7 +536,7 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   border-right-color: #D3D3D3;
 }
 
-#ujkztokzbl .gt_sourcenote {
+#milovwwfkq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -549,72 +544,72 @@ Table 1: Available column names for datasets in the <em>opencodecounts</em> R p
   padding-right: 5px;
 }
 
-#ujkztokzbl .gt_left {
+#milovwwfkq .gt_left {
   text-align: left;
 }
 
-#ujkztokzbl .gt_center {
+#milovwwfkq .gt_center {
   text-align: center;
 }
 
-#ujkztokzbl .gt_right {
+#milovwwfkq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ujkztokzbl .gt_font_normal {
+#milovwwfkq .gt_font_normal {
   font-weight: normal;
 }
 
-#ujkztokzbl .gt_font_bold {
+#milovwwfkq .gt_font_bold {
   font-weight: bold;
 }
 
-#ujkztokzbl .gt_font_italic {
+#milovwwfkq .gt_font_italic {
   font-style: italic;
 }
 
-#ujkztokzbl .gt_super {
+#milovwwfkq .gt_super {
   font-size: 65%;
 }
 
-#ujkztokzbl .gt_footnote_marks {
+#milovwwfkq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ujkztokzbl .gt_asterisk {
+#milovwwfkq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ujkztokzbl .gt_indent_1 {
+#milovwwfkq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ujkztokzbl .gt_indent_2 {
+#milovwwfkq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ujkztokzbl .gt_indent_3 {
+#milovwwfkq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ujkztokzbl .gt_indent_4 {
+#milovwwfkq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ujkztokzbl .gt_indent_5 {
+#milovwwfkq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ujkztokzbl .katex-display {
+#milovwwfkq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ujkztokzbl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#milovwwfkq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -714,7 +709,7 @@ Secondary care
 </div>
 </section><section class="level4"><h4 id="interactive-online-tool">Interactive online tool<a class="anchor" aria-label="anchor" href="#interactive-online-tool"></a>
 </h4>
-<p>We developed an interactive online tool, a Shiny app supported by the <em>opencodecounts</em> R package described below. The interactive <a href="https://shiny.posit.co/r/reference/shiny/" class="external-link">Shiny app</a> visualises the data in the <em>opencodecounts</em> package and lets users explore trends over time for a selected set of codes. It can be launched locally with the <code><a href="../reference/run_app.html">run_app()</a></code> function or accessed online at <a href="https://opencodecounts.net" class="external-link uri">https://opencodecounts.net</a>. The tool has a sidebar to select one of the available datasets (e.g., SNOMED CT, ICD-10, or OPCS-4) and search for a specific code or a collection of codes, including codelists from <a href="https://www.opencodelists.org/" class="external-link">OpenCodelists.org</a>.</p>
+<p>We developed an interactive online tool, a Shiny app supported by the <em>opencodecounts</em> R package described below. The interactive <a href="https://shiny.posit.co/r/reference/shiny/" class="external-link">Shiny app</a> visualises the data in the <em>opencodecounts</em> package and lets users explore trends over time for a selected set of codes. It can be launched locally with the <code><a href="../reference/run_app.html">run_app()</a></code> function or accessed online at <a href="https://opencodecounts.net" class="uri">https://opencodecounts.net</a>. The tool has a sidebar to select one of the available datasets (e.g., SNOMED CT, ICD-10, or OPCS-4) and search for a specific code or a collection of codes, including codelists from <a href="https://www.opencodelists.org/" class="external-link">OpenCodelists.org</a>.</p>
 <p>Users can explore visualisations summarising overall trends and inspect individual code usage over time. A table provides key statistics on the frequency and proportional contribution of selected codes across all years. Additionally, the tool presents a structured list of all selected codes along with their descriptions, which can be copied or downloaded as a .csv file for use in EHR research or for upload to <a href="https://www.opencodelists.org/" class="external-link">OpenCodelists.org</a>.</p>
 </section><section class="level4"><h4 id="r-package-opencodecounts">R package: <em>opencodecounts</em>
 <a class="anchor" aria-label="anchor" href="#r-package-opencodecounts"></a>
@@ -726,23 +721,23 @@ Secondary care
 Table 2: Main functions of the <em>opencodecounts</em> R package.
 </figcaption><div aria-describedby="tbl-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="zdimeohird" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zdimeohird table {
+<div id="jrzzkmuepk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jrzzkmuepk table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zdimeohird thead, #zdimeohird tbody, #zdimeohird tfoot, #zdimeohird tr, #zdimeohird td, #zdimeohird th {
+#jrzzkmuepk thead, #jrzzkmuepk tbody, #jrzzkmuepk tfoot, #jrzzkmuepk tr, #jrzzkmuepk td, #jrzzkmuepk th {
   border-style: none;
 }
 
-#zdimeohird p {
+#jrzzkmuepk p {
   margin: 0;
   padding: 0;
 }
 
-#zdimeohird .gt_table {
+#jrzzkmuepk .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -768,12 +763,12 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-left-color: #D3D3D3;
 }
 
-#zdimeohird .gt_caption {
+#jrzzkmuepk .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zdimeohird .gt_title {
+#jrzzkmuepk .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -785,7 +780,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-bottom-width: 0;
 }
 
-#zdimeohird .gt_subtitle {
+#jrzzkmuepk .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -797,7 +792,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-top-width: 0;
 }
 
-#zdimeohird .gt_heading {
+#jrzzkmuepk .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -809,13 +804,13 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-right-color: #D3D3D3;
 }
 
-#zdimeohird .gt_bottom_border {
+#jrzzkmuepk .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zdimeohird .gt_col_headings {
+#jrzzkmuepk .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -830,7 +825,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-right-color: #D3D3D3;
 }
 
-#zdimeohird .gt_col_heading {
+#jrzzkmuepk .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -850,7 +845,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   overflow-x: hidden;
 }
 
-#zdimeohird .gt_column_spanner_outer {
+#jrzzkmuepk .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -862,15 +857,15 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 4px;
 }
 
-#zdimeohird .gt_column_spanner_outer:first-child {
+#jrzzkmuepk .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zdimeohird .gt_column_spanner_outer:last-child {
+#jrzzkmuepk .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zdimeohird .gt_column_spanner {
+#jrzzkmuepk .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -882,11 +877,11 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   width: 100%;
 }
 
-#zdimeohird .gt_spanner_row {
+#jrzzkmuepk .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zdimeohird .gt_group_heading {
+#jrzzkmuepk .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -912,7 +907,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   text-align: left;
 }
 
-#zdimeohird .gt_empty_group_heading {
+#jrzzkmuepk .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -927,15 +922,15 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   vertical-align: middle;
 }
 
-#zdimeohird .gt_from_md > :first-child {
+#jrzzkmuepk .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zdimeohird .gt_from_md > :last-child {
+#jrzzkmuepk .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zdimeohird .gt_row {
+#jrzzkmuepk .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -954,7 +949,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   overflow-x: hidden;
 }
 
-#zdimeohird .gt_stub {
+#jrzzkmuepk .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -967,7 +962,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#zdimeohird .gt_stub_row_group {
+#jrzzkmuepk .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -981,15 +976,15 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   vertical-align: top;
 }
 
-#zdimeohird .gt_row_group_first td {
+#jrzzkmuepk .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zdimeohird .gt_row_group_first th {
+#jrzzkmuepk .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zdimeohird .gt_summary_row {
+#jrzzkmuepk .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -999,16 +994,16 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#zdimeohird .gt_first_summary_row {
+#jrzzkmuepk .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zdimeohird .gt_first_summary_row.thick {
+#jrzzkmuepk .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zdimeohird .gt_last_summary_row {
+#jrzzkmuepk .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1018,7 +1013,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-bottom-color: #D3D3D3;
 }
 
-#zdimeohird .gt_grand_summary_row {
+#jrzzkmuepk .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1028,7 +1023,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#zdimeohird .gt_first_grand_summary_row {
+#jrzzkmuepk .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1038,7 +1033,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-top-color: #D3D3D3;
 }
 
-#zdimeohird .gt_last_grand_summary_row_top {
+#jrzzkmuepk .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1048,11 +1043,11 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-bottom-color: #D3D3D3;
 }
 
-#zdimeohird .gt_striped {
+#jrzzkmuepk .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zdimeohird .gt_table_body {
+#jrzzkmuepk .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1061,7 +1056,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-bottom-color: #D3D3D3;
 }
 
-#zdimeohird .gt_footnotes {
+#jrzzkmuepk .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1075,7 +1070,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-right-color: #D3D3D3;
 }
 
-#zdimeohird .gt_footnote {
+#jrzzkmuepk .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1084,7 +1079,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#zdimeohird .gt_sourcenotes {
+#jrzzkmuepk .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1098,7 +1093,7 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   border-right-color: #D3D3D3;
 }
 
-#zdimeohird .gt_sourcenote {
+#jrzzkmuepk .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1106,72 +1101,72 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
   padding-right: 5px;
 }
 
-#zdimeohird .gt_left {
+#jrzzkmuepk .gt_left {
   text-align: left;
 }
 
-#zdimeohird .gt_center {
+#jrzzkmuepk .gt_center {
   text-align: center;
 }
 
-#zdimeohird .gt_right {
+#jrzzkmuepk .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zdimeohird .gt_font_normal {
+#jrzzkmuepk .gt_font_normal {
   font-weight: normal;
 }
 
-#zdimeohird .gt_font_bold {
+#jrzzkmuepk .gt_font_bold {
   font-weight: bold;
 }
 
-#zdimeohird .gt_font_italic {
+#jrzzkmuepk .gt_font_italic {
   font-style: italic;
 }
 
-#zdimeohird .gt_super {
+#jrzzkmuepk .gt_super {
   font-size: 65%;
 }
 
-#zdimeohird .gt_footnote_marks {
+#jrzzkmuepk .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zdimeohird .gt_asterisk {
+#jrzzkmuepk .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zdimeohird .gt_indent_1 {
+#jrzzkmuepk .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zdimeohird .gt_indent_2 {
+#jrzzkmuepk .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zdimeohird .gt_indent_3 {
+#jrzzkmuepk .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zdimeohird .gt_indent_4 {
+#jrzzkmuepk .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zdimeohird .gt_indent_5 {
+#jrzzkmuepk .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zdimeohird .katex-display {
+#jrzzkmuepk .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zdimeohird div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jrzzkmuepk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1230,13 +1225,13 @@ Table 2: Main functions of the <em>opencodecounts</em> R package.
 </div>
 </section></section><section class="level3"><h3 id="operation">Operation<a class="anchor" aria-label="anchor" href="#operation"></a>
 </h3>
-<p>The <em>opencodecounts</em> R package is freely available from <a href="https://github.com/bennettoxford/opencodecounts" class="external-link">GitHub</a>. It requires an installation of R Version 4.1.0 or higher on Linux, Mac, and Windows. The online tool is available at <a href="https://opencodecounts.net" class="external-link uri">https://opencodecounts.net</a>.</p>
+<p>The <em>opencodecounts</em> R package is freely available from <a href="https://github.com/bennettoxford/opencodecounts" class="external-link">GitHub</a>. It requires an installation of R Version 4.1.0 or higher on Linux, Mac, and Windows. The online tool is available at <a href="https://opencodecounts.net" class="uri">https://opencodecounts.net</a>.</p>
 </section><section class="level3"><h3 id="data-and-software-availability-and-licensing-statement">Data and software availability and licensing statement<a class="anchor" aria-label="anchor" href="#data-and-software-availability-and-licensing-statement"></a>
 </h3>
 <p>The package contains public sector information licensed under <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" class="external-link">the Open Government Licence v3.0</a>. These data are publicly available from the NHS websites: <a href="https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care" class="external-link">SNOMED CT</a> and <a href="https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity" class="external-link">ICD-10 &amp; OPCS-4</a>. The code for the software package and the <em>Shiny</em> app are available in the <a href="https://github.com/bennettoxford/opencodecounts" class="external-link">GitHub repository</a>, under MIT licence.</p>
 </section></section><section class="level2"><h2 id="use-cases">Use cases<a class="anchor" aria-label="anchor" href="#use-cases"></a>
 </h2>
-<p>We present several use cases that illustrate the application of <em>OpenCodeCounts</em>: (1) new codelist curation, (2) examining the feasibility of a research question, and (3) bespoke analyses in R. These examples are illustrative rather than realistic research examples. For further use cases and more detailed guidance, please refer to the R package documentation at <a href="https://bennettoxford.github.io/opencodecounts/" class="uri">https://bennettoxford.github.io/opencodecounts/</a>.</p>
+<p>We present several use cases that illustrate the application of <em>OpenCodeCounts</em>: (1) new codelist curation, (2) examining the feasibility of a research question, and (3) bespoke analyses in R. These examples are illustrative rather than realistic research examples. For further use cases and more detailed guidance, please refer to the R package documentation at <a href="https://opencodecounts.net/articles/how-to-use-R-pkg.html" class="uri">https://opencodecounts.net/articles/how-to-use-R-pkg.html</a>.</p>
 <p>Overall, the R package and the online tool summarise 54.4 billion instances of SNOMED CT code recording in primary care, and 1.7 billion and 495 million instances of ICD-10 (diagnosis) and OPCS-4 (procedure) code recording, respectively, in hospital admissions. The information on the frequency of usage is provided for 245,522 SNOMED CT, 12,416 ICD-10, and 9,879 OPCS-4 codes.</p>
 <section class="level3"><h3 id="use-case-1-codelist-development">Use case 1: Codelist development<a class="anchor" aria-label="anchor" href="#use-case-1-codelist-development"></a>
 </h3>

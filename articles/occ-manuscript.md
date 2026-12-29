@@ -293,9 +293,9 @@ We developed an interactive online tool, a Shiny app supported by the
 app](https://shiny.posit.co/r/reference/shiny/) visualises the data in
 the *opencodecounts* package and lets users explore trends over time for
 a selected set of codes. It can be launched locally with the
-[`run_app()`](https://bennettoxford.github.io/opencodecounts/reference/run_app.md)
-function or accessed online at <https://opencodecounts.net>. The tool
-has a sidebar to select one of the available datasets (e.g., SNOMED CT,
+[`run_app()`](https://opencodecounts.net/reference/run_app.md) function
+or accessed online at <https://opencodecounts.net>. The tool has a
+sidebar to select one of the available datasets (e.g., SNOMED CT,
 ICD-10, or OPCS-4) and search for a specific code or a collection of
 codes, including codelists from
 [OpenCodelists.org](https://www.opencodelists.org/).
@@ -312,27 +312,26 @@ as a .csv file for use in EHR research or for upload to
 
 [Table 2](#tbl-functions) provides a summary of datasets and functions
 available to the users. One of these is a function
-[`run_app()`](https://bennettoxford.github.io/opencodecounts/reference/run_app.md)
-which requires no arguments and launches the interactive tool described
-above. The current version of the package consists of two broad
-components: (1) five standardised datasets containing code usage counts
-for different clinical coding systems, including breakdowns by sex and
-age group for the hospital datasets, and (2) a function to import
-specific codelists from
-[OpenCodelists.org](https://www.opencodelists.org/) into R and the
+[`run_app()`](https://opencodecounts.net/reference/run_app.md) which
+requires no arguments and launches the interactive tool described above.
+The current version of the package consists of two broad components: (1)
+five standardised datasets containing code usage counts for different
+clinical coding systems, including breakdowns by sex and age group for
+the hospital datasets, and (2) a function to import specific codelists
+from [OpenCodelists.org](https://www.opencodelists.org/) into R and the
 accompanying interactive tool (*Shiny* app).
 
 | Package component | Description |
 |----|----|
 | Datasets |  |
-| [`get_gp_snomed()`](https://bennettoxford.github.io/opencodecounts/reference/get_gp_snomed.md) | SNOMED CT code usage in primary care starting from 2011 |
-| [`get_hesapc_icd10()`](https://bennettoxford.github.io/opencodecounts/reference/get_hesapc_icd10.md) | ICD-10 diagnosis code usage in secondary care admissions in acute hospitals starting from 2012 |
-| [`get_hesapc_opcs4()`](https://bennettoxford.github.io/opencodecounts/reference/get_hesapc_opcs4.md) | OPCS-4 procedure code usage in secondary care admissions in acute hospitals starting from 2012 |
-| [`get_hesapc_icd10_breakdowns()`](https://bennettoxford.github.io/opencodecounts/reference/get_hesapc_icd10_breakdowns.md) | ICD-10 diagnosis code usage with breakdowns by diagnosis position, sex, and age group starting from 2012 |
-| [`get_hesapc_opcs4_breakdowns()`](https://bennettoxford.github.io/opencodecounts/reference/get_hesapc_opcs4_breakdowns.md) | OPCS-4 procedure code usage with breakdowns by procedure position, sex, and age group starting from 2012 |
+| [`get_gp_snomed()`](https://opencodecounts.net/reference/get_gp_snomed.md) | SNOMED CT code usage in primary care starting from 2011 |
+| [`get_hesapc_icd10()`](https://opencodecounts.net/reference/get_hesapc_icd10.md) | ICD-10 diagnosis code usage in secondary care admissions in acute hospitals starting from 2012 |
+| [`get_hesapc_opcs4()`](https://opencodecounts.net/reference/get_hesapc_opcs4.md) | OPCS-4 procedure code usage in secondary care admissions in acute hospitals starting from 2012 |
+| [`get_hesapc_icd10_breakdowns()`](https://opencodecounts.net/reference/get_hesapc_icd10_breakdowns.md) | ICD-10 diagnosis code usage with breakdowns by diagnosis position, sex, and age group starting from 2012 |
+| [`get_hesapc_opcs4_breakdowns()`](https://opencodecounts.net/reference/get_hesapc_opcs4_breakdowns.md) | OPCS-4 procedure code usage with breakdowns by procedure position, sex, and age group starting from 2012 |
 | Functions |  |
-| [`get_codelist()`](https://bennettoxford.github.io/opencodecounts/reference/get_codelist.md) | Import a codelist from [OpenCodelists.org](https://www.opencodelists.org/) |
-| [`run_app()`](https://bennettoxford.github.io/opencodecounts/reference/run_app.md) | Launch interactive *Shiny* app locally |
+| [`get_codelist()`](https://opencodecounts.net/reference/get_codelist.md) | Import a codelist from [OpenCodelists.org](https://www.opencodelists.org/) |
+| [`run_app()`](https://opencodecounts.net/reference/run_app.md) | Launch interactive *Shiny* app locally |
 | *Note*. In the function names, *gp* stands for general practice and *hesapc* for Hospital Episode Statistics Admitted Patient Care. More details and examples for each function can be found in the online package documentation or using the *help()* function in R. |  |
 
 Table 2: Main functions of the *opencodecounts* R package.
@@ -366,7 +365,7 @@ feasibility of a research question, and (3) bespoke analyses in R. These
 examples are illustrative rather than realistic research examples. For
 further use cases and more detailed guidance, please refer to the R
 package documentation at
-<https://bennettoxford.github.io/opencodecounts/>.
+<https://opencodecounts.net/articles/how-to-use-R-pkg.html>.
 
 Overall, the R package and the online tool summarise 54.4 billion
 instances of SNOMED CT code recording in primary care, and 1.7 billion
@@ -446,7 +445,7 @@ the data, and visualise trends over time. For bespoke analyses, users
 can also work directly within R with access to the underlying data of
 the online tool. Codelists can be imported from
 [OpenCodelists.org](https://www.opencodelists.org/) using the
-[`get_codelist()`](https://bennettoxford.github.io/opencodecounts/reference/get_codelist.md)
+[`get_codelist()`](https://opencodecounts.net/reference/get_codelist.md)
 function or defined directly in R. The following example describes how
 open codelists could be used to monitor changes in clinical practice
 when new guidelines are introduced.
