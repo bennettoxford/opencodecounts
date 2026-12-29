@@ -54,6 +54,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4.5.0
         with:
-          clean: false
+          # pkgdown writes CNAME because `url` in _pkgdown.yml is a bare domain
+          clean: true
           branch: gh-pages
           folder: docs

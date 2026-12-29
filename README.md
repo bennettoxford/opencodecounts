@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# OpenCodeCounts <a href="https://bennettoxford.github.io/opencodecounts/"><img src="man/figures/logo.png" align="right" height="138" alt="OpenCodeCounts website" /></a>
+# OpenCodeCounts <a href="https://opencodecounts.net/"><img src="man/figures/logo.png" align="right" height="138" alt="OpenCodeCounts website" /></a>
 
 <!-- badges: start -->
 
@@ -17,7 +17,7 @@ secondary care.
 You can launch the interactive Shiny app by clicking on [Launch Shiny
 App](https://opencodecounts.net). For work in R, all available functions
 are documented in the [Function
-reference](https://bennettoxford.github.io/opencodecounts/reference/index.html)
+reference](https://opencodecounts.net/reference/index.html)
 section.
 
 The paper describing OpenCodeCounts is available as a preprint on
@@ -37,13 +37,13 @@ pak::pak("bennettoxford/opencodecounts")
 ## How-to guides
 
 - [How to use the Shiny
-  app](https://bennettoxford.github.io/opencodecounts/articles/how-to-use-shiny-app.html)
+  app](https://opencodecounts.net/articles/how-to-use-shiny-app.html)
 - [How to use the R
-  package](https://bennettoxford.github.io/opencodecounts/articles/how-to-use-R-pkg.html)
+  package](https://opencodecounts.net/articles/how-to-use-R-pkg.html)
 - [How to use ICD-10 and OPCS-4
-  breakdowns](https://bennettoxford.github.io/opencodecounts/articles/how-to-use-breakdowns.html)
+  breakdowns](https://opencodecounts.net/articles/how-to-use-breakdowns.html)
 - [How to extract semantic tags from SNOMED CT
-  descriptions](https://bennettoxford.github.io/opencodecounts/articles/extract-snomedct-sem-tag.html)
+  descriptions](https://opencodecounts.net/articles/extract-snomedct-sem-tag.html)
 
 ## Available datasets
 
@@ -51,7 +51,7 @@ The table below lists every dataset in the `opencodecounts` R package,
 with links to download the tidy data as Parquet files. GP data covers
 2011-08-01 to 2026-07-31, and HES data covers 2012-04-01 to 2026-03-31.
 Read the vignette for more on each dataset: [Available datasets in
-opencodecounts](https://bennettoxford.github.io/opencodecounts/articles/available-datasets.html).
+opencodecounts](https://opencodecounts.net/articles/available-datasets.html).
 
 | Function | Description | Tidy data |
 |:---|:---|:---|

@@ -19,7 +19,7 @@ knitr::opts_chunk$set(
 devtools::load_all(quiet = TRUE)
 ```
 
-# OpenCodeCounts <a href="https://bennettoxford.github.io/opencodecounts/"><img src="man/figures/logo.png" align="right" height="138" alt="OpenCodeCounts website" /></a>
+# OpenCodeCounts <a href="https://opencodecounts.net/"><img src="man/figures/logo.png" align="right" height="138" alt="OpenCodeCounts website" /></a>
 
 <!-- badges: start -->
 
@@ -29,7 +29,7 @@ devtools::load_all(quiet = TRUE)
 The `opencodecounts` R package provides easy access to yearly summaries of clinical code usage in England.
 The package makes NHS England's published datasets available in R and an interactive online tool, covering SNOMED CT codes in primary care and ICD-10/OPCS-4 codes in secondary care.
 
-You can launch the interactive Shiny app by clicking on [Launch Shiny App](https://opencodecounts.net). For work in R, all available functions are documented in the [Function reference](https://bennettoxford.github.io/opencodecounts/reference/index.html) section.
+You can launch the interactive Shiny app by clicking on [Launch Shiny App](https://opencodecounts.net). For work in R, all available functions are documented in the [Function reference](https://opencodecounts.net/reference/index.html) section.
 
 The paper describing OpenCodeCounts is available as a preprint on [medRxiv](https://doi.org/10.1101/2025.10.14.25338005).
 The source of the manuscript is in [`vignettes/articles/occ-manuscript.qmd`](vignettes/articles/occ-manuscript.qmd).
@@ -45,10 +45,10 @@ pak::pak("bennettoxford/opencodecounts")
 
 ## How-to guides
 
-- [How to use the Shiny app](https://bennettoxford.github.io/opencodecounts/articles/how-to-use-shiny-app.html)
-- [How to use the R package](https://bennettoxford.github.io/opencodecounts/articles/how-to-use-R-pkg.html)
-- [How to use ICD-10 and OPCS-4 breakdowns](https://bennettoxford.github.io/opencodecounts/articles/how-to-use-breakdowns.html)
-- [How to extract semantic tags from SNOMED CT descriptions](https://bennettoxford.github.io/opencodecounts/articles/extract-snomedct-sem-tag.html)
+- [How to use the Shiny app](https://opencodecounts.net/articles/how-to-use-shiny-app.html)
+- [How to use the R package](https://opencodecounts.net/articles/how-to-use-R-pkg.html)
+- [How to use ICD-10 and OPCS-4 breakdowns](https://opencodecounts.net/articles/how-to-use-breakdowns.html)
+- [How to extract semantic tags from SNOMED CT descriptions](https://opencodecounts.net/articles/extract-snomedct-sem-tag.html)
 
 ## Available datasets
 
@@ -104,7 +104,7 @@ hes_end <- format(max(hes_dates$end), "%Y-%m-%d")
 
 The table below lists every dataset in the `opencodecounts` R package, with links to download the tidy data as Parquet files.
 GP data covers `r gp_start` to `r gp_end`, and HES data covers `r hes_start` to `r hes_end`.
-Read the vignette for more on each dataset: [Available datasets in opencodecounts](https://bennettoxford.github.io/opencodecounts/articles/available-datasets.html).
+Read the vignette for more on each dataset: [Available datasets in opencodecounts](https://opencodecounts.net/articles/available-datasets.html).
 
 ```{r datasets-table, echo = FALSE, message = FALSE}
 tidy_sources <- load_tidy_sources_config()
