@@ -1,0 +1,35 @@
+Load the data in R with the `get_*()` functions, or download it as [Parquet](https://parquet.apache.org/) files with the links in the _Version_ column.
+The _Periods_ column shows the number of reporting years in each dataset.
+Reporting years run from 1 August to 31 July for primary care, and from 1 April to 31 March for hospital admissions.
+
+```{r datasets-table, echo = FALSE, message = FALSE}
+tidy_sources <- opencodecounts:::load_tidy_sources_config()
+
+datasets <- c(
+  "gp_snomed",
+  "hesapc_icd10",
+  "hesapc_icd10_breakdowns",
+  "hesapc_opcs4",
+  "hesapc_opcs4_breakdowns"
+)
+
+purrr::map_dfr(datasets, function(dataset) {
+  periods <- do.call(paste0("get_", dataset), list()) |>
+    dplyr::distinct(start_date, end_date) |>
+    dplyr::arrange(start_date) |>
+    dplyr::mutate(
+      period = paste0(format(start_date, "%Y"), "-", format(end_date, "%y"))
+    ) |>
+    dplyr::pull(period)
+  source <- tidy_sources[[dataset]]
+
+  tibble::tibble(
+    Function = paste0("`get_", dataset, "()`"),
+    `First period` = dplyr::first(periods),
+    `Last period` = dplyr::last(periods),
+    Periods = length(periods),
+    Version = paste0("[", source$version, "](", source$url, ")")
+  )
+}) |>
+  knitr::kable(align = c("l", "l", "l", "r", "r"))
+```

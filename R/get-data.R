@@ -140,7 +140,7 @@ ensure_app_datasets_cached <- function() {
 #'   \item{snomed_code}{SNOMED Concept ID}
 #'   \item{usage}{Yearly summary of code usage.
 #'   Note that counts are rounded to the nearest 10.
-#'   Counts of 5 or below are displayed as 5.}
+#'   Counts of 1 to 4 are not published and are shown as 5.}
 #'   \item{active_at_start}{Specifying whether code was active at the start date.}
 #'   \item{active_at_end}{Specifying whether code was active at the end date.}
 #'   \item{description}{Description of SNOMED Concept ID}
@@ -169,8 +169,8 @@ get_gp_snomed <- function(version = NULL) {
 #' Downloads (if not already cached) and returns the yearly summary of
 #' 4-character ICD-10 code usage from 1st April 2012 onwards. The code usage
 #' represents the annual count of all episodes which record the given ICD-10
-#' code in any primary or secondary position. Restricted codes for which
-#' annual usage is not published have been removed.
+#' code in any primary or secondary position.
+#' Counts that are not published are shown as 5.
 #' \describe{
 #'   \item{start_date}{Start date of code usage count}
 #'   \item{end_date}{End date of code usage count}
@@ -204,8 +204,7 @@ get_hesapc_icd10 <- function(version = NULL) {
 #' Downloads (if not already cached) and returns the yearly summary of
 #' 4-character ICD-10 code usage with demographic breakdowns from 1st April
 #' 2012 onwards. Includes breakdowns by diagnosis type (all/main), sex, and
-#' age group. Restricted codes for which annual usage is not published have
-#' been removed.
+#' age group. Counts that are not published are `NA`.
 #' \describe{
 #'   \item{start_date}{Start date of code usage count}
 #'   \item{end_date}{End date of code usage count}
@@ -214,7 +213,7 @@ get_hesapc_icd10 <- function(version = NULL) {
 #'   \item{description}{Description of the ICD-10 Code}
 #'   \item{breakdown}{Type of breakdown: all_diagnoses, main_diagnosis, male, female,
 #'   gender_unknown, or age groups (age_0, age_1_4, age_5_9, ..., age_85_89, age_90plus)}
-#'   \item{usage}{Annual count of code usage. NA where suppressed due to small numbers.}
+#'   \item{usage}{Annual count of code usage. `NA` where the count is not published.}
 #' }
 #'
 #' @param version String, dataset version, or `NULL` for the latest (default)
@@ -241,8 +240,8 @@ get_hesapc_icd10_breakdowns <- function(version = NULL) {
 #' Downloads (if not already cached) and returns the yearly summary of
 #' 4-character OPCS-4 code usage from 1st April 2012 onwards. The code usage
 #' represents the total annual count of each procedure, recorded across the
-#' primary and the secondary procedure positions. Restricted codes for which
-#' annual usage is not published have been removed.
+#' primary and the secondary procedure positions.
+#' Counts that are not published are shown as 5.
 #' \describe{
 #'   \item{start_date}{Start date of code usage count}
 #'   \item{end_date}{End date of code usage count}
@@ -275,8 +274,7 @@ get_hesapc_opcs4 <- function(version = NULL) {
 #' Downloads (if not already cached) and returns the yearly summary of
 #' 4-character OPCS-4 code usage with demographic breakdowns from 1st April
 #' 2012 onwards. Includes breakdowns by procedure type (all/main), sex, and
-#' age group. Restricted codes for which annual usage is not published have
-#' been removed.
+#' age group. Counts that are not published are `NA`.
 #' \describe{
 #'   \item{start_date}{Start date of code usage count}
 #'   \item{end_date}{End date of code usage count}
@@ -285,7 +283,7 @@ get_hesapc_opcs4 <- function(version = NULL) {
 #'   \item{description}{Description of the OPCS-4 Code}
 #'   \item{breakdown}{Type of breakdown: all_procedures, main_procedure, male, female,
 #'   gender_unknown, or age groups (age_0, age_1_4, age_5_9, ..., age_85_89, age_90plus)}
-#'   \item{usage}{Annual count of code usage. NA where suppressed due to small numbers.}
+#'   \item{usage}{Annual count of code usage. `NA` where the count is not published.}
 #' }
 #'
 #' @param version String, dataset version, or `NULL` for the latest (default)

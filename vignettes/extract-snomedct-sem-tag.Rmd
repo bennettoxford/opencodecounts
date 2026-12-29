@@ -1,5 +1,5 @@
 ---
-title: "How to extract semantic tags from SNOMED CT descriptions"
+title: "Extract semantic tags from SNOMED CT descriptions"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{extract-snomedct-sem-tag}

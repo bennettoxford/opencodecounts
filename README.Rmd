@@ -27,12 +27,11 @@ devtools::load_all(quiet = TRUE)
 <!-- badges: end -->
 
 The `opencodecounts` R package provides easy access to yearly summaries of clinical code usage in England.
-The package makes NHS England's published datasets available in R and an interactive online tool, covering SNOMED CT codes in primary care and ICD-10/OPCS-4 codes in secondary care.
+The package makes NHS England's published datasets available in R and an interactive dashboard, covering primary care (SNOMED CT) and diagnoses (ICD-10) and procedures (OPCS-4) in hospital admissions.
 
-You can launch the interactive Shiny app by clicking on [Launch Shiny App](https://opencodecounts.net). For work in R, all available functions are documented in the [Function reference](https://opencodecounts.net/reference/index.html) section.
+You can use the [dashboard](https://opencodecounts.net), a Shiny app, in your browser. For work in R, all available functions are documented in the [Reference](https://opencodecounts.net/reference/index.html) section.
 
-The paper describing OpenCodeCounts is available as a preprint on [medRxiv](https://doi.org/10.1101/2025.10.14.25338005).
-The source of the manuscript is in [`vignettes/articles/occ-manuscript.qmd`](vignettes/articles/occ-manuscript.qmd).
+Our [OpenCodeCounts paper](https://opencodecounts.net/articles/occ-manuscript.html) describes the background, the data and example uses in more detail.
 
 ## Installation
 
@@ -45,78 +44,16 @@ pak::pak("bennettoxford/opencodecounts")
 
 ## How-to guides
 
-- [How to use the Shiny app](https://opencodecounts.net/articles/how-to-use-shiny-app.html)
-- [How to use the R package](https://opencodecounts.net/articles/how-to-use-R-pkg.html)
-- [How to use ICD-10 and OPCS-4 breakdowns](https://opencodecounts.net/articles/how-to-use-breakdowns.html)
-- [How to extract semantic tags from SNOMED CT descriptions](https://opencodecounts.net/articles/extract-snomedct-sem-tag.html)
+- [Use the dashboard](https://opencodecounts.net/articles/how-to-use-shiny-app.html)
+- [Use the R package](https://opencodecounts.net/articles/how-to-use-R-pkg.html)
+- [Analyse hospital admissions breakdowns](https://opencodecounts.net/articles/how-to-use-breakdowns.html)
+- [Extract semantic tags from SNOMED CT descriptions](https://opencodecounts.net/articles/extract-snomedct-sem-tag.html)
 
 ## Available datasets
 
-```{r datasets-info, include = FALSE}
-dataset_info <- list(
-  list(
-    id = "gp_snomed", 
-    fn = "get_gp_snomed()", 
-    desc = "GP records, SNOMED CT", 
-    data = get_gp_snomed()
-  ),
-  list(
-    id = "hesapc_icd10", 
-    fn = "get_hesapc_icd10()", 
-    desc = "HES Admitted Patient Care, ICD-10 diagnoses", 
-    data = get_hesapc_icd10()
-  ),
-  list(
-    id = "hesapc_icd10_breakdowns", 
-    fn = "get_hesapc_icd10_breakdowns()", desc = "HES Admitted Patient Care, ICD-10 diagnoses, with breakdowns",
-    data = get_hesapc_icd10_breakdowns()
-  ),
-  list(
-    id = "hesapc_opcs4", 
-    fn = "get_hesapc_opcs4()", 
-    desc = "HES Admitted Patient Care, OPCS-4 procedures", 
-    data = get_hesapc_opcs4()
-  ),
-  list(
-    id = "hesapc_opcs4_breakdowns", 
-    fn = "get_hesapc_opcs4_breakdowns()", 
-    desc = "HES Admitted Patient Care, OPCS-4 procedures, with breakdowns", 
-    data = get_hesapc_opcs4_breakdowns()
-  )
-)
+Read more about each dataset: [primary care (SNOMED CT)](https://opencodecounts.net/articles/gp-snomed.html), [hospital admissions, diagnoses (ICD-10)](https://opencodecounts.net/articles/hesapc-icd10.html) and [hospital admissions, procedures (OPCS-4)](https://opencodecounts.net/articles/hesapc-opcs4.html).
 
-dataset_dates <- purrr::map_dfr(dataset_info, function(d) {
-  tibble::tibble(
-    id = d$id,
-    start = min(d$data$start_date),
-    end = max(d$data$end_date)
-  )
-})
-
-gp_dates <- dplyr::filter(dataset_dates, startsWith(id, "gp"))
-gp_start <- format(min(gp_dates$start), "%Y-%m-%d")
-gp_end <- format(max(gp_dates$end), "%Y-%m-%d")
-
-hes_dates <- dplyr::filter(dataset_dates, startsWith(id, "hesapc"))
-hes_start <- format(min(hes_dates$start), "%Y-%m-%d")
-hes_end <- format(max(hes_dates$end), "%Y-%m-%d")
-```
-
-The table below lists every dataset in the `opencodecounts` R package, with links to download the tidy data as Parquet files.
-GP data covers `r gp_start` to `r gp_end`, and HES data covers `r hes_start` to `r hes_end`.
-Read the vignette for more on each dataset: [Available datasets in opencodecounts](https://opencodecounts.net/articles/available-datasets.html).
-
-```{r datasets-table, echo = FALSE, message = FALSE}
-tidy_sources <- load_tidy_sources_config()
-
-purrr::map_dfr(dataset_info, function(d) {
-  tibble::tibble(
-    Function = paste0("`", d$fn, "`"),
-    Description = paste0(d$desc, " (v", tidy_sources[[d$id]]$version, ")"),
-    `Tidy data` = paste0("[Download](", tidy_sources[[d$id]]$url, ")")
-  )
-}) |>
-  knitr::kable(align = c("l", "l", "l"))
+```{r, child = "vignettes/articles/_datasets-table.Rmd"}
 ```
 
 ## For developers

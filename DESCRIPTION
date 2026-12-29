@@ -18,8 +18,12 @@ Authors@R: c(
            comment = c(ORCID = "0009-0004-5079-1362")),
     person("Kaylee", "Poon", email = "kayleepoon852@gmail.com", role = "aut",
            comment = c(ORCID = "0009-0001-6846-4501")),
-    person("Wellcome Trust", role = "fnd"))
-Description: SNOMED and ICD-10 Code Usage Counts in England provided by NHS Digital.
+    person("Wellcome Trust", role = "fnd"),
+    person("National Institute for Health and Care Research", role = "fnd"))
+Description: Yearly summaries of clinical code usage in England, published by
+    NHS England. Covers primary care (SNOMED CT), and diagnoses (ICD-10) and
+    procedures (OPCS-4) in hospital admissions. Includes an interactive
+    dashboard to explore the data.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

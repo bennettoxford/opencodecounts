@@ -142,18 +142,18 @@ about_card <- function() {
   bslib::card(
     bslib::card_header("About"),
     shiny::p(
-      "This Shiny app was developed to support healthcare researchers in exploring clinical coding data in England. ",
+      "This dashboard was developed to support healthcare researchers in exploring clinical coding data in England. ",
       "This project was designed and built by the ",
       external_link(
         "Bennett Institute for Applied Data Science",
         href = "https://www.bennett.ox.ac.uk/"
       ),
-      ". For fruther documentation and support, visit the ",
+      ". For further documentation and support, visit the ",
       external_link(
         "opencodecounts",
         href = "https://opencodecounts.net/articles/how-to-use-R-pkg.html"
       ),
-      "R package website or contact us at ",
+      " R package website or contact us at ",
       shiny::a(
         "bennett@phc.ox.ac.uk",
         href = "mailto:bennett@phc.ox.ac.uk?subject=opencodecounts%20Feedback"
@@ -172,26 +172,26 @@ guides_card <- function() {
     shiny::tags$ul(
       shiny::tags$li(
         external_link(
-          "How to use the Shiny app",
+          "Use the dashboard",
           href = "https://opencodecounts.net/articles/how-to-use-shiny-app.html"
         )
       ),
       shiny::tags$li(
         external_link(
-          "How to use the R package",
+          "Use the R package",
           href = "https://opencodecounts.net/articles/how-to-use-R-pkg.html"
         )
       ),
       shiny::tags$li(
         external_link(
-          "How to extract semantic tags from SNOMED CT descriptions",
+          "Extract semantic tags from SNOMED CT descriptions",
           href = "https://opencodecounts.net/articles/extract-snomedct-sem-tag.html"
         )
       ),
       shiny::tags$li(
         external_link(
           "Learn about the available datasets",
-          href = "https://opencodecounts.net/articles/available-datasets.html"
+          href = "https://opencodecounts.net/articles/opencodecounts.html#available-datasets"
         )
       )
     )
@@ -207,7 +207,7 @@ sources_card <- function() {
 
   bslib::card(
     bslib::card_header("Data sources"),
-    shiny::p("The original data is available from NHS Digital at:"),
+    shiny::p("The original data is available from NHS England at:"),
     shiny::tags$ul(
       lapply(sources, function(source) {
         shiny::tags$li(external_link(source[[1]], href = source[[2]]))

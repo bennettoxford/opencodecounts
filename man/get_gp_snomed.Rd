@@ -25,7 +25,7 @@ dataset include:
 \item{snomed_code}{SNOMED Concept ID}
 \item{usage}{Yearly summary of code usage.
 Note that counts are rounded to the nearest 10.
-Counts of 5 or below are displayed as 5.}
+Counts of 1 to 4 are not published and are shown as 5.}
 \item{active_at_start}{Specifying whether code was active at the start date.}
 \item{active_at_end}{Specifying whether code was active at the end date.}
 \item{description}{Description of SNOMED Concept ID}
