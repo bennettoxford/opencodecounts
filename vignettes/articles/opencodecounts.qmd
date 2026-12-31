@@ -1,0 +1,73 @@
+---
+title: "Get started"
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(opencodecounts)
+```
+
+OpenCodeCounts shows how often clinical codes are used in England each year.
+The data comes from the yearly summaries published by NHS England.
+Read our [OpenCodeCounts paper](occ-manuscript.html) for more background.
+
+## Available datasets
+
+```{r}
+#| child: "_datasets-table.qmd"
+```
+
+## Use the dashboard
+
+Open the dashboard at <https://opencodecounts.net>, or run it locally with `run_app()`.
+See [Use the dashboard](use-dashboard.html) for a quick tour.
+
+## Use the R package
+
+Install the package from GitHub.
+
+```{r}
+#| eval: false
+# install.packages("pak")
+pak::pak("bennettoxford/opencodecounts")
+```
+
+Load the yearly counts of diagnosis codes (ICD-10) in hospital admissions.
+
+```{r}
+#| message: false
+library(opencodecounts)
+
+get_hesapc_icd10()
+```
+
+Files are stored locally after the first download.
+Set the data version to keep your analysis reproducible:
+
+```{r}
+#| label: set-version
+#| message: false
+available_versions("hesapc_icd10")
+
+df_hesapc_icd10 <- get_hesapc_icd10(version = "0.2.0")
+```
+
+## Next steps
+
+Datasets:
+
+- [Primary care (SNOMED CT)](gp-snomed.html)
+- [Hospital admissions, diagnoses (ICD-10)](hesapc-icd10.html)
+- [Hospital admissions, procedures (OPCS-4)](hesapc-opcs4.html)
+
+How-to guides:
+
+- [Use the dashboard](use-dashboard.html)
+- [Analyse code usage trends](code-usage-trends.html)
+- [Analyse hospital admissions breakdowns](hospital-admissions-breakdowns.html)
+- [Extract semantic tags from SNOMED CT descriptions](semantic-tags.html)

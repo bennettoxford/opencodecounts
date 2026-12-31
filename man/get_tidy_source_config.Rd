@@ -7,7 +7,7 @@
 get_tidy_source_config(dataset, version = NULL)
 }
 \arguments{
-\item{dataset}{String, dataset name (e.g. "hesapc_icd10")}
+\item{dataset}{String, dataset name (e.g., "hesapc_icd10")}
 
 \item{version}{String, specific version to use, or \code{NULL} for the latest}
 }

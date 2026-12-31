@@ -6,6 +6,14 @@
 \usage{
 run_app()
 }
+\value{
+A Shiny app object
+}
 \description{
 The dashboard is a Shiny app.
+}
+\examples{
+if (interactive()) {
+  run_app()
+}
 }

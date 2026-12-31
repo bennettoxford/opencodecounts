@@ -4,7 +4,8 @@
 \alias{get_hesapc_opcs4}
 \title{Get yearly OPCS-4 procedure code usage from Hospital Episode Statistics Admitted Patient Care in England}
 \source{
-\url{https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity}
+NHS England.
+\href{https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity}{Hospital Admitted Patient Care Activity}
 }
 \usage{
 get_hesapc_opcs4(version = NULL)

@@ -150,7 +150,8 @@ ensure_app_datasets_cached <- function() {
 #'
 #' @return A tibble
 #'
-#' @source <https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care>
+#' @source NHS England.
+#' [SNOMED Code Usage in Primary Care](https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care)
 #'
 #' @export
 #'
@@ -184,7 +185,8 @@ get_gp_snomed <- function(version = NULL) {
 #'
 #' @return A tibble
 #'
-#' @source <https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity>
+#' @source NHS England.
+#' [Hospital Admitted Patient Care Activity](https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity)
 #'
 #' @export
 #'
@@ -220,7 +222,8 @@ get_hesapc_icd10 <- function(version = NULL) {
 #'
 #' @return A tibble
 #'
-#' @source <https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity>
+#' @source NHS England.
+#' [Hospital Admitted Patient Care Activity](https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity)
 #'
 #' @export
 #'
@@ -255,7 +258,8 @@ get_hesapc_icd10_breakdowns <- function(version = NULL) {
 #'
 #' @return A tibble
 #'
-#' @source <https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity>
+#' @source NHS England.
+#' [Hospital Admitted Patient Care Activity](https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity)
 #'
 #' @export
 #'
@@ -290,7 +294,8 @@ get_hesapc_opcs4 <- function(version = NULL) {
 #'
 #' @return A tibble
 #'
-#' @source <https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity>
+#' @source NHS England.
+#' [Hospital Admitted Patient Care Activity](https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity)
 #'
 #' @export
 #'

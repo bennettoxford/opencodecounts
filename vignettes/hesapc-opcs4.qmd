@@ -1,62 +1,63 @@
 ---
 title: "Hospital admissions, procedures (OPCS-4)"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Hospital admissions, procedures (OPCS-4)}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
-
-```{r setup, message = FALSE}
+```{r}
+#| label: setup
+#| message: false
 library(opencodecounts)
 library(dplyr)
 ```
 
 `get_hesapc_opcs4()` returns the yearly procedure (OPCS-4) code usage in Hospital Episode Statistics Admitted Patient Care (HES-APC) in England, from April 2012.
-`get_hesapc_opcs4_breakdowns()` splits the same counts by position, sex and age.
+`get_hesapc_opcs4_breakdowns()` splits the same counts by position, sex, and age.
 
 ## Dataset description
 
-OPCS-4 consists of 11,500 four-character alphanumeric codes and was developed by NHS Digital for recording procedures. Similarly to ICD-10, it determines financial reimbursement for admitted patient care in all NHS-commissioned acute hospitals in England and is published in annual April to March intervals by NHS England as the Admitted Patient Care Activity of the Hospital Episode Statistics ([HES-APC](https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity)).
+OPCS-4 consists of 11,500 four-character alphanumeric codes and was developed by NHS Digital for recording procedures. Like ICD-10, it determines financial reimbursement for admitted patient care in all NHS-commissioned acute hospitals in England. NHS England publishes the data every year, covering April to March, as the Admitted Patient Care Activity of the Hospital Episode Statistics ([HES-APC](https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity)).
 
 Activity in HES-APC is captured in episodes of care under one consultant, known as Finished Consultant Episodes (FCEs). Each FCE can be assigned up to 24 procedures (OPCS-4 codes). The usage count for the OPCS-4 codes equals the number of times each 4-character OPCS-4 code is listed across all FCEs in a given year. This means that unlike diagnoses, a procedure can be counted multiple times within one FCE. The counts in HES-APC are not rounded and codes with no usage are excluded.
 
-See `?get_hesapc_opcs4` for a description of each column.
+See `get_hesapc_opcs4()` for a description of each column.
 
-```{r data}
+```{r}
+#| label: data
 get_hesapc_opcs4()
 ```
 
 ## Breakdowns
 
-`get_hesapc_opcs4_breakdowns()` has one row for each code, reporting year and breakdown.
+`get_hesapc_opcs4_breakdowns()` has one row for each code, reporting year, and breakdown.
 The `breakdown` column has three types of breakdown:
 
 - **Position**: `all_procedures` is the total count, and `main_procedure` only counts the main position
-- **Sex**: `male`, `female` and `gender_unknown`
+- **Sex**: `male`, `female`, and `gender_unknown`
 - **Age**: mostly 5-year age groups, from `age_0` to `age_90plus`
 
-```{r breakdowns}
+```{r}
+#| label: breakdowns
 breakdowns <- get_hesapc_opcs4_breakdowns()
 
 unique(breakdowns$breakdown)
 ```
 
 Each type covers the same records, so do not add up counts from different types.
-See `vignette("how-to-use-breakdowns")` for worked examples.
+See [Analyse hospital admissions breakdowns](hospital-admissions-breakdowns.html) for worked examples.
 
 ## Example
 
 These are the five most used codes in the latest reporting year:
 
-```{r example}
+```{r}
+#| label: example
 get_hesapc_opcs4() |>
   filter(start_date == max(start_date)) |>
   slice_max(usage, n = 5) |>
@@ -65,7 +66,7 @@ get_hesapc_opcs4() |>
 
 ## Notes
 
-- Code usage counts how often a code was recorded. Do not read it as incidence, prevalence or healthcare utilisation.
+- Code usage counts how often a code was recorded. Do not read it as incidence, prevalence, or healthcare utilisation.
 - Payment rules affect coding. Hospital payments did not depend on coding in the financial year 2020-21, because of the COVID-19 pandemic. Counts for that year do not reflect the volume of hospital activity.
 - Each reporting year runs from 1 April to 31 March. The primary care dataset runs from 1 August to 31 July.
 - Three total counts in 2014-15 are not published. `get_hesapc_opcs4()` shows them as `5`.

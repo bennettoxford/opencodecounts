@@ -9,8 +9,12 @@ extract_semantic_tag(string)
 \arguments{
 \item{string}{String, description of SNOMED CT codes}
 }
+\value{
+Character vector with the semantic tag of each description, \code{NA} if
+there is no tag
+}
 \description{
-Add description
+Returns the semantic tag from the end of the description
 }
 \examples{
 extract_semantic_tag("Blood Pressure (observable entity)")

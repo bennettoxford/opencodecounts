@@ -7,7 +7,7 @@
 parse_url_params(query_string)
 }
 \arguments{
-\item{query_string}{String, e.g. \code{"?dataset=snomedct&codes=123,456"}}
+\item{query_string}{String, e.g., \code{"?dataset=snomedct&codes=123,456"}}
 }
 \value{
 A named list of the valid parameters. Unknown parameters, empty

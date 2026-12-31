@@ -7,10 +7,10 @@
 parse_reporting_year(x)
 }
 \arguments{
-\item{x}{String, e.g. \code{"2014-15"}}
+\item{x}{String, e.g., \code{"2014-15"}}
 }
 \value{
-Integer year in which the reporting year ends, e.g. \code{2015L}, or
+Integer year in which the reporting year ends, e.g., \code{2015L}, or
 \code{NULL} when \code{x} is not a reporting year
 }
 \description{

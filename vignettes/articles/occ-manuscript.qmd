@@ -403,7 +403,7 @@ The code for the software package and the *Shiny* app are available in the [GitH
 
 We present several use cases that illustrate the application of *OpenCodeCounts*: (1) new codelist curation, (2) examining the feasibility of a research question, and (3) bespoke analyses in R.
 These examples are illustrative rather than realistic research examples.
-For further use cases and more detailed guidance, please refer to the R package documentation at <https://opencodecounts.net/articles/how-to-use-R-pkg.html>.
+For further use cases and more detailed guidance, please refer to the R package documentation at <https://opencodecounts.net/articles/opencodecounts.html>.
 
 Overall, the R package and the online tool summarise `r fmt_bn(sum(snomed_usage$usage, na.rm = TRUE))` instances of SNOMED CT code recording in primary care, and `r fmt_bn(sum(icd10_usage$usage, na.rm = TRUE))` and `r fmt_mn(sum(opcs4_usage$usage, na.rm = TRUE))` instances of ICD-10 (diagnosis) and OPCS-4 (procedure) code recording, respectively, in hospital admissions.
 The information on the frequency of usage is provided for `r fmt_n(n_distinct(snomed_usage$snomed_code))` SNOMED CT, `r fmt_n(n_distinct(icd10_usage$icd10_code))` ICD-10, and `r fmt_n(n_distinct(opcs4_usage$opcs4_code))` OPCS-4 codes.

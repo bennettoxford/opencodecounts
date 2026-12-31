@@ -12,7 +12,7 @@ send_query_to_parent(session, query)
 \item{query}{String, as returned by \code{\link[=format_url_params]{format_url_params()}}}
 }
 \description{
-When the app is in an iframe, e.g. on the pkgdown site, the browser shows
+When the app is in an iframe, e.g., on the pkgdown site, the browser shows
 the URL of the page around it. The script in \code{app_ui()} passes the query on
 to that page, which can then show it.
 }

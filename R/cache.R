@@ -84,7 +84,7 @@ cache_info <- function(max_size_mb = 1000) {
 
 #' Clear the cache
 #'
-#' Removes all cached dataset parquet files, e.g. to force a fresh download
+#' Removes all cached dataset parquet files, e.g., to force a fresh download
 #' on the next call to a `get_*()` function.
 #'
 #' @return Invisible `TRUE`

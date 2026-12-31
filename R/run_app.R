@@ -2,7 +2,14 @@
 #'
 #' The dashboard is a Shiny app.
 #'
+#' @return A Shiny app object
+#'
 #' @export
+#'
+#' @examples
+#' if (interactive()) {
+#'   run_app()
+#' }
 run_app <- function() {
   ensure_app_datasets_cached()
 

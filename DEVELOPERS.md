@@ -6,20 +6,20 @@
 ## Requirements
 
 - R (\>= 4.1)
-- [just](https://github.com/casey/just) - runs the commands below
+- [just](https://github.com/casey/just) runs the commands below
   (`just list` to see them all)
-- [air](https://github.com/posit-dev/air/) - formats R code
-- [gh](https://cli.github.com/) - publishes releases to GitHub
+- [air](https://github.com/posit-dev/air/) formats R code
+- [gh](https://cli.github.com/) publishes releases to GitHub
 
 ## Configuration
 
 All in `inst/config/`:
 
-- `tidy_data_sources.yml` - current version and download url per
+- `tidy_data_sources.yml` has the current version and download url per
   dataset, read by `get_*()`
-- `raw_<name>.yml` - source urls per NHS Digital publication, read only
-  when rebuilding data
-- `shiny_app_datasets.yml` - what shows up in the Shiny app’s dataset
+- `raw_<name>.yml` has the source urls per NHS Digital publication, read
+  only when rebuilding data
+- `shiny_app_datasets.yml` sets what shows up in the Shiny app’s dataset
   picker
 
 ## Building the data
@@ -36,8 +36,8 @@ some time as it downloads the data).
     parquet in `data-raw/`
 2.  Add a new entry at the top of the dataset’s list in
     `tidy_data_sources.yml`, with a placeholder url
-3.  `just release <dataset> <version> "<notes>"` - uploads the parquet
-    as a GitHub release
+3.  Run `just release <dataset> <version> "<notes>"` to upload the
+    parquet as a GitHub release
 4.  Copy the real download url from the release page over the
     placeholder
 
@@ -66,7 +66,7 @@ and it is published as a GitHub release like the usage data. The TRUD
 item and release are set under `snomed_history` in
 `inst/config/raw_trud.yml`, which has one entry per dataset built from
 TRUD. Only rows with an active new code are kept, with the columns
-`old_code`, `old_term`, `new_code`, `new_term` and `is_ambiguous`, plus
+`old_code`, `old_term`, `new_code`, `new_term`, and `is_ambiguous`, plus
 `trud_release` so the published file records the TRUD release it came
 from. Only pairs where the old or new code has GP usage are kept,
 because the check only reports codes with usage. Rebuild it after each
@@ -77,10 +77,10 @@ Building it is the only step that needs an API key. Add
 `check_codelists()` do not need a key.
 
 The `is_not_selected_with_usage` column in `R/check-codelists.R` sets
-which linked codes not selected are reported. The report, `@summary` and
-the exit status all use it. It leaves out a new code in any ambiguous
-pair, even in its pairs that are not ambiguous, because these are often
-broad parent codes.
+which linked codes not selected are reported. The report, `@summary`,
+and the exit status all use it. It leaves out a new code in any
+ambiguous pair, even in its pairs that are not ambiguous, because these
+are often broad parent codes.
 
 Coding systems come from the OpenCodelists API, with one request per
 organisation or user. Tagged versions are matched by tag and by version

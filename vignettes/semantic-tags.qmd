@@ -1,28 +1,27 @@
 ---
 title: "Extract semantic tags from SNOMED CT descriptions"
-output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{extract-snomedct-sem-tag}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteIndexEntry{Extract semantic tags from SNOMED CT descriptions}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
 ---
 
-SNOMED CT descriptions include semantic tags in parentheses that classify concepts into categories such as (procedure), (finding), (observable entity), or (disorder). Understanding these tags helps researchers interpret what types of clinical activities their codelists capture. For example, a depression screening codelist might include procedures (the act of screening), observable entities (measurable scores), and findings (clinical conclusions).
-
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
+SNOMED CT descriptions include semantic tags in parentheses that classify concepts into categories such as (procedure), (finding), (observable entity), or (disorder). They show what types of clinical activity a codelist captures. For example, a depression screening codelist might include procedures (the act of screening), observable entities (measurable scores), and findings (clinical conclusions).
 
 ## Worked example
 
-In this example we're looking at the [Depression screening codes (`DEPSCRN_COD`)](https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/depscrn_cod/20250627/) from the [NHS Primary Care Domain Reference Set Portal](https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/quality-and-outcome-framework-qof-business-rules/primary-care-domain-reference-set-portal):
+This example uses the [Depression screening codes (`DEPSCRN_COD`)](https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/depscrn_cod/20250627/) from the [NHS Primary Care Domain Reference Set Portal](https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/quality-and-outcome-framework-qof-business-rules/primary-care-domain-reference-set-portal):
 
 ### Setup
 
-```{r load-packages, message=FALSE, warning=FALSE}
+```{r}
+#| label: load-packages
+#| message: false
+#| warning: false
 # Load packages
 library(opencodecounts)
 library(dplyr)
@@ -32,7 +31,8 @@ library(scales)
 library(gt)
 ```
 
-```{r get-codelists}
+```{r}
+#| label: get-codelists
 # Load code extract semantic tag
 depscrn_cod <- get_codelist(
   "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/depscrn_cod/20250627/"
@@ -50,7 +50,9 @@ depscrn_cod_usage <- get_gp_snomed() |>
 
 ### Table with most used codes
 
-```{r create-table}
+```{r}
+#| label: tbl-most-used-codes
+#| tbl-cap: "The 10 most used depression screening codes in primary care in England, by semantic tag."
 # Calculate sum by code for entire time period
 df_tab_top10_depscrn_cod <- depscrn_cod_usage |>
   group_by(snomed_code, description_short, semantic_tag) |>
@@ -83,7 +85,12 @@ df_tab_top10_depscrn_cod |>
 
 ### Figure showing trends over time by semantic tag
 
-```{r create-figure, fig.height=4, fig.width=7}
+```{r}
+#| label: fig-semantic-tags
+#| fig-cap: "Yearly usage of depression screening codes in primary care in England, by semantic tag."
+#| fig-alt: "Line chart of yearly usage of depression screening codes, with one line each for findings, observable entities, and procedures."
+#| fig-height: 4
+#| fig-width: 7
 # Calculate yearly sum by semantic tag
 df_fig_sem_tag_depscrn_cod <- depscrn_cod_usage |>
   group_by(start_date, semantic_tag) |>

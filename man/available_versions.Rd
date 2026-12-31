@@ -8,7 +8,7 @@ available_versions(dataset)
 }
 \arguments{
 \item{dataset}{String, dataset name as listed in \code{tidy_data_sources.yml}
-(e.g. \code{"gp_snomed"}, \code{"hesapc_icd10"})}
+(e.g., \code{"gp_snomed"}, \code{"hesapc_icd10"})}
 }
 \value{
 Character vector of available versions, newest first

@@ -9,6 +9,10 @@ get_codelist(url)
 \arguments{
 \item{url}{String, specifying URL to codelist on \href{https://www.opencodelists.org}{OpenCodelists}}
 }
+\value{
+Data frame with one row per code and a \code{code} column. The coding system
+and the slug are in \verb{@coding_system} and \verb{@full_slug}.
+}
 \description{
 Get codelist from \href{https://www.opencodelists.org}{OpenCodelists}
 }

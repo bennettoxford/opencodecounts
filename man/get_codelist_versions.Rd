@@ -12,7 +12,7 @@ get_codelist_versions(codelist_org)
 \code{\link[=get_codelist_organisation]{get_codelist_organisation()}}}
 }
 \value{
-Tibble with columns \code{coding_system_id}, \code{full_slug} and \code{hash}.
+Tibble with columns \code{coding_system_id}, \code{full_slug}, and \code{hash}.
 Tagged versions are listed by tag and by hash.
 }
 \description{

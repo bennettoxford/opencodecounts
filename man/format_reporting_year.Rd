@@ -7,10 +7,10 @@
 format_reporting_year(end_year)
 }
 \arguments{
-\item{end_year}{Integer, e.g. \code{2015L}}
+\item{end_year}{Integer, e.g., \code{2015L}}
 }
 \value{
-String, e.g. \code{"2014-15"}
+String, e.g., \code{"2014-15"}
 }
 \description{
 Format the year a reporting year ends in as its label

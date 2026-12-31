@@ -4,7 +4,8 @@
 \alias{get_gp_snomed}
 \title{Get yearly SNOMED CT code usage in GP electronic health records in England}
 \source{
-\url{https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care}
+NHS England.
+\href{https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care}{SNOMED Code Usage in Primary Care}
 }
 \usage{
 get_gp_snomed(version = NULL)

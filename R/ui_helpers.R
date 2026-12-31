@@ -5,7 +5,7 @@
 #'
 #' @param label Character, the visible label text.
 #' @param text Character, the tooltip body.
-#' @param ... Passed on to [bslib::tooltip()] (e.g. `placement`).
+#' @param ... Passed on to [bslib::tooltip()] (e.g., `placement`).
 #' @keywords internal
 tooltip_label <- function(
   label,
@@ -151,7 +151,7 @@ about_card <- function() {
       ". For further documentation and support, visit the ",
       external_link(
         "opencodecounts",
-        href = "https://opencodecounts.net/articles/how-to-use-R-pkg.html"
+        href = "https://opencodecounts.net/articles/opencodecounts.html"
       ),
       " R package website or contact us at ",
       shiny::a(
@@ -173,19 +173,19 @@ guides_card <- function() {
       shiny::tags$li(
         external_link(
           "Use the dashboard",
-          href = "https://opencodecounts.net/articles/how-to-use-shiny-app.html"
+          href = "https://opencodecounts.net/articles/use-dashboard.html"
         )
       ),
       shiny::tags$li(
         external_link(
-          "Use the R package",
-          href = "https://opencodecounts.net/articles/how-to-use-R-pkg.html"
+          "Analyse code usage trends",
+          href = "https://opencodecounts.net/articles/code-usage-trends.html"
         )
       ),
       shiny::tags$li(
         external_link(
           "Extract semantic tags from SNOMED CT descriptions",
-          href = "https://opencodecounts.net/articles/extract-snomedct-sem-tag.html"
+          href = "https://opencodecounts.net/articles/semantic-tags.html"
         )
       ),
       shiny::tags$li(

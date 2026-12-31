@@ -70,7 +70,7 @@ get_codelist_organisation <- function(codelist_slug) {
 #' version of an organisation or user on OpenCodelists
 #' @param codelist_org String, organisation from
 #'   [get_codelist_organisation()]
-#' @return Tibble with columns `coding_system_id`, `full_slug` and `hash`.
+#' @return Tibble with columns `coding_system_id`, `full_slug`, and `hash`.
 #'   Tagged versions are listed by tag and by hash.
 #' @keywords internal
 get_codelist_versions <- function(codelist_org) {
@@ -205,6 +205,10 @@ rename_code_column <- function(codelist) {
 #' Get codelist from [OpenCodelists](https://www.opencodelists.org)
 #'
 #' @param url String, specifying URL to codelist on [OpenCodelists](https://www.opencodelists.org)
+#'
+#' @return Data frame with one row per code and a `code` column. The coding system
+#'   and the slug are in `@coding_system` and `@full_slug`.
+#'
 #' @export
 #' @examples
 #' # Get the 'cpeptide_cod' codelist from OpenCodelists.org
@@ -281,7 +285,7 @@ codelist_name <- function(codelist_ids) {
 #'
 #' @param dir String, path to the codelists directory
 #'
-#' @return Tibble with columns `codelist`, `codelist_id` and `file`
+#' @return Tibble with columns `codelist`, `codelist_id`, and `file`
 #'
 #' @noRd
 read_codelists_txt <- function(dir) {
@@ -316,6 +320,12 @@ read_codelists_txt <- function(dir) {
 #' @return Named list of tibbles, one per codelist, each with a `code` column.
 #'
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' # Read all codelists in an OpenSAFELY study
+#' read_codelists()
+#' }
 read_codelists <- function(dir = "codelists") {
   codelists_txt <- read_codelists_txt(dir)
 

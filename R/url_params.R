@@ -33,7 +33,7 @@ url_param_specs <- function() {
 
 #' Parse the app's URL query string
 #'
-#' @param query_string String, e.g. `"?dataset=snomedct&codes=123,456"`
+#' @param query_string String, e.g., `"?dataset=snomedct&codes=123,456"`
 #'
 #' @return A named list of the valid parameters. Unknown parameters, empty
 #'   values and values that are not valid are dropped.
@@ -94,7 +94,7 @@ format_url_params <- function(params) {
 
 #' Send the URL query to the page that embeds the app
 #'
-#' When the app is in an iframe, e.g. on the pkgdown site, the browser shows
+#' When the app is in an iframe, e.g., on the pkgdown site, the browser shows
 #' the URL of the page around it. The script in `app_ui()` passes the query on
 #' to that page, which can then show it.
 #'
@@ -134,9 +134,9 @@ parse_codelist_param <- function(x) {
 #' `"2014-15"`. The months differ by dataset. GP data runs from August to
 #' July and hospital data from April to March.
 #'
-#' @param x String, e.g. `"2014-15"`
+#' @param x String, e.g., `"2014-15"`
 #'
-#' @return Integer year in which the reporting year ends, e.g. `2015L`, or
+#' @return Integer year in which the reporting year ends, e.g., `2015L`, or
 #'   `NULL` when `x` is not a reporting year
 #' @keywords internal
 parse_reporting_year <- function(x) {
@@ -149,8 +149,8 @@ parse_reporting_year <- function(x) {
 
 #' Format the year a reporting year ends in as its label
 #'
-#' @param end_year Integer, e.g. `2015L`
-#' @return String, e.g. `"2014-15"`
+#' @param end_year Integer, e.g., `2015L`
+#' @return String, e.g., `"2014-15"`
 #' @keywords internal
 format_reporting_year <- function(end_year) {
   sprintf("%d-%02d", end_year - 1L, end_year %% 100L)

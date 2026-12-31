@@ -61,3 +61,17 @@ OpenSAFELY study, using the CSV files from \verb{opensafely codelists update}.
 \code{check_codelists_dir()} otherwise.
 }
 }
+\examples{
+\dontrun{
+# Check the codelists in an OpenSAFELY study
+check_codelists()
+
+# Check a codelist from OpenCodelists
+check_codelists(
+  url = paste0(
+    "https://www.opencodelists.org/codelist/",
+    "nhsd-primary-care-domain-refsets/depscrn_cod/20250627/"
+  )
+)
+}
+}

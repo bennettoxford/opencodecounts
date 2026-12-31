@@ -1,20 +1,19 @@
 ---
 title: "Analyse hospital admissions breakdowns"
-output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{how-to-use-breakdowns}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteIndexEntry{Analyse hospital admissions breakdowns}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
 ---
 
-```{r knit-options, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
-
-```{r setup, include = FALSE, message = FALSE}
+```{r}
+#| label: setup
+#| include: false
+#| message: false
 library(opencodecounts)
 library(dplyr)
 library(ggplot2)
@@ -24,32 +23,35 @@ library(readr)
 library(scales)
 ```
 
-# Overview
+## Overview
 
-Breakdowns allow you to go beyond total usage counts and explore how diagnosis (ICD-10) and procedure (OPCS-4) codes in hospital admissions are used across different patient groups and clinical contexts.
+Breakdowns split the usage of diagnosis (ICD-10) and procedure (OPCS-4) codes in hospital admissions by position, sex, and age.
 See [hospital admissions, diagnoses (ICD-10)](hesapc-icd10.html#breakdowns) and [hospital admissions, procedures (OPCS-4)](hesapc-opcs4.html#breakdowns) for the available breakdowns.
 
-```{r load-breakdowns}
+```{r}
+#| label: load-breakdowns
 icd10_usage_breakdowns <- get_hesapc_icd10_breakdowns()
 ```
 
-# Worked examples
+## Worked examples
 
-In these examples we're exploring the code usage for the ICD-10 code [F90.0 (Disturbance of activity and attention)](https://icd.who.int/browse10/2010/en#/F90.0), which is used to record Attention Deficit Hyperactivity Disorder (ADHD).
-The underlying data structure looks like this:
+These examples use the ICD-10 code [F90.0 (Disturbance of activity and attention)](https://icd.who.int/browse10/2010/en#/F90.0), which records Attention Deficit Hyperactivity Disorder (ADHD).
+The data looks like this:
 
-```{r filter-adhd-code}
+```{r}
+#| label: filter-adhd-code
 icd10_adhd_breakdowns <- icd10_usage_breakdowns |>
   filter(icd10_code == "F900")
 
 icd10_adhd_breakdowns
 ```
 
-## Calculating the percentage of main diagnosis coding
+### Calculate the percentage of main diagnosis coding
 
-Calculating what proportion of usage is recorded as a main diagnosis helps distinguish between codes used to describe the primary reason for admission and those capturing co-existing conditions.
+This shows whether a code usually describes the main reason for admission or a co-existing condition.
 
-```{r calc-main-pct}
+```{r}
+#| label: calc-main-pct
 adhd_diag_positions <- icd10_adhd_breakdowns |>
   filter(breakdown %in% c("all_diagnoses", "main_diagnosis")) |>
   group_by(icd10_code, description, breakdown) |>
@@ -60,11 +62,16 @@ adhd_diag_positions <- icd10_adhd_breakdowns |>
 adhd_diag_positions
 ```
 
-Only `r filter(adhd_diag_positions, icd10_code == "F900")$pct_main_diagnosis`% of F90.0 coding is recorded as the main diagnosis, indicating that ADHD is typically recorded as a co-existing condition and not the main condition being treated.
+Only `r filter(adhd_diag_positions, icd10_code == "F900")$pct_main_diagnosis`% of F90.0 coding is recorded as the main diagnosis, so ADHD is typically recorded as a co-existing condition.
 
-## Visualising trends in sex breakdowns
+### Visualise trends in sex breakdowns
 
-```{r fig-sex-breakdowns, fig.height = 4, fig.width = 8, fig.cap = "Trends in ICD-10 code F90.0 (Disturbance of activity and attention) usage by sex in England."}
+```{r}
+#| label: fig-sex-breakdowns
+#| fig-height: 4
+#| fig-width: 8
+#| fig-cap: "Trends in ICD-10 code F90.0 (Disturbance of activity and attention) usage by sex in England."
+#| fig-alt: "Line chart of yearly usage of ICD-10 code F90.0, with one line each for female, male, and unknown gender."
 # Define all x axis breaks
 x_breaks <- unique(icd10_adhd_breakdowns$end_date)
 
@@ -82,9 +89,14 @@ fig_adhd_sex_breakdowns <- icd10_adhd_breakdowns |>
 fig_adhd_sex_breakdowns
 ```
 
-## Visualising trends in age breakdowns
+### Visualise trends in age breakdowns
 
-```{r fig-age-breakdowns, fig.height = 10, fig.width = 8, fig.cap = "Trends in ICD-10 code F90.0 (Disturbance of activity and attention) usage by age group in England."}
+```{r}
+#| label: fig-age-breakdowns
+#| fig-height: 10
+#| fig-width: 8
+#| fig-cap: "Trends in ICD-10 code F90.0 (Disturbance of activity and attention) usage by age group in England."
+#| fig-alt: "Line charts of yearly usage of ICD-10 code F90.0, with one plot for each age group."
 # Define short x axis breaks (only every 4th reporting period)
 x_breaks_short <- x_breaks[seq(1, length(x_breaks), by = 4)]
 

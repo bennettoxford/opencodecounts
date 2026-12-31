@@ -11,6 +11,6 @@ A named list of dataset configs
 }
 \description{
 Reads \code{inst/config/shiny_app_datasets.yml}, which lists every dataset the app's
-"Select data" dropdown offers, keyed by dataset id (e.g. "snomedct").
+"Select data" dropdown offers, keyed by dataset id (e.g., "snomedct").
 }
 \keyword{internal}
