@@ -18,5 +18,5 @@ get_codelist_versions(codelist_org)
 
 ## Value
 
-Tibble with columns `coding_system_id`, `full_slug` and `hash`. Tagged
+Tibble with columns `coding_system_id`, `full_slug`, and `hash`. Tagged
 versions are listed by tag and by hash.

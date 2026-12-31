@@ -14,7 +14,7 @@ practice) in England, from August 2011.
 
 SNOMED CT is the world’s most comprehensive clinical terminology system,
 encoding clinical findings, observations, anatomical terms, disease
-causes, products and procedures. In England, the SNOMED CT UK edition
+causes, products, and procedures. In England, the SNOMED CT UK edition
 has been used in general practices since 2019, and contains 357,000
 globally common codes, alongside a UK-specific extension for local
 screening procedures and products. In most cases, the information coded
@@ -25,14 +25,13 @@ The annual code usage is
 every October by NHS England, covering the preceding August to July. The
 data covered almost 63.7 million patient records across 6,565 providers
 in 2025/26, compared with almost 55.8 million patient records in
-2018/19. The annual usage count reflects how many times each listed
-SNOMED code was added to a GP patient record in England in a given year.
-The counts are rounded to the nearest 10, while counts between 1 and 4
-are withheld and shown as `5` in this package. The codes with no usage
-are excluded.
+2018/19. The usage count is how many times each code was added to a GP
+patient record in England in a given year. Counts are rounded to the
+nearest 10. Counts between 1 and 4 are withheld and shown as `5` in this
+package. Codes with no usage are excluded.
 
 See
-[`?get_gp_snomed`](https://opencodecounts.net/reference/get_gp_snomed.md)
+[`get_gp_snomed()`](https://opencodecounts.net/reference/get_gp_snomed.md)
 for a description of each column.
 
 ``` r
@@ -78,7 +77,7 @@ get_gp_snomed() |>
 ## Notes
 
 - Code usage counts how often a code was recorded. Do not read it as
-  incidence, prevalence or healthcare utilisation.
+  incidence, prevalence, or healthcare utilisation.
 - Payment rules affect coding. When the [Quality and Outcomes
   Framework](https://digital.nhs.uk/data-and-information/data-tools-and-services/data-services/general-practice-data-hub/quality-outcomes-framework-qof)
   changes which codes count towards payments, the use of those codes can

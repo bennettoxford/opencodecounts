@@ -365,7 +365,7 @@ feasibility of a research question, and (3) bespoke analyses in R. These
 examples are illustrative rather than realistic research examples. For
 further use cases and more detailed guidance, please refer to the R
 package documentation at
-<https://opencodecounts.net/articles/how-to-use-R-pkg.html>.
+<https://opencodecounts.net/articles/opencodecounts.html>.
 
 Overall, the R package and the online tool summarise 54.4 billion
 instances of SNOMED CT code recording in primary care, and 1.7 billion

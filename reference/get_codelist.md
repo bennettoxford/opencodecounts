@@ -15,6 +15,11 @@ get_codelist(url)
   String, specifying URL to codelist on
   [OpenCodelists](https://www.opencodelists.org)
 
+## Value
+
+Data frame with one row per code and a `code` column. The coding system
+and the slug are in `@coding_system` and `@full_slug`.
+
 ## Examples
 
 ``` r

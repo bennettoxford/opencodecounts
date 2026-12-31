@@ -14,7 +14,7 @@ available_versions(dataset)
 
 - dataset:
 
-  String, dataset name as listed in `tidy_data_sources.yml` (e.g.
+  String, dataset name as listed in `tidy_data_sources.yml` (e.g.,
   `"gp_snomed"`, `"hesapc_icd10"`)
 
 ## Value

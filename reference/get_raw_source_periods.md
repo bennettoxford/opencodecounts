@@ -15,7 +15,7 @@ get_raw_source_periods(dataset)
 
 - dataset:
 
-  String, dataset name, e.g. "gp_snomed", "hesapc_icd10"
+  String, dataset name, e.g., "gp_snomed", "hesapc_icd10"
 
 ## Value
 
@@ -25,6 +25,6 @@ string; for the others, a list with `url` plus fields like `sheet`,
 
 ## Details
 
-A publication can back more than one dataset (e.g. `hesapc_icd10` and
+A publication can back more than one dataset (e.g., `hesapc_icd10` and
 `hesapc_icd10_breakdowns` read the same xlsx file, different sheet
 region); `variant` picks which sub-fields to merge in.

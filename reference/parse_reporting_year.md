@@ -14,9 +14,9 @@ parse_reporting_year(x)
 
 - x:
 
-  String, e.g. `"2014-15"`
+  String, e.g., `"2014-15"`
 
 ## Value
 
-Integer year in which the reporting year ends, e.g. `2015L`, or `NULL`
+Integer year in which the reporting year ends, e.g., `2015L`, or `NULL`
 when `x` is not a reporting year

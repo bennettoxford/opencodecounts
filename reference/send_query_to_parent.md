@@ -1,6 +1,6 @@
 # Send the URL query to the page that embeds the app
 
-When the app is in an iframe, e.g. on the pkgdown site, the browser
+When the app is in an iframe, e.g., on the pkgdown site, the browser
 shows the URL of the page around it. The script in `app_ui()` passes the
 query on to that page, which can then show it.
 

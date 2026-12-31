@@ -12,7 +12,7 @@ parse_url_params(query_string)
 
 - query_string:
 
-  String, e.g. `"?dataset=snomedct&codes=123,456"`
+  String, e.g., `"?dataset=snomedct&codes=123,456"`
 
 ## Value
 

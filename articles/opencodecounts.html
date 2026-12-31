@@ -14,43 +14,15 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Get started">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="opencodecounts_files/libs/quarto-html/popper.min.js"></script><script src="opencodecounts_files/libs/quarto-html/tippy.umd.min.js"></script><link href="opencodecounts_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="opencodecounts_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Get started">
+<meta property="og:image" content="https://opencodecounts.net/logo.png">
 <!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-Fyikfvowbj_Nbyof5VdGD.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
-</script><style>
-  /* Page header rules copied from tidytemplate (inst/pkgdown/BS5/extra.scss) */
-  .page-header {
-    border-bottom: none;
-    min-height: 0;
-    margin-bottom: 2rem;
-  }
-  .page-header h1 {
-    margin-top: 3rem;
-  }
-  /* pkgdown caps menus at 280px, which hides the end of How-to guides */
-  .dropdown-menu {
-    max-height: calc(100vh - 5rem);
-  }
-  /* Shiny app in an iframe below the navbar, see pkgdown/index.md */
-  .shiny-app-frame {
-    position: fixed;
-    left: 0;
-    top: 50px;
-    bottom: 0;
-    right: 0;
-    background: var(--bs-body-bg);
-  }
-  .shiny-app-frame iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-  /* The app has its own footer */
-  .container:has(.shiny-app-frame) footer {
-    display: none;
-  }
-</style>
+</script>
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -60,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">opencodecounts</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,12 +47,12 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-how-to-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">How-to guides</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-how-to-guides">
 <li><h6 class="dropdown-header" data-toc-skip>Dashboard</h6></li>
-    <li><a class="dropdown-item" href="../articles/how-to-use-shiny-app.html">Use the dashboard</a></li>
+    <li><a class="dropdown-item" href="../articles/use-dashboard.html">Use the dashboard</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Working with R</h6></li>
-    <li><a class="dropdown-item" href="../articles/how-to-use-R-pkg.html">Use the R package</a></li>
-    <li><a class="dropdown-item" href="../articles/how-to-use-breakdowns.html">Analyse hospital admissions breakdowns</a></li>
-    <li><a class="dropdown-item" href="../articles/extract-snomedct-sem-tag.html">Extract semantic tags from SNOMED CT descriptions</a></li>
+    <li><a class="dropdown-item" href="../articles/code-usage-trends.html">Analyse code usage trends</a></li>
+    <li><a class="dropdown-item" href="../articles/hospital-admissions-breakdowns.html">Analyse hospital admissions breakdowns</a></li>
+    <li><a class="dropdown-item" href="../articles/semantic-tags.html">Extract semantic tags from SNOMED CT descriptions</a></li>
   </ul>
 </li>
 <li class="nav-item dropdown">
@@ -108,146 +80,287 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Get started</h1>
-            
-      
-      <small class="dont-index">Source: <a href="https://github.com/bennettoxford/opencodecounts/blob/main/vignettes/articles/opencodecounts.Rmd" class="external-link"><code>vignettes/articles/opencodecounts.Rmd</code></a></small>
-      <div class="d-none name"><code>opencodecounts.Rmd</code></div>
+
+
+
+
+      <small class="dont-index">Source: <a href="https://github.com/bennettoxford/opencodecounts/blob/main/vignettes/articles/opencodecounts.qmd" class="external-link"><code>vignettes/articles/opencodecounts.qmd</code></a></small>
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<p>OpenCodeCounts shows how often clinical codes are used in England
-each year. The data comes from the yearly summaries published by NHS
-England. Our <a href="occ-manuscript.html">OpenCodeCounts paper</a>
-describes the background, the data and example uses in more detail.</p>
-<div class="section level2">
-<h2 id="available-datasets">Available datasets<a class="anchor" aria-label="anchor" href="#available-datasets"></a>
+
+
+
+
+
+    <p>OpenCodeCounts shows how often clinical codes are used in England each year. The data comes from the yearly summaries published by NHS England. Read our <a href="occ-manuscript.html">OpenCodeCounts paper</a> for more background.</p>
+<section class="level2"><h2 id="available-datasets">Available datasets<a class="anchor" aria-label="anchor" href="#available-datasets"></a>
 </h2>
-<p>Read more about each dataset: Primary care (SNOMED CT):
-<code><a href="../articles/gp-snomed.html">vignette("gp-snomed")</a></code>, Hospital admissions, diagnoses
-(ICD-10): <code><a href="../articles/hesapc-icd10.html">vignette("hesapc-icd10")</a></code>, and Hospital
-admissions, procedures (OPCS-4):
-<code><a href="../articles/hesapc-opcs4.html">vignette("hesapc-opcs4")</a></code>.</p>
-<p>Load the data in R with the <code>get_*()</code> functions, or
-download it as <a href="https://parquet.apache.org/" class="external-link">Parquet</a> files
-with the links in the <em>Version</em> column. The <em>Periods</em>
-column shows the number of reporting years in each dataset. Reporting
-years run from 1 August to 31 July for primary care, and from 1 April to
-31 March for hospital admissions.</p>
-<table class="table">
-<colgroup>
-<col width="43%">
-<col width="17%">
-<col width="16%">
-<col width="10%">
-<col width="10%">
-</colgroup>
+<p>Load the data in R with the <code>get_*()</code> functions, or download it as <a href="https://parquet.apache.org/" class="external-link">Parquet</a> files with the links in the <em>Data version</em> column. Reporting years run from 1 August to 31 July for primary care, and from 1 April to 31 March for hospital admissions.</p>
+<div class="cell">
+<div id="tbl-datasets" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-datasets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: Available datasets in the opencodecounts R package.
+</figcaption><div aria-describedby="tbl-datasets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <thead><tr class="header">
-<th align="left">Function</th>
-<th align="left">First period</th>
-<th align="left">Last period</th>
-<th align="right">Periods</th>
-<th align="right">Version</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">First period</th>
+<th style="text-align: left;">Last period</th>
+<th style="text-align: right;">Periods</th>
+<th style="text-align: right;">Data version</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left"><code><a href="../reference/get_gp_snomed.html">get_gp_snomed()</a></code></td>
-<td align="left">2011-12</td>
-<td align="left">2025-26</td>
-<td align="right">15</td>
-<td align="right"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/gp-snomed-v0.2.0/gp_snomed.parquet" class="external-link">0.2.0</a></td>
+<td style="text-align: left;"><code><a href="../reference/get_gp_snomed.html">get_gp_snomed()</a></code></td>
+<td style="text-align: left;">2011-12</td>
+<td style="text-align: left;">2025-26</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/gp-snomed-v0.2.0/gp_snomed.parquet" class="external-link">0.2.0</a></td>
 </tr>
 <tr class="even">
-<td align="left"><code><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10()</a></code></td>
-<td align="left">2012-13</td>
-<td align="left">2025-26</td>
-<td align="right">14</td>
-<td align="right"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-icd10-v0.2.0/hesapc_icd10.parquet" class="external-link">0.2.0</a></td>
+<td style="text-align: left;"><code><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10()</a></code></td>
+<td style="text-align: left;">2012-13</td>
+<td style="text-align: left;">2025-26</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-icd10-v0.2.0/hesapc_icd10.parquet" class="external-link">0.2.0</a></td>
 </tr>
 <tr class="odd">
-<td align="left"><code><a href="../reference/get_hesapc_icd10_breakdowns.html">get_hesapc_icd10_breakdowns()</a></code></td>
-<td align="left">2012-13</td>
-<td align="left">2025-26</td>
-<td align="right">14</td>
-<td align="right"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-icd10-breakdowns-v0.2.0/hesapc_icd10_breakdowns.parquet" class="external-link">0.2.0</a></td>
+<td style="text-align: left;"><code><a href="../reference/get_hesapc_icd10_breakdowns.html">get_hesapc_icd10_breakdowns()</a></code></td>
+<td style="text-align: left;">2012-13</td>
+<td style="text-align: left;">2025-26</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-icd10-breakdowns-v0.2.0/hesapc_icd10_breakdowns.parquet" class="external-link">0.2.0</a></td>
 </tr>
 <tr class="even">
-<td align="left"><code><a href="../reference/get_hesapc_opcs4.html">get_hesapc_opcs4()</a></code></td>
-<td align="left">2012-13</td>
-<td align="left">2025-26</td>
-<td align="right">14</td>
-<td align="right"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-opcs4-v0.2.0/hesapc_opcs4.parquet" class="external-link">0.2.0</a></td>
+<td style="text-align: left;"><code><a href="../reference/get_hesapc_opcs4.html">get_hesapc_opcs4()</a></code></td>
+<td style="text-align: left;">2012-13</td>
+<td style="text-align: left;">2025-26</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-opcs4-v0.2.0/hesapc_opcs4.parquet" class="external-link">0.2.0</a></td>
 </tr>
 <tr class="odd">
-<td align="left"><code><a href="../reference/get_hesapc_opcs4_breakdowns.html">get_hesapc_opcs4_breakdowns()</a></code></td>
-<td align="left">2012-13</td>
-<td align="left">2025-26</td>
-<td align="right">14</td>
-<td align="right"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-opcs4-breakdowns-v0.2.0/hesapc_opcs4_breakdowns.parquet" class="external-link">0.2.0</a></td>
+<td style="text-align: left;"><code><a href="../reference/get_hesapc_opcs4_breakdowns.html">get_hesapc_opcs4_breakdowns()</a></code></td>
+<td style="text-align: left;">2012-13</td>
+<td style="text-align: left;">2025-26</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"><a href="https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-opcs4-breakdowns-v0.2.0/hesapc_opcs4_breakdowns.parquet" class="external-link">0.2.0</a></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="section level2">
-<h2 id="use-the-dashboard">Use the dashboard<a class="anchor" aria-label="anchor" href="#use-the-dashboard"></a>
-</h2>
-<p>The dashboard is a Shiny app. Open it with the “Dashboard” tab at the
-top of this page, or go to <a href="https://opencodecounts.net" class="uri">https://opencodecounts.net</a> in your browser. You can also
-run it locally with <code><a href="../reference/run_app.html">run_app()</a></code> from the R package, for more
-see <code><a href="../articles/how-to-use-shiny-app.html">vignette("how-to-use-shiny-app")</a></code>.</p>
 </div>
-<div class="section level2">
-<h2 id="use-the-r-package">Use the R package<a class="anchor" aria-label="anchor" href="#use-the-r-package"></a>
+</figure>
+</div>
+</div>
+</section><section class="level2"><h2 id="use-the-dashboard">Use the dashboard<a class="anchor" aria-label="anchor" href="#use-the-dashboard"></a>
+</h2>
+<p>Open the dashboard at <a href="https://opencodecounts.net" class="uri">https://opencodecounts.net</a>, or run it locally with <code><a href="../reference/run_app.html">run_app()</a></code>. See <a href="use-dashboard.html">Use the dashboard</a> for a quick tour.</p>
+</section><section class="level2"><h2 id="use-the-r-package">Use the R package<a class="anchor" aria-label="anchor" href="#use-the-r-package"></a>
 </h2>
 <p>Install the package from GitHub.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"bennettoxford/opencodecounts"</span><span class="op">)</span></span></code></pre></div>
-<p>Load the yearly counts of diagnosis codes (ICD-10) in hospital
-admissions.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+</div>
+<p>Load the yearly counts of diagnosis codes (ICD-10) in hospital admissions.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bennettoxford/opencodecounts" class="external-link">opencodecounts</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 158,849 × 5</span></span></span>
+<span><span class="co">#&gt; # A tibble: 158,849 × 5</span></span>
 <span><span class="co">#&gt;    start_date end_date   icd10_code description                            usage</span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2025-04-01 2026-03-31 A000       Cholera due to Vibrio cholerae 01, bi…     4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 2025-04-01 2026-03-31 A001       Cholera due to Vibrio cholerae 01, bi…     2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2025-04-01 2026-03-31 A009       Cholera, unspecified                      31</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 2025-04-01 2026-03-31 A010       Typhoid fever                            836</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 2025-04-01 2026-03-31 A011       Paratyphoid fever A                      112</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 2025-04-01 2026-03-31 A012       Paratyphoid fever B                       13</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 2025-04-01 2026-03-31 A013       Paratyphoid fever C                        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 2025-04-01 2026-03-31 A014       Paratyphoid fever, unspecified            48</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 2025-04-01 2026-03-31 A020       Salmonella enteritis                    <span style="text-decoration: underline;">2</span>789</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 2025-04-01 2026-03-31 A021       Salmonella sepsis                        436</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 158,839 more rows</span></span></span></code></pre></div>
+<span><span class="co">#&gt;    &lt;date&gt;     &lt;date&gt;     &lt;chr&gt;      &lt;chr&gt;                                  &lt;int&gt;</span></span>
+<span><span class="co">#&gt;  1 2025-04-01 2026-03-31 A000       Cholera due to Vibrio cholerae 01, bi…     4</span></span>
+<span><span class="co">#&gt;  2 2025-04-01 2026-03-31 A001       Cholera due to Vibrio cholerae 01, bi…     2</span></span>
+<span><span class="co">#&gt;  3 2025-04-01 2026-03-31 A009       Cholera, unspecified                      31</span></span>
+<span><span class="co">#&gt;  4 2025-04-01 2026-03-31 A010       Typhoid fever                            836</span></span>
+<span><span class="co">#&gt;  5 2025-04-01 2026-03-31 A011       Paratyphoid fever A                      112</span></span>
+<span><span class="co">#&gt;  6 2025-04-01 2026-03-31 A012       Paratyphoid fever B                       13</span></span>
+<span><span class="co">#&gt;  7 2025-04-01 2026-03-31 A013       Paratyphoid fever C                        1</span></span>
+<span><span class="co">#&gt;  8 2025-04-01 2026-03-31 A014       Paratyphoid fever, unspecified            48</span></span>
+<span><span class="co">#&gt;  9 2025-04-01 2026-03-31 A020       Salmonella enteritis                    2789</span></span>
+<span><span class="co">#&gt; 10 2025-04-01 2026-03-31 A021       Salmonella sepsis                        436</span></span>
+<span><span class="co">#&gt; # ℹ 158,839 more rows</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="next-steps">Next steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>
+<p>Files are stored locally after the first download. Set the data version to keep your analysis reproducible:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/available_versions.html">available_versions</a></span><span class="op">(</span><span class="st">"hesapc_icd10"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "0.2.0" "0.1.0"</span></span>
+<span></span>
+<span><span class="va">df_hesapc_icd10</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10</a></span><span class="op">(</span>version <span class="op">=</span> <span class="st">"0.2.0"</span><span class="op">)</span></span></code></pre></div>
+</div>
+</section><section class="level2"><h2 id="next-steps">Next steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>
 </h2>
+<p>Datasets:</p>
 <ul>
-<li>
-<code><a href="../articles/how-to-use-R-pkg.html">vignette("how-to-use-R-pkg")</a></code> shows more examples in
-R</li>
-<li>
-<a href="../reference/index.html">Reference</a> lists all
-functions</li>
+<li><a href="gp-snomed.html">Primary care (SNOMED CT)</a></li>
+<li><a href="hesapc-icd10.html">Hospital admissions, diagnoses (ICD-10)</a></li>
+<li><a href="hesapc-opcs4.html">Hospital admissions, procedures (OPCS-4)</a></li>
 </ul>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+<p>How-to guides:</p>
+<ul>
+<li><a href="use-dashboard.html">Use the dashboard</a></li>
+<li><a href="code-usage-trends.html">Analyse code usage trends</a></li>
+<li><a href="hospital-admissions-breakdowns.html">Analyse hospital admissions breakdowns</a></li>
+<li><a href="semantic-tags.html">Extract semantic tags from SNOMED CT descriptions</a></li>
+</ul></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

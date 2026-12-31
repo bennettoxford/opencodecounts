@@ -19,3 +19,12 @@ read_codelists(dir = "codelists")
 ## Value
 
 Named list of tibbles, one per codelist, each with a `code` column.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# Read all codelists in an OpenSAFELY study
+read_codelists()
+} # }
+```

@@ -90,16 +90,16 @@ Renamed; still work, but use the versions above instead.
 ### Dashboard
 
 - [Use the
-  dashboard](https://opencodecounts.net/articles/how-to-use-shiny-app.md):
+  dashboard](https://opencodecounts.net/articles/use-dashboard.md):
 
 ### Working with R
 
-- [Use the R
-  package](https://opencodecounts.net/articles/how-to-use-R-pkg.md):
+- [Analyse code usage
+  trends](https://opencodecounts.net/articles/code-usage-trends.md):
 - [Analyse hospital admissions
-  breakdowns](https://opencodecounts.net/articles/how-to-use-breakdowns.md):
+  breakdowns](https://opencodecounts.net/articles/hospital-admissions-breakdowns.md):
 - [Extract semantic tags from SNOMED CT
-  descriptions](https://opencodecounts.net/articles/extract-snomedct-sem-tag.md):
+  descriptions](https://opencodecounts.net/articles/semantic-tags.md):
 
 ### Available datasets
 

@@ -29,4 +29,4 @@ tooltip_label(
 
   Passed on to
   [`bslib::tooltip()`](https://rstudio.github.io/bslib/reference/tooltip.html)
-  (e.g. `placement`).
+  (e.g., `placement`).

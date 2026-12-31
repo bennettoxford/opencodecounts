@@ -35,7 +35,8 @@ get_hesapc_icd10(version = NULL)
 
 ## Source
 
-<https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity>
+NHS England. [Hospital Admitted Patient Care
+Activity](https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity)
 
 ## Arguments
 

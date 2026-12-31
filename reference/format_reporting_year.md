@@ -12,8 +12,8 @@ format_reporting_year(end_year)
 
 - end_year:
 
-  Integer, e.g. `2015L`
+  Integer, e.g., `2015L`
 
 ## Value
 
-String, e.g. `"2014-15"`
+String, e.g., `"2014-15"`

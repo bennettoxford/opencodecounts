@@ -12,7 +12,7 @@ get_dataset_by_id(dataset_id)
 
 - dataset_id:
 
-  String, dataset id as listed in `shiny_app_datasets.yml` (e.g.
+  String, dataset id as listed in `shiny_app_datasets.yml` (e.g.,
   "snomedct")
 
 ## Value

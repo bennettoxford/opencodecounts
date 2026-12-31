@@ -12,7 +12,7 @@ get_tidy_source_config(dataset, version = NULL)
 
 - dataset:
 
-  String, dataset name (e.g. "hesapc_icd10")
+  String, dataset name (e.g., "hesapc_icd10")
 
 - version:
 

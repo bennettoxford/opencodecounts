@@ -1,7 +1,7 @@
 # Clear the cache
 
-Removes all cached dataset parquet files, e.g. to force a fresh download
-on the next call to a `get_*()` function.
+Removes all cached dataset parquet files, e.g., to force a fresh
+download on the next call to a `get_*()` function.
 
 ## Usage
 

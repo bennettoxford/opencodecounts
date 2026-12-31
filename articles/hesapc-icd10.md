@@ -10,21 +10,19 @@ library(dplyr)
 returns the yearly diagnosis (ICD-10) code usage in Hospital Episode
 Statistics Admitted Patient Care (HES-APC) in England, from April 2012.
 [`get_hesapc_icd10_breakdowns()`](https://opencodecounts.net/reference/get_hesapc_icd10_breakdowns.md)
-splits the same counts by position, sex and age.
+splits the same counts by position, sex, and age.
 
 ## Dataset description
 
 ICD-10 is a global classification system, containing 18,000 diagnoses
 coded as four or five-character alphanumeric codes. It is used to
 determine financial reimbursement for admitted patient care in all
-NHS-commissioned acute hospitals in England. The coding data submitted
-by the hospitals is aggregated and published openly by NHS England as
-the Admitted Patient Care Activity of the Hospital Episode Statistics
+NHS-commissioned acute hospitals in England. NHS England publishes the
+data every year, covering April to March, as the Admitted Patient Care
+Activity of the Hospital Episode Statistics
 ([HES-APC](https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity)).
-It is released in annual intervals, covering April to March. Hospital
-Episode Statistics also include information on the emergency, outpatient
-and critical care, which is separate from the Admitted Patient Care
-activity presented in *opencodecounts*.
+Emergency, outpatient, and critical care data is published separately
+and not included here.
 
 Activity in HES-APC is captured in episodes of care under one
 consultant, known as Finished Consultant Episodes (FCEs). Each FCE can
@@ -35,15 +33,12 @@ means that each diagnosis can be counted only once per FCE. The counts
 in HES-APC are not rounded and codes with no usage are excluded.
 
 See
-[`?get_hesapc_icd10`](https://opencodecounts.net/reference/get_hesapc_icd10.md)
+[`get_hesapc_icd10()`](https://opencodecounts.net/reference/get_hesapc_icd10.md)
 for a description of each column.
 
 ``` r
 
 get_hesapc_icd10()
-#> ℹ Downloading "hesapc_icd10" (v0.2.0)
-#> ✔ Downloading "hesapc_icd10" (v0.2.0) [197ms]
-#> 
 #> # A tibble: 158,849 × 5
 #>    start_date end_date   icd10_code description                            usage
 #>    <date>     <date>     <chr>      <chr>                                  <int>
@@ -63,20 +58,17 @@ get_hesapc_icd10()
 ## Breakdowns
 
 [`get_hesapc_icd10_breakdowns()`](https://opencodecounts.net/reference/get_hesapc_icd10_breakdowns.md)
-has one row for each code, reporting year and breakdown. The `breakdown`
-column has three types of breakdown:
+has one row for each code, reporting year, and breakdown. The
+`breakdown` column has three types of breakdown:
 
 - **Position**: `all_diagnoses` is the total count, and `main_diagnosis`
   only counts the main position
-- **Sex**: `male`, `female` and `gender_unknown`
+- **Sex**: `male`, `female`, and `gender_unknown`
 - **Age**: mostly 5-year age groups, from `age_0` to `age_90plus`
 
 ``` r
 
 breakdowns <- get_hesapc_icd10_breakdowns()
-#> ℹ Downloading "hesapc_icd10_breakdowns" (v0.2.0)
-#> ✔ Downloading "hesapc_icd10_breakdowns" (v0.2.0) [157ms]
-#> 
 
 unique(breakdowns$breakdown)
 #>  [1] "all_diagnoses"  "main_diagnosis" "male"           "female"        
@@ -90,8 +82,8 @@ unique(breakdowns$breakdown)
 ```
 
 Each type covers the same records, so do not add up counts from
-different types. See
-[`vignette("how-to-use-breakdowns")`](https://opencodecounts.net/articles/how-to-use-breakdowns.md)
+different types. See [Analyse hospital admissions
+breakdowns](https://opencodecounts.net/articles/hospital-admissions-breakdowns.md)
 for worked examples.
 
 ## Example
@@ -117,7 +109,7 @@ get_hesapc_icd10() |>
 ## Notes
 
 - Code usage counts how often a code was recorded. Do not read it as
-  incidence, prevalence or healthcare utilisation.
+  incidence, prevalence, or healthcare utilisation.
 - Payment rules affect coding. Hospital payments did not depend on
   coding in the financial year 2020-21, because of the COVID-19
   pandemic. Counts for that year do not reflect the volume of hospital

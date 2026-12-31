@@ -74,3 +74,20 @@ check_codelists_url(
 
 A `CodelistCheck` object with `@summary`, one row per codelist, and
 `@results`, one row per old and new code pair.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# Check the codelists in an OpenSAFELY study
+check_codelists()
+
+# Check a codelist from OpenCodelists
+check_codelists(
+  url = paste0(
+    "https://www.opencodelists.org/codelist/",
+    "nhsd-primary-care-domain-refsets/depscrn_cod/20250627/"
+  )
+)
+} # }
+```

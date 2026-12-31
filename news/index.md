@@ -1,5 +1,9 @@
 # Changelog
 
+## opencodecounts 0.12.0
+
+- Improved documentation
+
 ## opencodecounts 0.11.0
 
 ### Website

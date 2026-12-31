@@ -1,6 +1,6 @@
 # Extract semantic tag from SNOMED CT description
 
-Add description
+Returns the semantic tag from the end of the description
 
 ## Usage
 
@@ -13,6 +13,11 @@ extract_semantic_tag(string)
 - string:
 
   String, description of SNOMED CT codes
+
+## Value
+
+Character vector with the semantic tag of each description, `NA` if
+there is no tag
 
 ## Examples
 

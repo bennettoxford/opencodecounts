@@ -41,7 +41,8 @@ get_gp_snomed(version = NULL)
 
 ## Source
 
-<https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care>
+NHS England. [SNOMED Code Usage in Primary
+Care](https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care)
 
 ## Arguments
 

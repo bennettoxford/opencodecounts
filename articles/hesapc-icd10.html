@@ -14,43 +14,15 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Hospital admissions, diagnoses (ICD-10)">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="hesapc-icd10_files/libs/quarto-html/popper.min.js"></script><script src="hesapc-icd10_files/libs/quarto-html/tippy.umd.min.js"></script><link href="hesapc-icd10_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="hesapc-icd10_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Hospital admissions, diagnoses (ICD-10)">
+<meta property="og:image" content="https://opencodecounts.net/logo.png">
 <!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-Fyikfvowbj_Nbyof5VdGD.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
-</script><style>
-  /* Page header rules copied from tidytemplate (inst/pkgdown/BS5/extra.scss) */
-  .page-header {
-    border-bottom: none;
-    min-height: 0;
-    margin-bottom: 2rem;
-  }
-  .page-header h1 {
-    margin-top: 3rem;
-  }
-  /* pkgdown caps menus at 280px, which hides the end of How-to guides */
-  .dropdown-menu {
-    max-height: calc(100vh - 5rem);
-  }
-  /* Shiny app in an iframe below the navbar, see pkgdown/index.md */
-  .shiny-app-frame {
-    position: fixed;
-    left: 0;
-    top: 50px;
-    bottom: 0;
-    right: 0;
-    background: var(--bs-body-bg);
-  }
-  .shiny-app-frame iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-  /* The app has its own footer */
-  .container:has(.shiny-app-frame) footer {
-    display: none;
-  }
-</style>
+</script>
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -60,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">opencodecounts</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,12 +47,12 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-how-to-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">How-to guides</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-how-to-guides">
 <li><h6 class="dropdown-header" data-toc-skip>Dashboard</h6></li>
-    <li><a class="dropdown-item" href="../articles/how-to-use-shiny-app.html">Use the dashboard</a></li>
+    <li><a class="dropdown-item" href="../articles/use-dashboard.html">Use the dashboard</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Working with R</h6></li>
-    <li><a class="dropdown-item" href="../articles/how-to-use-R-pkg.html">Use the R package</a></li>
-    <li><a class="dropdown-item" href="../articles/how-to-use-breakdowns.html">Analyse hospital admissions breakdowns</a></li>
-    <li><a class="dropdown-item" href="../articles/extract-snomedct-sem-tag.html">Extract semantic tags from SNOMED CT descriptions</a></li>
+    <li><a class="dropdown-item" href="../articles/code-usage-trends.html">Analyse code usage trends</a></li>
+    <li><a class="dropdown-item" href="../articles/hospital-admissions-breakdowns.html">Analyse hospital admissions breakdowns</a></li>
+    <li><a class="dropdown-item" href="../articles/semantic-tags.html">Extract semantic tags from SNOMED CT descriptions</a></li>
   </ul>
 </li>
 <li class="active nav-item dropdown">
@@ -108,98 +80,68 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Hospital admissions, diagnoses (ICD-10)</h1>
-            
-      
-      <small class="dont-index">Source: <a href="https://github.com/bennettoxford/opencodecounts/blob/main/vignettes/hesapc-icd10.Rmd" class="external-link"><code>vignettes/hesapc-icd10.Rmd</code></a></small>
-      <div class="d-none name"><code>hesapc-icd10.Rmd</code></div>
+
+
+
+
+      <small class="dont-index">Source: <a href="https://github.com/bennettoxford/opencodecounts/blob/main/vignettes/hesapc-icd10.qmd" class="external-link"><code>vignettes/hesapc-icd10.qmd</code></a></small>
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+
+
+
+
+
+    <div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bennettoxford/opencodecounts" class="external-link">opencodecounts</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10()</a></code> returns the yearly diagnosis (ICD-10)
-code usage in Hospital Episode Statistics Admitted Patient Care
-(HES-APC) in England, from April 2012.
-<code><a href="../reference/get_hesapc_icd10_breakdowns.html">get_hesapc_icd10_breakdowns()</a></code> splits the same counts by
-position, sex and age.</p>
-<div class="section level2">
-<h2 id="dataset-description">Dataset description<a class="anchor" aria-label="anchor" href="#dataset-description"></a>
-</h2>
-<p>ICD-10 is a global classification system, containing 18,000 diagnoses
-coded as four or five-character alphanumeric codes. It is used to
-determine financial reimbursement for admitted patient care in all
-NHS-commissioned acute hospitals in England. The coding data submitted
-by the hospitals is aggregated and published openly by NHS England as
-the Admitted Patient Care Activity of the Hospital Episode Statistics
-(<a href="https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity" class="external-link">HES-APC</a>).
-It is released in annual intervals, covering April to March. Hospital
-Episode Statistics also include information on the emergency, outpatient
-and critical care, which is separate from the Admitted Patient Care
-activity presented in <em>opencodecounts</em>.</p>
-<p>Activity in HES-APC is captured in episodes of care under one
-consultant, known as Finished Consultant Episodes (FCEs). Each FCE can
-be assigned up to 20 clinical diagnoses (ICD-10 codes). The usage count
-for ICD-10 codes equals the number of FCEs with a specific
-four-character ICD-10 code recorded in any diagnostic position. This
-means that each diagnosis can be counted only once per FCE. The counts
-in HES-APC are not rounded and codes with no usage are excluded.</p>
-<p>See <code><a href="../reference/get_hesapc_icd10.html">?get_hesapc_icd10</a></code> for a description of each
-column.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Downloading <span style="color: #0000BB;">"hesapc_icd10"</span> (v0.2.0)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Downloading <span style="color: #0000BB;">"hesapc_icd10"</span> (v0.2.0) <span style="color: #B2B2B2;">[197ms]</span></span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 158,849 × 5</span></span></span>
-<span><span class="co">#&gt;    start_date end_date   icd10_code description                            usage</span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2025-04-01 2026-03-31 A000       Cholera due to Vibrio cholerae 01, bi…     4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 2025-04-01 2026-03-31 A001       Cholera due to Vibrio cholerae 01, bi…     2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2025-04-01 2026-03-31 A009       Cholera, unspecified                      31</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 2025-04-01 2026-03-31 A010       Typhoid fever                            836</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 2025-04-01 2026-03-31 A011       Paratyphoid fever A                      112</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 2025-04-01 2026-03-31 A012       Paratyphoid fever B                       13</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 2025-04-01 2026-03-31 A013       Paratyphoid fever C                        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 2025-04-01 2026-03-31 A014       Paratyphoid fever, unspecified            48</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 2025-04-01 2026-03-31 A020       Salmonella enteritis                    <span style="text-decoration: underline;">2</span>789</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 2025-04-01 2026-03-31 A021       Salmonella sepsis                        436</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 158,839 more rows</span></span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="breakdowns">Breakdowns<a class="anchor" aria-label="anchor" href="#breakdowns"></a>
+<p><code><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10()</a></code> returns the yearly diagnosis (ICD-10) code usage in Hospital Episode Statistics Admitted Patient Care (HES-APC) in England, from April 2012. <code><a href="../reference/get_hesapc_icd10_breakdowns.html">get_hesapc_icd10_breakdowns()</a></code> splits the same counts by position, sex, and age.</p>
+<section class="level2"><h2 id="dataset-description">Dataset description<a class="anchor" aria-label="anchor" href="#dataset-description"></a>
 </h2>
-<p><code><a href="../reference/get_hesapc_icd10_breakdowns.html">get_hesapc_icd10_breakdowns()</a></code> has one row for each code,
-reporting year and breakdown. The <code>breakdown</code> column has
-three types of breakdown:</p>
+<p>ICD-10 is a global classification system, containing 18,000 diagnoses coded as four or five-character alphanumeric codes. It is used to determine financial reimbursement for admitted patient care in all NHS-commissioned acute hospitals in England. NHS England publishes the data every year, covering April to March, as the Admitted Patient Care Activity of the Hospital Episode Statistics (<a href="https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity" class="external-link">HES-APC</a>). Emergency, outpatient, and critical care data is published separately and not included here.</p>
+<p>Activity in HES-APC is captured in episodes of care under one consultant, known as Finished Consultant Episodes (FCEs). Each FCE can be assigned up to 20 clinical diagnoses (ICD-10 codes). The usage count for ICD-10 codes equals the number of FCEs with a specific four-character ICD-10 code recorded in any diagnostic position. This means that each diagnosis can be counted only once per FCE. The counts in HES-APC are not rounded and codes with no usage are excluded.</p>
+<p>See <code><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10()</a></code> for a description of each column.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 158,849 × 5</span></span>
+<span><span class="co">#&gt;    start_date end_date   icd10_code description                            usage</span></span>
+<span><span class="co">#&gt;    &lt;date&gt;     &lt;date&gt;     &lt;chr&gt;      &lt;chr&gt;                                  &lt;int&gt;</span></span>
+<span><span class="co">#&gt;  1 2025-04-01 2026-03-31 A000       Cholera due to Vibrio cholerae 01, bi…     4</span></span>
+<span><span class="co">#&gt;  2 2025-04-01 2026-03-31 A001       Cholera due to Vibrio cholerae 01, bi…     2</span></span>
+<span><span class="co">#&gt;  3 2025-04-01 2026-03-31 A009       Cholera, unspecified                      31</span></span>
+<span><span class="co">#&gt;  4 2025-04-01 2026-03-31 A010       Typhoid fever                            836</span></span>
+<span><span class="co">#&gt;  5 2025-04-01 2026-03-31 A011       Paratyphoid fever A                      112</span></span>
+<span><span class="co">#&gt;  6 2025-04-01 2026-03-31 A012       Paratyphoid fever B                       13</span></span>
+<span><span class="co">#&gt;  7 2025-04-01 2026-03-31 A013       Paratyphoid fever C                        1</span></span>
+<span><span class="co">#&gt;  8 2025-04-01 2026-03-31 A014       Paratyphoid fever, unspecified            48</span></span>
+<span><span class="co">#&gt;  9 2025-04-01 2026-03-31 A020       Salmonella enteritis                    2789</span></span>
+<span><span class="co">#&gt; 10 2025-04-01 2026-03-31 A021       Salmonella sepsis                        436</span></span>
+<span><span class="co">#&gt; # ℹ 158,839 more rows</span></span></code></pre></div>
+</div>
+</section><section class="level2"><h2 id="breakdowns">Breakdowns<a class="anchor" aria-label="anchor" href="#breakdowns"></a>
+</h2>
+<p><code><a href="../reference/get_hesapc_icd10_breakdowns.html">get_hesapc_icd10_breakdowns()</a></code> has one row for each code, reporting year, and breakdown. The <code>breakdown</code> column has three types of breakdown:</p>
 <ul>
 <li>
-<strong>Position</strong>: <code>all_diagnoses</code> is the total
-count, and <code>main_diagnosis</code> only counts the main
-position</li>
+<strong>Position</strong>: <code>all_diagnoses</code> is the total count, and <code>main_diagnosis</code> only counts the main position</li>
 <li>
-<strong>Sex</strong>: <code>male</code>, <code>female</code> and
-<code>gender_unknown</code>
+<strong>Sex</strong>: <code>male</code>, <code>female</code>, and <code>gender_unknown</code>
 </li>
 <li>
-<strong>Age</strong>: mostly 5-year age groups, from
-<code>age_0</code> to <code>age_90plus</code>
+<strong>Age</strong>: mostly 5-year age groups, from <code>age_0</code> to <code>age_90plus</code>
 </li>
 </ul>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">breakdowns</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_hesapc_icd10_breakdowns.html">get_hesapc_icd10_breakdowns</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Downloading <span style="color: #0000BB;">"hesapc_icd10_breakdowns"</span> (v0.2.0)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Downloading <span style="color: #0000BB;">"hesapc_icd10_breakdowns"</span> (v0.2.0) <span style="color: #B2B2B2;">[157ms]</span></span></span>
-<span><span class="co">#&gt; </span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">breakdowns</span><span class="op">$</span><span class="va">breakdown</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "all_diagnoses"  "main_diagnosis" "male"           "female"        </span></span>
@@ -210,71 +152,192 @@ position</li>
 <span><span class="co">#&gt; [21] "age_50_54"      "age_55_59"      "age_60_64"      "age_65_69"     </span></span>
 <span><span class="co">#&gt; [25] "age_70_74"      "age_75_79"      "age_80_84"      "age_85_89"     </span></span>
 <span><span class="co">#&gt; [29] "age_90plus"</span></span></code></pre></div>
-<p>Each type covers the same records, so do not add up counts from
-different types. See <code><a href="../articles/how-to-use-breakdowns.html">vignette("how-to-use-breakdowns")</a></code> for
-worked examples.</p>
 </div>
-<div class="section level2">
-<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
+<p>Each type covers the same records, so do not add up counts from different types. See <a href="hospital-admissions-breakdowns.html">Analyse hospital admissions breakdowns</a> for worked examples.</p>
+</section><section class="level2"><h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h2>
 <p>These are the five most used codes in the latest reporting year:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">start_date</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">start_date</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span><span class="va">usage</span>, n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">icd10_code</span>, <span class="va">description</span>, <span class="va">usage</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
 <span><span class="co">#&gt;   icd10_code description                                                   usage</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> I10X       Essential (primary) hypertension                             7.09<span style="color: #949494;">e</span>6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Z864       Personal history of psychoactive substance abuse             2.77<span style="color: #949494;">e</span>6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> E119       Type 2 diabetes mellitus - Without complications             2.61<span style="color: #949494;">e</span>6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Z921       Personal history of long-term (current) use of anticoagulan… 2.27<span style="color: #949494;">e</span>6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> J459       Asthma, unspecified                                          2.13<span style="color: #949494;">e</span>6</span></span></code></pre></div>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;chr&gt;                                                         &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 I10X       Essential (primary) hypertension                             7.09e6</span></span>
+<span><span class="co">#&gt; 2 Z864       Personal history of psychoactive substance abuse             2.77e6</span></span>
+<span><span class="co">#&gt; 3 E119       Type 2 diabetes mellitus - Without complications             2.61e6</span></span>
+<span><span class="co">#&gt; 4 Z921       Personal history of long-term (current) use of anticoagulan… 2.27e6</span></span>
+<span><span class="co">#&gt; 5 J459       Asthma, unspecified                                          2.13e6</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="notes">Notes<a class="anchor" aria-label="anchor" href="#notes"></a>
+</section><section class="level2"><h2 id="notes">Notes<a class="anchor" aria-label="anchor" href="#notes"></a>
 </h2>
 <ul>
-<li>Code usage counts how often a code was recorded. Do not read it as
-incidence, prevalence or healthcare utilisation.</li>
-<li>Payment rules affect coding. Hospital payments did not depend on
-coding in the financial year 2020-21, because of the COVID-19 pandemic.
-Counts for that year do not reflect the volume of hospital
-activity.</li>
-<li>The data starts in April 2012. Before then, only codes in the
-primary position were published, and the counting method was
-different.</li>
-<li>Each reporting year runs from 1 April to 31 March. The primary care
-dataset runs from 1 August to 31 July.</li>
-<li>A few total counts are not published.
-<code><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10()</a></code> shows them as <code>5</code>.</li>
-<li>In the breakdowns, counts that are not published are
-<code>NA</code>. In 2016-17 this includes zeros, so more than a third of
-the counts are <code>NA</code>. Other years have zeros and few
-<code>NA</code> values.</li>
-<li>This is only a selection of the full dataset published by NHS
-England. See <a href="https://github.com/bennettoxford/opencodecounts/blob/main/data-raw/hesapc_icd10.R" class="external-link"><code>data-raw/hesapc_icd10.R</code></a>
-for the data pre-processing.</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="resources">Resources<a class="anchor" aria-label="anchor" href="#resources"></a>
+<li>Code usage counts how often a code was recorded. Do not read it as incidence, prevalence, or healthcare utilisation.</li>
+<li>Payment rules affect coding. Hospital payments did not depend on coding in the financial year 2020-21, because of the COVID-19 pandemic. Counts for that year do not reflect the volume of hospital activity.</li>
+<li>The data starts in April 2012. Before then, only codes in the primary position were published, and the counting method was different.</li>
+<li>Each reporting year runs from 1 April to 31 March. The primary care dataset runs from 1 August to 31 July.</li>
+<li>A few total counts are not published. <code><a href="../reference/get_hesapc_icd10.html">get_hesapc_icd10()</a></code> shows them as <code>5</code>.</li>
+<li>In the breakdowns, counts that are not published are <code>NA</code>. In 2016-17 this includes zeros, so more than a third of the counts are <code>NA</code>. Other years have zeros and few <code>NA</code> values.</li>
+<li>This is only a selection of the full dataset published by NHS England. See <a href="https://github.com/bennettoxford/opencodecounts/blob/main/data-raw/hesapc_icd10.R" class="external-link"><code>data-raw/hesapc_icd10.R</code></a> for the data pre-processing.</li>
+</ul></section><section class="level2"><h2 id="resources">Resources<a class="anchor" aria-label="anchor" href="#resources"></a>
 </h2>
 <ul>
 <li>
-<a href="https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity" class="external-link">Hospital
-Admitted Patient Care Activity</a> with the raw data for each reporting
-year</li>
+<a href="https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity" class="external-link">Hospital Admitted Patient Care Activity</a> with the raw data for each reporting year</li>
 <li>
-<a href="https://digital.nhs.uk/developer/guides-and-documentation/building-healthcare-software/clinical-coding-classifications-and-terminology#icd-10" class="external-link">ICD-10</a>
-in the NHS England guide to clinical classifications</li>
-</ul>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+<a href="https://digital.nhs.uk/developer/guides-and-documentation/building-healthcare-software/clinical-coding-classifications-and-terminology#icd-10" class="external-link">ICD-10</a> in the NHS England guide to clinical classifications</li>
+</ul></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

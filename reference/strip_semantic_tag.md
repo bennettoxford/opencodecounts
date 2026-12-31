@@ -14,6 +14,10 @@ strip_semantic_tag(string)
 
   String, description of SNOMED CT codes
 
+## Value
+
+Character vector with the descriptions without the semantic tag
+
 ## Examples
 
 ``` r
