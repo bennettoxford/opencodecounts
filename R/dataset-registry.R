@@ -1,7 +1,7 @@
 #' Load the Shiny app's dataset registry
 #'
 #' Reads `inst/config/shiny_app_datasets.yml`, which lists every dataset the app's
-#' "Select data" dropdown offers, keyed by dataset id (e.g. "snomedct").
+#' "Select data" dropdown offers, keyed by dataset id (e.g., "snomedct").
 #'
 #' @return A named list of dataset configs
 #'
@@ -39,7 +39,7 @@ dataset_choices <- function() {
 
 #' Get one dataset's config from the registry
 #'
-#' @param dataset_id String, dataset id as listed in `shiny_app_datasets.yml` (e.g. "snomedct")
+#' @param dataset_id String, dataset id as listed in `shiny_app_datasets.yml` (e.g., "snomedct")
 #'
 #' @return A list with `label`, `dataset`, `get_function`, `code_column`,
 #'   `description_column`, `has_code_pattern_search`, `code_pattern_label`,

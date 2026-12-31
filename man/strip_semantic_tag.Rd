@@ -9,6 +9,9 @@ strip_semantic_tag(string)
 \arguments{
 \item{string}{String, description of SNOMED CT codes}
 }
+\value{
+Character vector with the descriptions without the semantic tag
+}
 \description{
 Removes semantic tag from the description
 }

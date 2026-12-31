@@ -7,7 +7,7 @@
 get_dataset_by_id(dataset_id)
 }
 \arguments{
-\item{dataset_id}{String, dataset id as listed in \code{shiny_app_datasets.yml} (e.g. "snomedct")}
+\item{dataset_id}{String, dataset id as listed in \code{shiny_app_datasets.yml} (e.g., "snomedct")}
 }
 \value{
 A list with \code{label}, \code{dataset}, \code{get_function}, \code{code_column},

@@ -1,0 +1,126 @@
+---
+title: "Use the dashboard"
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.align: center
+    out.width: "100%"
+---
+
+## Overview
+
+Use the dashboard to search clinical codes and see how often they are used in England.
+Open it at <https://opencodecounts.net>, or run it locally with `run_app()`.
+Breakdowns of hospital admissions data by position, sex, and age group are only available in the R package, see [Analyse hospital admissions breakdowns](hospital-admissions-breakdowns.html).
+
+## Step 1: Select data
+
+Pick a dataset and date range in the sidebar. The datasets are:
+
+- Primary care (SNOMED CT)
+- Hospital admissions, diagnoses (ICD-10)
+- Hospital admissions, procedures (OPCS-4)
+
+```{r}
+#| label: fig-select-data
+#| echo: false
+#| fig-cap: "Select dataset for analysis."
+#| fig-alt: "Screenshot of the dashboard with the Select data panel highlighted, which has options for the dataset and the date range."
+knitr::include_graphics("img/shiny_app_datasets.png")
+```
+
+## Step 2: Select codes
+
+There are three ways to select codes:
+
+1. Search by code, start typing and pick from the suggestions
+2. Search by description, use `|` to combine terms, e.g., `diabetes|diabetic`
+3. Load a codelist with its URL from [OpenCodelists.org](https://www.opencodelists.org/)
+
+```{r}
+#| label: fig-search-codes
+#| echo: false
+#| fig-cap: "Search codes by specific code or description."
+#| fig-alt: "Screenshot of the dashboard with the Select codes panel highlighted and a search for the description anxiety."
+knitr::include_graphics("img/shiny_app_search_description.png")
+```
+
+```{r}
+#| label: fig-load-codelist
+#| echo: false
+#| fig-cap: "Select codes by loading codelist."
+#| fig-alt: "Screenshot of the dashboard with an OpenCodelists URL in the Load OpenCodelist tab."
+knitr::include_graphics("img/shiny_app_load_codelist.png")
+```
+
+## Step 3: Review your results
+
+The results are in three tabs:
+
+**Trends over time** shows the yearly usage. Hover over a point for details. Turn on "Show individual codes" to see one line for each code, for up to 500 codes.
+
+```{r}
+#| label: fig-trends
+#| echo: false
+#| fig-cap: "Main page showing *Trends over time*."
+#| fig-alt: "Screenshot of the Trends over time tab, a line chart with one line for each selected code and details for one data point."
+knitr::include_graphics("img/shiny_app_trends.png")
+```
+
+**Usage table** shows how often each selected code was used across all years, and its percentage of the total.
+
+```{r}
+#| label: fig-usage-table
+#| echo: false
+#| fig-cap: "Main page showing *Usage table*."
+#| fig-alt: "Screenshot of the Usage table tab, a table with the code, description, usage, and percentage of each selected code."
+knitr::include_graphics("img/shiny_app_usage_table.png")
+```
+
+**Selected codes** lists each code with its description and whether usage data is available. Download the list as a CSV file to use in your research or upload to [OpenCodelists.org](https://www.opencodelists.org/).
+
+
+```{r}
+#| label: fig-selected-codes
+#| echo: false
+#| fig-cap: "Main page showing *Selected codes*."
+#| fig-alt: "Screenshot of the Selected codes tab, a table with each code, its description, and whether usage data is available."
+knitr::include_graphics("img/shiny_app_selected_codes.png")
+```
+
+## Share a link to your selection
+
+Copy the URL from the address bar to share your selection. You can also write a link yourself with these parameters.
+
+```{r}
+#| label: tbl-url-parameters
+#| tbl-cap: "Parameters for links to a selection in the dashboard."
+#| echo: false
+tibble::tribble(
+  ~Parameter, ~Example, ~Selects,
+  "`dataset`", "`snomedct`, `icd10`, or `opcs4`", "The dataset",
+  "`codelist`", "`opensafely/anxiety-disorders/6aef605a`", "A codelist from [OpenCodelists.org](https://www.opencodelists.org/), by its slug or full URL",
+  "`codes`", "`F411,F329`", "Specific codes, separated by commas",
+  "`description`", "`anxiety%7Cpanic`", "A description search. `%7C` is the URL code for the pipe character",
+  "`pattern`", "`F4`", "An ICD-10 or OPCS-4 category",
+  "`from`, `to`", "`2014-15`, `2019-20`", "The first and last reporting year of the date range"
+) |>
+  knitr::kable()
+```
+
+For example, `?dataset=snomedct&codelist=opensafely/anxiety-disorders/6aef605a` opens the app with this codelist loaded. Add `dataset` when you link to a codelist, because the app does not switch the dataset for you. A codelist replaces `codes`, `description`, and `pattern`. The app ignores values it does not recognise.
+
+Reporting years are labelled as in the NHS England publications. For primary care data (SNOMED CT), `2014-15` runs from 1 August 2014 to 31 July 2015. For hospital admissions data (ICD-10 and OPCS-4), it runs from 1 April 2014 to 31 March 2015.
+
+## Find more information
+
+The "More" tab links to the R package documentation.
+
+```{r}
+#| label: fig-more-information
+#| echo: false
+#| fig-cap: "Tab with links to more documentation."
+#| fig-alt: "Screenshot of the More tab in the sidebar, with information about the dashboard and links to the how-to guides."
+knitr::include_graphics("img/shiny_app_more.png")
+```

@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 
 # Load the package from source (not the installed version) so the datasets
 # table below always reflects the current working tree - this also means
-# README.Rmd renders standalone (e.g. via the IDE's Preview/Render button),
+# README.Rmd renders standalone (e.g., via the IDE's Preview/Render button),
 # not just through `just render-readme`.
 devtools::load_all(quiet = TRUE)
 ```
@@ -26,34 +26,45 @@ devtools::load_all(quiet = TRUE)
 [![R-CMD-check](https://github.com/bennettoxford/opencodecounts/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bennettoxford/opencodecounts/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
+## Overview
+
 The `opencodecounts` R package provides easy access to yearly summaries of clinical code usage in England.
-The package makes NHS England's published datasets available in R and an interactive dashboard, covering primary care (SNOMED CT) and diagnoses (ICD-10) and procedures (OPCS-4) in hospital admissions.
+The data is published by NHS England and covers primary care (SNOMED CT), and diagnoses (ICD-10) and procedures (OPCS-4) in hospital admissions.
 
-You can use the [dashboard](https://opencodecounts.net), a Shiny app, in your browser. For work in R, all available functions are documented in the [Reference](https://opencodecounts.net/reference/index.html) section.
+Just want to explore? Use the [dashboard](https://opencodecounts.net) in your browser.
+Want to work with the data in R? See the [Get started](https://opencodecounts.net/articles/opencodecounts.html) guide.
 
-Our [OpenCodeCounts paper](https://opencodecounts.net/articles/occ-manuscript.html) describes the background, the data and example uses in more detail.
+Read our [OpenCodeCounts paper](https://opencodecounts.net/articles/occ-manuscript.html) for more background.
+
+## Available datasets
+
+Read more about [primary care (SNOMED CT)](https://opencodecounts.net/articles/gp-snomed.html), [hospital admissions, diagnoses (ICD-10)](https://opencodecounts.net/articles/hesapc-icd10.html), and [hospital admissions, procedures (OPCS-4)](https://opencodecounts.net/articles/hesapc-opcs4.html).
+
+```{r, child = "vignettes/articles/_datasets-table.qmd"}
+```
 
 ## Installation
 
-You can install the `opencodecounts` package in R with:  
+Install the development version from GitHub:
 
 ```r
 # install.packages("pak")
 pak::pak("bennettoxford/opencodecounts")
 ```
 
-## How-to guides
+## Usage
 
-- [Use the dashboard](https://opencodecounts.net/articles/how-to-use-shiny-app.html)
-- [Use the R package](https://opencodecounts.net/articles/how-to-use-R-pkg.html)
-- [Analyse hospital admissions breakdowns](https://opencodecounts.net/articles/how-to-use-breakdowns.html)
-- [Extract semantic tags from SNOMED CT descriptions](https://opencodecounts.net/articles/extract-snomedct-sem-tag.html)
+```r
+library(opencodecounts)
 
-## Available datasets
+# Load the latest data version
+df_gp_snomed <- get_gp_snomed()
 
-Read more about each dataset: [primary care (SNOMED CT)](https://opencodecounts.net/articles/gp-snomed.html), [hospital admissions, diagnoses (ICD-10)](https://opencodecounts.net/articles/hesapc-icd10.html) and [hospital admissions, procedures (OPCS-4)](https://opencodecounts.net/articles/hesapc-opcs4.html).
+# Load a specific data version
+df_gp_snomed <- get_gp_snomed(version = "0.1.0")
 
-```{r, child = "vignettes/articles/_datasets-table.Rmd"}
+# Open the dashboard
+run_app()
 ```
 
 ## For developers

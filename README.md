@@ -8,63 +8,66 @@
 [![R-CMD-check](https://github.com/bennettoxford/opencodecounts/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bennettoxford/opencodecounts/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
+## Overview
+
 The `opencodecounts` R package provides easy access to yearly summaries
-of clinical code usage in England. The package makes NHS England’s
-published datasets available in R and an interactive dashboard, covering
-primary care (SNOMED CT) and diagnoses (ICD-10) and procedures (OPCS-4)
-in hospital admissions.
+of clinical code usage in England. The data is published by NHS England
+and covers primary care (SNOMED CT), and diagnoses (ICD-10) and
+procedures (OPCS-4) in hospital admissions.
 
-You can use the [dashboard](https://opencodecounts.net), a Shiny app, in
-your browser. For work in R, all available functions are documented in
-the [Reference](https://opencodecounts.net/reference/index.html)
-section.
+Just want to explore? Use the [dashboard](https://opencodecounts.net) in
+your browser. Want to work with the data in R? See the [Get
+started](https://opencodecounts.net/articles/opencodecounts.html) guide.
 
-Our [OpenCodeCounts
-paper](https://opencodecounts.net/articles/occ-manuscript.html)
-describes the background, the data and example uses in more detail.
-
-## Installation
-
-You can install the `opencodecounts` package in R with:
-
-``` r
-# install.packages("pak")
-pak::pak("bennettoxford/opencodecounts")
-```
-
-## How-to guides
-
-- [Use the
-  dashboard](https://opencodecounts.net/articles/how-to-use-shiny-app.html)
-- [Use the R
-  package](https://opencodecounts.net/articles/how-to-use-R-pkg.html)
-- [Analyse hospital admissions
-  breakdowns](https://opencodecounts.net/articles/how-to-use-breakdowns.html)
-- [Extract semantic tags from SNOMED CT
-  descriptions](https://opencodecounts.net/articles/extract-snomedct-sem-tag.html)
+Read our [OpenCodeCounts
+paper](https://opencodecounts.net/articles/occ-manuscript.html) for more
+background.
 
 ## Available datasets
 
-Read more about each dataset: [primary care (SNOMED
+Read more about [primary care (SNOMED
 CT)](https://opencodecounts.net/articles/gp-snomed.html), [hospital
 admissions, diagnoses
-(ICD-10)](https://opencodecounts.net/articles/hesapc-icd10.html) and
+(ICD-10)](https://opencodecounts.net/articles/hesapc-icd10.html), and
 [hospital admissions, procedures
 (OPCS-4)](https://opencodecounts.net/articles/hesapc-opcs4.html).
 
 Load the data in R with the `get_*()` functions, or download it as
-[Parquet](https://parquet.apache.org/) files with the links in the
-*Version* column. The *Periods* column shows the number of reporting
-years in each dataset. Reporting years run from 1 August to 31 July for
+[Parquet](https://parquet.apache.org/) files with the links in the *Data
+version* column. Reporting years run from 1 August to 31 July for
 primary care, and from 1 April to 31 March for hospital admissions.
 
-| Function | First period | Last period | Periods | Version |
+| Function | First period | Last period | Periods | Data version |
 |:---|:---|:---|---:|---:|
 | `get_gp_snomed()` | 2011-12 | 2025-26 | 15 | [0.2.0](https://github.com/bennettoxford/opencodecounts/releases/download/gp-snomed-v0.2.0/gp_snomed.parquet) |
 | `get_hesapc_icd10()` | 2012-13 | 2025-26 | 14 | [0.2.0](https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-icd10-v0.2.0/hesapc_icd10.parquet) |
 | `get_hesapc_icd10_breakdowns()` | 2012-13 | 2025-26 | 14 | [0.2.0](https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-icd10-breakdowns-v0.2.0/hesapc_icd10_breakdowns.parquet) |
 | `get_hesapc_opcs4()` | 2012-13 | 2025-26 | 14 | [0.2.0](https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-opcs4-v0.2.0/hesapc_opcs4.parquet) |
 | `get_hesapc_opcs4_breakdowns()` | 2012-13 | 2025-26 | 14 | [0.2.0](https://github.com/bennettoxford/opencodecounts/releases/download/hesapc-opcs4-breakdowns-v0.2.0/hesapc_opcs4_breakdowns.parquet) |
+
+## Installation
+
+Install the development version from GitHub:
+
+``` r
+# install.packages("pak")
+pak::pak("bennettoxford/opencodecounts")
+```
+
+## Usage
+
+``` r
+library(opencodecounts)
+
+# Load the latest data version
+df_gp_snomed <- get_gp_snomed()
+
+# Load a specific data version
+df_gp_snomed <- get_gp_snomed(version = "0.1.0")
+
+# Open the dashboard
+run_app()
+```
 
 ## For developers
 

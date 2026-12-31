@@ -17,3 +17,9 @@ Named list of tibbles, one per codelist, each with a \code{code} column.
 
 Reads the codelist CSV files from \verb{opensafely codelists update}.
 }
+\examples{
+\dontrun{
+# Read all codelists in an OpenSAFELY study
+read_codelists()
+}
+}

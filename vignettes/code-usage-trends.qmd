@@ -1,29 +1,25 @@
 ---
-title: "Use the R package"
-output: rmarkdown::html_vignette
+title: "Analyse code usage trends"
 vignette: >
-  %\VignetteIndexEntry{how-to-use-R-pkg}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteIndexEntry{Analyse code usage trends}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
+This guide shows how to find the most used codes in a codelist and plot their usage over time.
+See [Hospital admissions, diagnoses (ICD-10)](hesapc-icd10.html) for a description of the dataset.
 
-## First package installation
-
-```{r eval = FALSE}
-# install.packages("pak")
-pak::pak("bennettoxford/opencodecounts")
-```
+In this example, we use a codelist for ICD-10 Chapter XIX (injury, poisoning, and certain other consequences of external causes).
 
 ## Setup
 
-```{r setup, message = FALSE}
+```{r}
+#| label: setup
+#| message: false
 library(opencodecounts)
 library(tibble)
 library(dplyr)
@@ -32,7 +28,8 @@ library(ggplot2)
 
 ## Load codelist
 
-```{r load-codelist}
+```{r}
+#| label: load-codelist
 # Import the codelist from OpenCodelists.org
 icd10_xix_codelist <- get_codelist("https://www.opencodelists.org/codelist/opensafely/icd-10-chapter-xix/4dce479b/")
 
@@ -42,7 +39,8 @@ as_tibble(icd10_xix_codelist)
 
 ## Filter code usage data
 
-```{r select-xix}
+```{r}
+#| label: select-xix
 # Filter hospital diagnosis (ICD-10) code usage to only include
 #  1. codes from icd10_xix_codelist
 #  2. code usage data from 2014 onwards
@@ -53,7 +51,8 @@ df_icd10_xix <- get_hesapc_icd10() |>
 
 ## Calculate codes with most usage
 
-```{r select-top3}
+```{r}
+#| label: select-top3
 # Select 3 most frequently used codes
 top3_icd10_xix_codes <- df_icd10_xix |>
   group_by(icd10_code, description) |>
@@ -65,7 +64,12 @@ top3_icd10_xix_codes <- df_icd10_xix |>
 
 ## Visualise trends over time
 
-```{r visualisation}
+```{r}
+#| label: fig-top-codes
+#| fig-cap: "Yearly usage of the three most used ICD-10 codes from the codelist in hospital admissions in England."
+#| fig-alt: "Line chart of yearly usage, with one line for each of the three most used ICD-10 codes from the codelist."
+#| fig-width: 8
+#| fig-height: 4
 plot_top3_icd10_xix <- df_icd10_xix |>
   filter(icd10_code %in% top3_icd10_xix_codes) |>
   ggplot(aes(

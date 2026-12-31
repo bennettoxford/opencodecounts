@@ -14,44 +14,6 @@ template:
         window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
         plausible.init()
       </script>
-      <style>
-        /* Page header rules copied from tidytemplate (inst/pkgdown/BS5/extra.scss) */
-        .page-header {
-          border-bottom: none;
-          min-height: 0;
-          margin-bottom: 2rem;
-        }
-        .page-header h1 {
-          margin-top: 3rem;
-        }
-        /* pkgdown caps menus at 280px, which hides the end of How-to guides */
-        .dropdown-menu {
-          max-height: calc(100vh - 5rem);
-        }
-        /* Shiny app in an iframe below the navbar, see pkgdown/index.md */
-        .shiny-app-frame {
-          position: fixed;
-          left: 0;
-          top: 50px;
-          bottom: 0;
-          right: 0;
-          background: var(--bs-body-bg);
-        }
-        .shiny-app-frame iframe {
-          width: 100%;
-          height: 100%;
-          border: none;
-        }
-        /* The app has its own footer */
-        .container:has(.shiny-app-frame) footer {
-          display: none;
-        }
-      </style>
-
-# Keep old links in Shiny app working
-# I can delete this once I redeploy the app
-redirects:
-- ["articles/available-datasets.html", "articles/opencodecounts.html#available-datasets"]
 
 reference:
 - title: Datasets with total counts
@@ -95,12 +57,12 @@ articles:
   - articles/opencodecounts
 - title: Dashboard
   contents:
-  - how-to-use-shiny-app
+  - articles/use-dashboard
 - title: Working with R
   contents:
-  - how-to-use-R-pkg
-  - how-to-use-breakdowns
-  - extract-snomedct-sem-tag
+  - code-usage-trends
+  - hospital-admissions-breakdowns
+  - semantic-tags
 - title: Available datasets
   contents:
   - gp-snomed
@@ -129,15 +91,15 @@ navbar:
       menu:
         - text: "Dashboard"
         - text: "Use the dashboard"
-          href: articles/how-to-use-shiny-app.html
+          href: articles/use-dashboard.html
         - text: "---"
         - text: "Working with R"
-        - text: "Use the R package"
-          href: articles/how-to-use-R-pkg.html
+        - text: "Analyse code usage trends"
+          href: articles/code-usage-trends.html
         - text: "Analyse hospital admissions breakdowns"
-          href: articles/how-to-use-breakdowns.html
+          href: articles/hospital-admissions-breakdowns.html
         - text: "Extract semantic tags from SNOMED CT descriptions"
-          href: articles/extract-snomedct-sem-tag.html
+          href: articles/semantic-tags.html
 
     datasets:
       text: "Datasets"

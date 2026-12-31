@@ -19,3 +19,8 @@ DEVELOPERS.md
 .rscignore
 ^inst/app-data$
 ^vignettes/articles$
+^vignettes/\.quarto$
+^vignettes/.*_files$
+^[.]?air[.]toml$
+^\.luarc\.json$
+^publish$

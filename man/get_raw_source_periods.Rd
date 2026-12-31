@@ -7,7 +7,7 @@
 get_raw_source_periods(dataset)
 }
 \arguments{
-\item{dataset}{String, dataset name, e.g. "gp_snomed", "hesapc_icd10"}
+\item{dataset}{String, dataset name, e.g., "gp_snomed", "hesapc_icd10"}
 }
 \value{
 A named list, one entry per period. For \code{gp_snomed} each entry is a
@@ -20,7 +20,7 @@ Reads \verb{inst/config/raw_<publication>.yml}, named by this dataset's
 list. To add a new year, add one entry to that file's \verb{periods:} map.
 }
 \details{
-A publication can back more than one dataset (e.g. \code{hesapc_icd10} and
+A publication can back more than one dataset (e.g., \code{hesapc_icd10} and
 \code{hesapc_icd10_breakdowns} read the same xlsx file, different sheet
 region); \code{variant} picks which sub-fields to merge in.
 }

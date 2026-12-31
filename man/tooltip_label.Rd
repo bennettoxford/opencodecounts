@@ -16,7 +16,7 @@ tooltip_label(
 
 \item{text}{Character, the tooltip body.}
 
-\item{...}{Passed on to \code{\link[bslib:tooltip]{bslib::tooltip()}} (e.g. \code{placement}).}
+\item{...}{Passed on to \code{\link[bslib:tooltip]{bslib::tooltip()}} (e.g., \code{placement}).}
 }
 \description{
 Wraps the repeated \verb{tooltip(span(<label>, bs_icon("info-circle")), <text>)}

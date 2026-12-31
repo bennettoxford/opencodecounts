@@ -77,7 +77,7 @@ load_tidy_sources_config <- function() {
 
 #' Get tidy source configuration for a dataset
 #'
-#' @param dataset String, dataset name (e.g. "hesapc_icd10")
+#' @param dataset String, dataset name (e.g., "hesapc_icd10")
 #' @param version String, specific version to use, or `NULL` for the latest
 #'
 #' @return List with fields: version, versions, url, publication, variant
@@ -122,7 +122,7 @@ get_tidy_source_config <- function(dataset, version = NULL) {
 #' the corresponding `get_*()` function. Versions are listed newest first.
 #'
 #' @param dataset String, dataset name as listed in `tidy_data_sources.yml`
-#'   (e.g. `"gp_snomed"`, `"hesapc_icd10"`)
+#'   (e.g., `"gp_snomed"`, `"hesapc_icd10"`)
 #'
 #' @return Character vector of available versions, newest first
 #'

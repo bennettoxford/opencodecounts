@@ -4,7 +4,8 @@
 \alias{get_hesapc_icd10}
 \title{Get yearly ICD-10 diagnosis code usage from Hospital Episode Statistics Admitted Patient Care in England}
 \source{
-\url{https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity}
+NHS England.
+\href{https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity}{Hospital Admitted Patient Care Activity}
 }
 \usage{
 get_hesapc_icd10(version = NULL)

@@ -10,7 +10,7 @@ cache_clear()
 Invisible \code{TRUE}
 }
 \description{
-Removes all cached dataset parquet files, e.g. to force a fresh download
+Removes all cached dataset parquet files, e.g., to force a fresh download
 on the next call to a \verb{get_*()} function.
 }
 \examples{

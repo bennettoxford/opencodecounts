@@ -50,6 +50,20 @@ CodelistCheck <- S7::new_class(
 #'   `@results`, one row per old and new code pair.
 #'
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' # Check the codelists in an OpenSAFELY study
+#' check_codelists()
+#'
+#' # Check a codelist from OpenCodelists
+#' check_codelists(
+#'   url = paste0(
+#'     "https://www.opencodelists.org/codelist/",
+#'     "nhsd-primary-care-domain-refsets/depscrn_cod/20250627/"
+#'   )
+#' )
+#' }
 check_codelists <- function(dir = "codelists", url = NULL, ...) {
   if (is.null(url)) {
     check_codelists_dir(dir, ...)
